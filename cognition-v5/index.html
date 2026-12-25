@@ -98,8 +98,9 @@
 
   /* hero */
   .hero{position:relative;min-height:min(880px,100svh);display:flex;align-items:center;padding:calc(var(--bar) + 44px) 0 52px;overflow:hidden;scroll-margin-top:0}
-  #reactor{position:absolute;inset:0;width:100%;height:100%;opacity:.62;pointer-events:none;z-index:0}
+  .orbit-field{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.74}
   .hero::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(5,5,8,.92) 0%,rgba(5,5,8,.62) 44%,rgba(5,5,8,.18) 100%)}
+  main,.foot{position:relative;z-index:1}
   .hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(280px,.62fr);gap:clamp(24px,4vw,56px);align-items:end}
   .kicker{margin:0 0 18px;font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--flame)}
   .hero h1{
@@ -121,7 +122,13 @@
   .btn:hover{background:rgba(232,93,26,.24)}
   .btn.ghost{border-color:var(--line-strong);background:transparent;color:var(--ghost)}
   .btn.ghost:hover{border-color:var(--ice);color:var(--light)}
-  .hero-meta{margin:30px 0 0;font-family:var(--mono);font-size:10.5px;line-height:1.9;letter-spacing:.1em;text-transform:uppercase;color:var(--ash)}
+  .field-hint{display:flex;flex-wrap:wrap;align-items:center;gap:7px 10px;margin:14px 0 0;max-width:580px;font-family:var(--mono);font-size:9px;letter-spacing:.09em;text-transform:uppercase;color:var(--ash);line-height:1.75}
+  .field-hint .fh-dot{width:6px;height:6px;border-radius:50%;background:var(--ice);box-shadow:0 0 9px rgba(110,179,212,.85);flex:0 0 auto}
+  .field-actions{display:inline-flex;gap:6px;margin-left:2px}
+  .field-btn{appearance:none;background:transparent;border:1px solid var(--line);padding:4px 8px;cursor:pointer;font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--ghost)}
+  .field-btn:hover,.field-btn:focus-visible{border-color:var(--flame);color:var(--light)}
+  .field-btn[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+  .hero-meta{margin:26px 0 0;font-family:var(--mono);font-size:10.5px;line-height:1.9;letter-spacing:.1em;text-transform:uppercase;color:var(--ash)}
   .hero-meta span{color:var(--smoke);margin:0 5px}
   .telemetry{
     background:rgba(8,8,14,.82);border:1px solid var(--line);padding:20px 22px 18px;
@@ -474,6 +481,34 @@
   .tl-milestones a{color:var(--ice);text-decoration-color:var(--smoke);text-underline-offset:3px}
   .tl-milestones a:hover{color:var(--light)}
 
+  body.display-open{overflow:hidden}
+  .display-open .orbit-field{opacity:0}
+  .display{position:fixed;inset:0;z-index:150;background:radial-gradient(1100px 620px at 78% 22%,rgba(200,65,10,.18),transparent 60%),radial-gradient(900px 620px at 18% 82%,rgba(110,179,212,.10),transparent 60%),#040407;color:var(--ghost);overflow:hidden}
+  .display[hidden]{display:none}
+  #displayCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+  #displayCanvas.dragging{cursor:grabbing}
+  .display-bar{position:absolute;left:0;right:0;top:0;z-index:2;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;padding:14px clamp(14px,2.4vw,28px);background:linear-gradient(180deg,rgba(4,4,7,.94),rgba(4,4,7,.6) 72%,transparent);pointer-events:none}
+  .display-bar > *{pointer-events:auto}
+  .display-title{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ash)}
+  .display-title b{color:var(--light);font-weight:400}
+  .display-title .fh-dot{width:7px;height:7px;border-radius:50%;background:var(--flame);box-shadow:0 0 10px rgba(232,93,26,.8)}
+  .display-controls{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+  .display-controls button{appearance:none;background:rgba(8,8,14,.72);border:1px solid var(--line-strong);padding:7px 10px;cursor:pointer;font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--ghost)}
+  .display-controls button:hover,.display-controls button:focus-visible{border-color:var(--flame);color:var(--light)}
+  .display-controls button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+  .display-speed{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--ash);border:1px solid var(--line);padding:5px 9px;background:rgba(8,8,14,.72)}
+  .display-speed input{width:96px;accent-color:var(--flame)}
+  .display-tip{position:fixed;z-index:3;pointer-events:none;max-width:280px;padding:8px 10px;background:rgba(6,6,11,.95);border:1px solid var(--line-strong);font-family:var(--mono);font-size:10px;line-height:1.55;color:var(--ghost)}
+  .display-tip b{display:block;color:var(--gold);font-weight:400;font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:3px}
+  .display-tip span{display:block;color:var(--light);font-size:11px;letter-spacing:.01em}
+  .display-foot{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:12px clamp(14px,2.4vw,28px);text-align:center;font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--ash);background:linear-gradient(0deg,rgba(4,4,7,.92),transparent);pointer-events:none;line-height:1.8}
+  @media (max-width:760px){
+    .display-title .dt-long{display:none}
+    .display-speed input{width:70px}
+    .display-foot{font-size:8px}
+    .display-controls button{padding:7px 8px}
+  }
+
   /* reveal */
   .js .reveal{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
   .js .reveal.in{opacity:1;transform:none}
@@ -482,7 +517,7 @@
   @media (max-width:980px){
     .hero-inner{grid-template-columns:1fr;align-items:start;gap:30px}
     .hero{min-height:auto;padding-top:calc(var(--bar) + 56px)}
-    #reactor{opacity:.34}
+    .orbit-field{opacity:.58}
     .hero::after{background:linear-gradient(180deg,rgba(5,5,8,.7) 0%,rgba(5,5,8,.45) 50%,rgba(5,5,8,.9) 100%)}
     .telemetry{max-width:520px}
     .arch{grid-template-columns:1fr}
@@ -499,7 +534,7 @@
     .hero h1{font-size:clamp(64px,17vw,150px)}
   }
   @media (max-width:760px){
-    #reactor{display:none}
+    .orbit-field{opacity:.42}
     .signals{grid-template-columns:1fr}
     .poems{grid-template-columns:1fr}
     .cards{grid-template-columns:1fr}
@@ -562,8 +597,9 @@
     .poem-body{padding:2px 10px 20px 50px}
     .poem-foot .src{margin-left:0}
   }
+  @media (prefers-reduced-motion:reduce){ #fieldPulse,#fieldPause{display:none} }
   @media print{
-    .bar,.ticker,.skip,#reactor,.rel-nav,.filters,.progress{display:none !important}
+    .bar,.ticker,.skip,.orbit-field,.display,.rel-nav,.filters,.progress{display:none !important}
     body{background:#fff;color:#111}
     .sec,.final{border-color:#ccc;padding:24px 0}
     .sec-title,.arch h3,.rel-name,.poem h3,.signal h3,.card h4,.hero h1{color:#111}
@@ -574,6 +610,7 @@
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
+<canvas id="orbits" class="orbit-field" aria-hidden="true"></canvas>
 
 <header class="bar">
   <a class="brand" href="#top"><i aria-hidden="true"></i>SSK <span class="long">// COGNITION</span> <b>V5</b></a>
@@ -601,7 +638,6 @@
 
   <!-- HERO -->
   <section class="hero" aria-labelledby="hero-title">
-    <canvas id="reactor" aria-hidden="true"></canvas>
     <div class="wrap hero-inner">
       <div class="hero-main">
         <p class="kicker">COGNITIVE ARCHITECTURE &middot; DOCUMENT 005 &middot; V5</p>
@@ -617,6 +653,15 @@
           <span>Search the atlas: person, poem, signal, entry, system, concept...</span>
           <span class="kbd" aria-hidden="true"><kbd>/</kbd></span>
         </button>
+        <div class="field-hint">
+          <span class="fh-dot" aria-hidden="true"></span>
+          <span id="fieldHintText">Orbit display: move the pointer to bend the orbits. Click empty space or press P to pulse.</span>
+          <span class="field-actions">
+            <button class="field-btn" type="button" id="fieldDisplay">Open display</button>
+            <button class="field-btn" type="button" id="fieldPulse">Pulse</button>
+            <button class="field-btn" type="button" id="fieldPause" aria-pressed="false">Pause</button>
+          </span>
+        </div>
         <p class="hero-meta">28.5355&deg;N 77.3910&deg;E <span>&middot;</span> NOIDA, UP <span>&middot;</span> MAY 2026 <span>&middot;</span> ONGOING <span>&middot;</span> BUILD 05, DEC 2026</p>
       </div>
 
@@ -648,9 +693,9 @@
       <header class="sec-head reveal">
         <div class="sec-num">00 / INDEX</div>
         <div>
-          <p class="sec-kicker">ATLAS INDEX</p>
-          <h2 class="sec-title" id="t-index">FIND<br>ANYTHING</h2>
-          <p class="sec-lede">Every entry in v5 with a direct link: 30 full poems, 8 people, 4 signals, 8 journal fragments, 9 systems, 11 concepts, a visual timeline and the build notes. Press / or Ctrl+K to search the full text, or jump straight from the groups below.</p>
+          <p class="sec-kicker">INDEX</p>
+          <h2 class="sec-title" id="t-index">FIND AN<br>ENTRY</h2>
+          <p class="sec-lede">Direct links to the entries on this page: 30 poems, 8 people, 4 signals, 8 journal fragments, 9 systems, 11 concepts, the timeline and the build notes. Press / or Ctrl+K to search the full text, or use the groups below.</p>
         </div>
       </header>
 
@@ -758,7 +803,7 @@
         <div class="atlas-col wide reveal">
           <h3>Sections <b>13</b></h3>
           <ul>
-            <li><a href="#index">Find anything</a></li>
+            <li><a href="#index">Index</a></li>
             <li><a href="#architecture">01 Architecture</a></li>
             <li><a href="#relations">02 Relations</a></li>
             <li><a href="#timeline">03 Timeline</a></li>
@@ -785,7 +830,7 @@
         <div>
           <p class="sec-kicker">COGNITIVE SUBSTRATE</p>
           <h2 class="sec-title" id="t-architecture">THE<br>ARCHITECTURE</h2>
-          <p class="sec-lede">Four substrates the rest of the system runs on: how it thinks under live conditions, how it compresses, how it models, and what it needs to extract meaning at all.</p>
+          <p class="sec-lede">Four sections from the document: how it works under live conditions, how it compresses, how it models systems, and what it needs to extract meaning.</p>
         </div>
       </header>
 
@@ -826,7 +871,7 @@
         <div>
           <p class="sec-kicker">RELATIONAL COGNITION MAP &middot; RELATIONAL TOPOLOGY</p>
           <h2 class="sec-title" id="t-relations">EACH PERSON<br>WAS A DISCOVERY</h2>
-          <p class="sec-lede">Eight entries on the relational map, merged from both earlier passes. Each one is a phase, a discovery and the lesson that stayed. Use the list, or the arrow keys, to move between them.</p>
+          <p class="sec-lede">Eight entries from the two earlier relational lists, now in one map. Each has a phase, a quote and notes. Use the list, or the arrow keys, to move between them.</p>
         </div>
       </header>
 
@@ -1047,7 +1092,7 @@
         <div>
           <p class="sec-kicker">PHASES &amp; DATES &middot; TWO TRACKS</p>
           <h2 class="sec-title" id="t-timeline">THE<br>TIMELINE</h2>
-          <p class="sec-lede">First the relational phases in the order the document records them; then the dated record behind the corpus. Each phase node opens its full entry in Relations. The dated track uses only dates found in the journal export, poems and repositories.</p>
+          <p class="sec-lede">The relational phases in the order the document records them, followed by dated events from the journal export, the poems and the repositories. Each phase node opens its entry in Relations.</p>
         </div>
       </header>
 
@@ -1095,9 +1140,9 @@
       <header class="sec-head reveal">
         <div class="sec-num">04 / COMPRESSION</div>
         <div>
-          <p class="sec-kicker">FULL CORPUS &middot; 30 POEM TEXTS</p>
+          <p class="sec-kicker">30 POEM TEXTS</p>
           <h2 class="sec-title" id="t-archive">THE COMPRESSION<br>ARCHIVE</h2>
-          <p class="sec-lede">The complete poetry archive found in the phone dump and repositories: 23 poems from Collected Poems, 4 later single-file poems, an expanded stage text, a dataset poem and the seven-part I &mdash; VII. All 30 texts are here in full, filterable by language and searchable word for word. Open a card to read it, or expand all.</p>
+          <p class="sec-lede">30 poem texts from the phone dump and repositories: 23 from Collected Poems, 4 later single-file poems, an expanded stage text, a dataset poem and the seven-part I &mdash; VII. All texts are included in full. Filter by language, open a card to read it, or expand all.</p>
         </div>
       </header>
 
@@ -2781,7 +2826,7 @@ one first has to trust.</p>
           </div>
         </details>
       </div>
-      <p class="monitor-note">Sources: Collected Poems (poems.md) holds 23 titled poems, 14 of them dated June 2025; its footer cites 26. Four later poems come from EVOLVED HTML source notes (Kagaz, Fallacy of Belief in a System, The Observer Poem, Dawn / Fire Series). Maut ka Mela (stage text) comes from the jashn-e-mrityu README; The Observer, The Nation, The Laws is the eight-section dataset poem from Semantic Observatory; I &mdash; VII is from poem-site-final-3.html. Language tags overlap, so a Hindi / Urdu poem matches both filters. Markdown emphasis was converted to plain text and the eye symbol dropped from the A Child title.</p>
+      <p class="monitor-note">Sources: Collected Poems (poems.md) has 23 titled poems, 14 dated June 2025; its footer cites 26. Four later poems come from EVOLVED HTML source notes; Maut ka Mela (stage text) from the jashn-e-mrityu README; The Observer, The Nation, The Laws from the Semantic Observatory dataset; I &mdash; VII from poem-site-final-3.html. Language tags overlap. Markdown emphasis was converted to plain text and the eye symbol dropped from the A Child title.</p>
     </div>
   </section>
 
@@ -2793,7 +2838,7 @@ one first has to trust.</p>
         <div>
           <p class="sec-kicker">RAW SIGNAL EXTRACTION</p>
           <h2 class="sec-title" id="t-signals">WHAT THE<br>CHATS REVEAL</h2>
-          <p class="sec-lede">Four passages where the architecture was tested in contact with someone else: a midnight seminar, a coordination stress test, a pause, and the journal watching itself.</p>
+          <p class="sec-lede">Four passages from chats and the journal, each with the quoted messages or entries.</p>
         </div>
       </header>
 
@@ -2851,7 +2896,7 @@ one first has to trust.</p>
         <div>
           <p class="sec-kicker">SYSTEM SPECIFICATIONS</p>
           <h2 class="sec-title" id="t-profile">THE<br>PROFILE</h2>
-          <p class="sec-lede">Inputs that activate, signals that destabilise, coordinates that ground. The operating conditions of the system, stated plainly.</p>
+          <p class="sec-lede">Three lists from the document: what activates, what destabilises, and the technical coordinates.</p>
         </div>
       </header>
 
@@ -2907,7 +2952,7 @@ one first has to trust.</p>
         <div>
           <p class="sec-kicker">REGULATION SYSTEMS</p>
           <h2 class="sec-title" id="t-voltage">THE VOLTAGE<br>THEORY</h2>
-          <p class="sec-lede">Regulation, not escapism. What the substances actually changed, in the journal's own terms.</p>
+          <p class="sec-lede">The document's notes on substances and regulation, in its own terms.</p>
         </div>
       </header>
 
@@ -2945,7 +2990,7 @@ one first has to trust.</p>
         <div>
           <p class="sec-kicker">ENTRY FRAGMENTS &mdash; 2023&mdash;2026</p>
           <h2 class="sec-title" id="t-monitor">THE RUNNING<br>STATE MONITOR</h2>
-          <p class="sec-lede">Eight dated fragments from the running log, grouped by year. The counts above them are computed from the journal export, not styled to look like data.</p>
+          <p class="sec-lede">Eight dated fragments from the journal, grouped by year. The counts above are computed from the journal export (entries.csv).</p>
         </div>
       </header>
 
@@ -3036,15 +3081,15 @@ else has been taken"</p>
   <section class="sec" id="systems" aria-labelledby="t-systems">
     <div class="wrap">
       <header class="sec-head reveal">
-        <div class="sec-num">09 / EXTERNALISED</div>
+        <div class="sec-num">09 / REPOSITORIES</div>
         <div>
-          <p class="sec-kicker">THE FOUR MODES, SHIPPED</p>
-          <h2 class="sec-title" id="t-systems">THE ARCHITECTURE,<br>EXTERNALISED</h2>
-          <p class="sec-lede">The architecture did not stay a document. Nine public repositories carry the same four modes into working systems, grouped here under the substrate they extend.</p>
+          <p class="sec-kicker">NINE PUBLIC REPOSITORIES</p>
+          <h2 class="sec-title" id="t-systems">PUBLIC<br>REPOSITORIES</h2>
+          <p class="sec-lede">Nine public repositories, grouped under the four sections they relate to. Card details come from each repository's README, description or data files.</p>
         </div>
       </header>
 
-      <p class="sys-intro reveal">What began as a way of describing how one mind integrates, compresses, models and extracts meaning now has an external body of work: semantic traversal engines, memory layers, telemetry, marketplaces and the case studies that document how they were built.</p>
+      <p class="sys-intro reveal">The repositories cover semantic search and traversal, memory and telemetry, operations, a campus marketplace, and the case studies that document how they were built.</p>
 
       <div class="systems">
         <div class="sys-group reveal">
@@ -3197,7 +3242,7 @@ else has been taken"</p>
         </div>
       </div>
 
-      <p class="sys-note">Public repositories on github.com/swappy-ops; links and live demos returned HTTP 200 when checked on 25 Dec 2026. Stack and key facts on each card are taken from that repository's README, description or data files. The glossary defines every mode named above.</p>
+      <p class="sys-note">Public repositories on github.com/swappy-ops; links and live demos returned HTTP 200 when checked on 25 Dec 2026. Stack and key facts are taken from each repository's README, description or data files.</p>
     </div>
   </section>
 
@@ -3209,13 +3254,13 @@ else has been taken"</p>
         <div>
           <p class="sec-kicker">GLOSSARY &middot; COLOPHON</p>
           <h2 class="sec-title" id="t-reference">GLOSSARY<br>&amp; BUILD</h2>
-          <p class="sec-lede">Definitions of the terms the document uses, each linked to where it lives, plus a plain record of what v5 is, where its numbers come from and what changed from v4.</p>
+          <p class="sec-lede">Definitions of terms used in the document, each linked to the section it comes from, plus build notes: sources, counting rules and what changed from v4.</p>
         </div>
       </header>
 
       <div class="ref-grid">
         <div class="reveal">
-          <p class="sec-kicker">TERMS IN THE SYSTEM</p>
+          <p class="sec-kicker">TERMS</p>
           <dl class="glossary">
           <div id="g-architecture" data-find data-kind="Concept" data-title="Cognitive architecture">
             <dt><a href="#g-architecture">Cognitive architecture <span class="anchor" aria-hidden="true">#</span></a></dt>
@@ -3255,7 +3300,7 @@ else has been taken"</p>
           </div>
           <div id="g-archive" data-find data-kind="Concept" data-title="Compression archive">
             <dt><a href="#g-archive">Compression archive <span class="anchor" aria-hidden="true">#</span></a></dt>
-            <dd>Thirty poem texts from the collected poems file, the later HTML sources, stage and dataset texts, plus I &mdash; VII. Each opens in full; all are filterable by language and searchable word for word.<span class="where">Found in: <a href="#archive">04 Compression Archive</a></span></dd>
+            <dd>30 poem texts from Collected Poems, the later HTML sources, a stage text, a dataset poem and I &mdash; VII. Each opens in full and can be filtered by language or searched.<span class="where">Found in: <a href="#archive">04 Compression Archive</a></span></dd>
           </div>
           <div id="g-monitor" data-find data-kind="Concept" data-title="Running state monitor">
             <dt><a href="#g-monitor">Running state monitor <span class="anchor" aria-hidden="true">#</span></a></dt>
@@ -3275,7 +3320,7 @@ else has been taken"</p>
             <div><dt>Poetry source</dt><dd>30 full texts, 1,207 lines, 5,556 words: Collected Poems (poems.md) 23; EVOLVED HTML source notes 4; jashn-e-mrityu stage text 1; Semantic Observatory dataset poem 1; I &mdash; VII (poem-site-final-3.html) 1. The poems.md footer cites 26 poems; 23 titled poems are present in the file.</dd></div>
             <div><dt>Systems source</dt><dd>9 public repositories on github.com/swappy-ops; repo and live links checked 25 Dec 2026</dd></div>
             <div><dt>Counting rule</dt><dd>Journal words are alphanumeric tokens across the 237 dated rows; fragment counts cover quoted words only. The original document cites 238 entries; the export holds 237 dated rows. Poem counts cover each full text; language tags overlap so a poem can match more than one language filter.</dd></div>
-            <div><dt>Changed in v5</dt><dd>Merged the two relational lists into one eight-person map; replaced presentational percentages with counted telemetry; expanded the archive from 6 excerpts to 30 full poem texts; added a visual timeline, full-text search, deep links, language and year filters, expandable poems, repository specifications, a glossary and this colophon.</dd></div>
+            <div><dt>Changed in v5</dt><dd>Merged the two relational lists into one eight-person map; replaced the display percentages with counts from the journal export; expanded the archive from 6 excerpts to 30 full poem texts; added a visual timeline, full-text search, deep links, language and year filters, expandable poems, repository specifications, a glossary and this colophon.</dd></div>
             <div><dt>Links</dt><dd><a href="../web-artefacts/earlier/swapnil-evolved.html" style="color:var(--ice)">EVOLVED</a> &middot; <a href="https://swappy-ops.github.io/FinalPortfolio/artefacts/cognition/index.html" target="_blank" rel="noopener" style="color:var(--ice)">COGNITION v4 &nearr;</a> &middot; <a href="./" style="color:var(--ice)">v5</a></dd></div>
           </dl>
         </aside>
@@ -3320,6 +3365,22 @@ else has been taken"</p>
     <span>Single-file HTML &middot; no external requests &middot; <a href="#top">Back to top</a></span>
   </div>
 </footer>
+
+<div class="display" id="display" role="dialog" aria-modal="true" aria-labelledby="displayTitle" hidden>
+  <canvas id="displayCanvas" aria-hidden="true"></canvas>
+  <div class="display-bar">
+    <div class="display-title"><span class="fh-dot" aria-hidden="true"></span><b id="displayTitle">Orbit display</b><span class="dt-long">55 entries: 8 people, 30 poems, 9 systems, 4 signals, 4 modes</span></div>
+    <div class="display-controls">
+      <button type="button" id="displayPlay">Pause</button>
+      <label class="display-speed">Speed <input id="displaySpeed" type="range" min="25" max="250" step="5" value="100" aria-label="Orbit speed"></label>
+      <button type="button" id="displayLabels" aria-pressed="true">Labels</button>
+      <button type="button" id="displayReset">Reset</button>
+      <button type="button" id="displayClose">Close (Esc)</button>
+    </div>
+  </div>
+  <div class="display-tip" id="displayTip" hidden></div>
+  <div class="display-foot" id="displayFoot">Drag to rotate &middot; Scroll to zoom &middot; Click a dot to open its entry &middot; Click empty space to pulse &middot; P pulses &middot; Space pauses &middot; L labels &middot; R resets</div>
+</div>
 
 <dialog class="search-dlg" id="searchDialog" aria-labelledby="searchTitle">
   <div class="search-box">
@@ -3486,139 +3547,644 @@ else has been taken"</p>
     btn.addEventListener('click', function(){ applyYearFilter(btn.getAttribute('data-year')); });
   });
 
-  /* ---------- reactor canvas ---------- */
-  var canvas = document.getElementById('reactor');
-  if (canvas && canvas.getContext) {
-    var ctx = canvas.getContext('2d');
-    var W = 0, H = 0, DPR = 1;
-    var rafId = null, t0 = 0;
-    var visible = true;
-    var particles = [];
-    function seeded(n){ var x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
-    function buildParticles(){
-      particles = [];
-      for (var i = 0; i < 88; i++) {
-        var ring = i % 3;
-        particles.push({
-          ring: ring,
-          angle: seeded(i + 1) * Math.PI * 2,
-          speed: (0.00012 + seeded(i + 21) * 0.00022) * (ring === 1 ? -1 : 1),
-          size: 0.7 + seeded(i + 41) * 1.9,
-          color: ring === 0 ? '232,93,26' : (ring === 1 ? '110,179,212' : '196,168,90'),
-          alpha: 0.35 + seeded(i + 61) * 0.55
-        });
-      }
-    }
-    function resize(){
-      if (canvas.offsetParent === null || canvas.offsetWidth === 0) { visible = false; return; }
-      visible = true;
-      DPR = Math.min(window.devicePixelRatio || 1, 2);
-      W = canvas.offsetWidth; H = canvas.offsetHeight;
-      canvas.width = Math.round(W * DPR);
-      canvas.height = Math.round(H * DPR);
-      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    }
-    function draw(time){
-      if (!W || !H) return;
-      var t = time || 0;
-      ctx.clearRect(0, 0, W, H);
-      var cx = W > 980 ? W * 0.76 : W * 0.5;
-      var cy = W > 980 ? H * 0.47 : H * 0.26;
-      var base = Math.min(W, H) * (W > 980 ? 0.3 : 0.22);
+  /* ---------- orbit field: fixed background across the whole viewport ---------- */
+  var field = document.getElementById('orbits');
+  if (field && field.getContext) {
+    var fctx = field.getContext('2d');
+    var FW = 0, FH = 0, FDPR = 1;
+    var fieldRaf = null, fieldLast = 0, fieldTime = 0;
+    var fieldPaused = false;
+    var dispOpen = false;
+    var pointer = { x: 0, y: 0, tx: 0, ty: 0, active: false };
+    var pulses = [];
+    var clusters = [];
+    var scrollVel = 0, lastScrollY = window.scrollY || 0;
 
-      /* core glow */
-      var g = ctx.createRadialGradient(cx, cy, 0, cx, cy, base * 1.5);
-      g.addColorStop(0, 'rgba(200,65,10,0.30)');
-      g.addColorStop(0.35, 'rgba(200,65,10,0.10)');
-      g.addColorStop(1, 'rgba(5,5,8,0)');
-      ctx.fillStyle = g;
-      ctx.beginPath(); ctx.arc(cx, cy, base * 1.5, 0, Math.PI * 2); ctx.fill();
+    function fieldRnd(seed){
+      var s = seed % 2147483647; if (s <= 0) s += 2147483646;
+      return function(){ s = s * 16807 % 2147483647; return (s - 1) / 2147483646; };
+    }
+    var PALETTES = [
+      ['232,93,26', '110,179,212', '196,168,90'],
+      ['196,168,90', '232,93,26', '240,235,227'],
+      ['45,107,69', '110,179,212', '143,202,159'],
+      ['110,179,212', '232,93,26', '240,235,227']
+    ];
 
-      /* orbit rings */
-      var radii = [base * 0.62, base * 0.92, base * 1.26];
-      var tilts = [-0.28, 0.16, -0.08];
-      ctx.lineWidth = 1;
-      for (var r = 0; r < 3; r++) {
-        ctx.save();
-        ctx.translate(cx, cy);
-        ctx.rotate(tilts[r] + Math.sin(t * 0.00004 + r) * 0.04);
-        ctx.strokeStyle = r === 1 ? 'rgba(110,179,212,0.22)' : 'rgba(232,93,26,0.26)';
-        ctx.beginPath();
-        ctx.ellipse(0, 0, radii[r], radii[r] * 0.42, 0, Math.PI * 0.08, Math.PI * 0.92);
-        ctx.stroke();
-        ctx.strokeStyle = 'rgba(255,255,255,0.05)';
-        ctx.beginPath();
-        ctx.ellipse(0, 0, radii[r], radii[r] * 0.42, 0, Math.PI * 1.02, Math.PI * 1.98);
-        ctx.stroke();
-        ctx.restore();
-      }
-
-      /* particles on ellipses */
-      for (var i = 0; i < particles.length; i++) {
-        var p = particles[i];
-        var ang = p.angle + t * p.speed;
-        var rx = radii[p.ring], ry = radii[p.ring] * 0.42;
-        var ex = Math.cos(ang) * rx;
-        var ey = Math.sin(ang) * ry;
-        var rot = tilts[p.ring] + Math.sin(t * 0.00004 + p.ring) * 0.04;
-        var x = cx + ex * Math.cos(rot) - ey * Math.sin(rot);
-        var y = cy + ex * Math.sin(rot) + ey * Math.cos(rot);
-        ctx.fillStyle = 'rgba(' + p.color + ',' + p.alpha + ')';
-        ctx.beginPath(); ctx.arc(x, y, p.size, 0, Math.PI * 2); ctx.fill();
-      }
-
-      /* pulse line */
-      ctx.strokeStyle = 'rgba(110,179,212,0.16)';
-      ctx.beginPath();
-      for (var x2 = 0; x2 <= W; x2 += 6) {
-        var k = x2 / W;
-        var yy = cy + base * 0.15 + Math.sin(k * 14 + t * 0.0007) * base * 0.05 * Math.sin(k * Math.PI);
-        if (x2 === 0) ctx.moveTo(x2, yy); else ctx.lineTo(x2, yy);
-      }
-      ctx.stroke();
-    }
-    function loop(time){
-      if (!visible || document.hidden || reduce) { rafId = null; return; }
-      draw(time || 0);
-      rafId = requestAnimationFrame(loop);
-    }
-    function start(){
-      resize();
-      buildParticles();
-      if (!visible) return;
-      if (reduce) {
-        draw(0);
-        if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
-      } else if (rafId === null) {
-        rafId = requestAnimationFrame(loop);
-      }
-    }
-    if ('IntersectionObserver' in window) {
-      var heroIO = new IntersectionObserver(function(entries){
-        entries.forEach(function(e){
-          if (e.isIntersecting) { if (!rafId && !reduce) { rafId = requestAnimationFrame(loop); } }
-          else if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
-        });
-      }, { threshold: 0.02 });
-      heroIO.observe(canvas);
-    }
-    window.addEventListener('resize', function(){
-      var was = rafId;
-      if (was) { cancelAnimationFrame(was); rafId = null; }
-      start();
-    });
-    document.addEventListener('visibilitychange', function(){
-      if (document.hidden) { if (rafId) { cancelAnimationFrame(rafId); rafId = null; } }
-      else if (!rafId && !reduce) { rafId = requestAnimationFrame(loop); }
-    });
-    if (reduceQuery.addEventListener) {
-      reduceQuery.addEventListener('change', function(e){
-        reduce = e.matches;
-        if (reduce) { if (rafId) { cancelAnimationFrame(rafId); rafId = null; } draw(0); }
-        else if (!rafId) { rafId = requestAnimationFrame(loop); }
+    function buildField(){
+      clusters = [];
+      var small = FW < 760;
+      var cfg = small ? [
+        { x: 0.82, y: 0.20, r: 0.25, rings: 2, n: 22, pal: 0, depth: 0.55, tilt: -0.3 },
+        { x: 0.12, y: 0.58, r: 0.22, rings: 2, n: 18, pal: 2, depth: 0.8, tilt: 0.2 },
+        { x: 0.80, y: 0.88, r: 0.18, rings: 2, n: 16, pal: 1, depth: 1.0, tilt: -0.1 }
+      ] : [
+        { x: 0.80, y: 0.42, r: 0.32, rings: 3, n: 58, pal: 0, depth: 0.55, tilt: -0.3 },
+        { x: 0.07, y: 0.74, r: 0.24, rings: 3, n: 42, pal: 2, depth: 0.85, tilt: 0.22 },
+        { x: 0.93, y: 0.94, r: 0.18, rings: 2, n: 30, pal: 1, depth: 1.15, tilt: -0.12 },
+        { x: 0.28, y: 0.09, r: 0.13, rings: 2, n: 20, pal: 3, depth: 0.4, tilt: 0.35 }
+      ];
+      var rnd = fieldRnd(20261225);
+      cfg.forEach(function(cf){
+        var cl = { x: cf.x, y: cf.y, r: cf.r, rings: cf.rings, pal: PALETTES[cf.pal], depth: cf.depth, tilt: cf.tilt, spin: 0.6 + rnd() * 0.9, dots: [] };
+        for (var k = 0; k < cf.n; k++) {
+          var ring = k % cf.rings;
+          cl.dots.push({
+            ring: ring,
+            angle: rnd() * Math.PI * 2,
+            speed: (0.09 + rnd() * 0.24) * (ring === 1 ? -1 : 1) / cl.spin,
+            size: 0.8 + rnd() * 2.2,
+            color: cl.pal[Math.floor(rnd() * cl.pal.length)],
+            alpha: 0.34 + rnd() * 0.55,
+            wob: rnd() * 6.283,
+            boost: 0
+          });
+        }
+        clusters.push(cl);
       });
     }
-    start();
+
+    function resizeField(){
+      FDPR = Math.min(window.devicePixelRatio || 1, 1.75);
+      FW = window.innerWidth; FH = window.innerHeight;
+      field.width = Math.round(FW * FDPR);
+      field.height = Math.round(FH * FDPR);
+      fctx.setTransform(FDPR, 0, 0, FDPR, 0, 0);
+      buildField();
+      if (reduce || fieldPaused) drawField(fieldTime, 0, performance.now());
+    }
+
+    function drawField(t, dt, now){
+      if (!FW || !FH) return;
+      fctx.clearRect(0, 0, FW, FH);
+      var still = reduce || fieldPaused;
+      if (pointer.active && !still) {
+        pointer.x += (pointer.tx - pointer.x) * 0.14;
+        pointer.y += (pointer.ty - pointer.y) * 0.14;
+      }
+      scrollVel *= Math.pow(0.88, Math.max(dt, 8) / 16.6);
+      var scroll = window.scrollY || window.pageYOffset || 0;
+      var baseUnit = Math.min(FW, FH);
+
+      clusters.forEach(function(cl){
+        var driftX = Math.sin(t * 0.000045 + cl.spin * 2.1) * 12 + scrollVel * 0.12 * cl.depth;
+        var driftY = Math.cos(t * 0.000038 + cl.spin * 3.3) * 10 + Math.sin(scroll * 0.00042 * cl.depth + cl.spin) * 22 * cl.depth;
+        var cx = cl.x * FW + driftX;
+        var cy = cl.y * FH + driftY;
+        var R = baseUnit * cl.r;
+        var tilt = cl.tilt + Math.sin(t * 0.00003 + cl.spin) * 0.05 + scroll * 0.00007 * cl.depth;
+
+        var g = fctx.createRadialGradient(cx, cy, 0, cx, cy, R * 0.95);
+        g.addColorStop(0, 'rgba(' + cl.pal[0] + ',0.10)');
+        g.addColorStop(0.5, 'rgba(' + cl.pal[1] + ',0.035)');
+        g.addColorStop(1, 'rgba(5,5,8,0)');
+        fctx.fillStyle = g;
+        fctx.beginPath(); fctx.arc(cx, cy, R * 0.95, 0, Math.PI * 2); fctx.fill();
+
+        fctx.lineWidth = 1;
+        for (var ri = 0; ri < cl.rings; ri++) {
+          var rr = R * (0.46 + ri * 0.27);
+          var ry = rr * 0.42;
+          var dash = 0.5 + ri * 0.17 + cl.spin * 0.13 + t * 0.00002 * (ri % 2 ? -1 : 1);
+          fctx.save();
+          fctx.translate(cx, cy);
+          fctx.rotate(tilt);
+          fctx.strokeStyle = ri === 1 ? 'rgba(110,179,212,0.24)' : 'rgba(232,93,26,0.26)';
+          fctx.beginPath(); fctx.ellipse(0, 0, rr, ry, 0, dash, dash + Math.PI * 0.86); fctx.stroke();
+          fctx.strokeStyle = 'rgba(255,255,255,0.045)';
+          fctx.beginPath(); fctx.ellipse(0, 0, rr, ry, 0, dash + Math.PI, dash + Math.PI * 1.84); fctx.stroke();
+          fctx.restore();
+        }
+
+        var cosT = Math.cos(tilt), sinT = Math.sin(tilt);
+        for (var di = 0; di < cl.dots.length; di++) {
+          var d = cl.dots[di];
+          d.boost *= Math.pow(0.92, Math.max(dt, 8) / 16.6);
+          var ringR = R * (0.46 + d.ring * 0.27);
+          var ringRy = ringR * 0.42;
+          var speedFactor = 1 + scrollVel * 0.012;
+          var ang = d.angle + t * 0.0007 * d.speed * speedFactor + d.boost * 1.4;
+          var ex = Math.cos(ang) * ringR + Math.sin(ang * 2 + d.wob) * 1.6;
+          var ey = Math.sin(ang) * ringRy;
+          var x = cx + ex * cosT - ey * sinT;
+          var y = cy + ex * sinT + ey * cosT;
+          var size = d.size;
+          var alpha = d.alpha;
+          if (pointer.active && !still) {
+            var dx = pointer.x - x, dy = pointer.y - y;
+            var distP = Math.sqrt(dx * dx + dy * dy);
+            if (distP < 180) {
+              var pull = 1 - distP / 180;
+              x += dx * pull * 0.3;
+              y += dy * pull * 0.3;
+              size += pull * 1.7;
+              alpha = Math.min(0.95, alpha + pull * 0.35);
+              d.boost = Math.min(1.3, d.boost + pull * 0.045);
+            }
+          }
+          for (var pi = 0; pi < pulses.length; pi++) {
+            var pu = pulses[pi];
+            var pdx = x - pu.x, pdy = y - pu.y;
+            var pd = Math.sqrt(pdx * pdx + pdy * pdy);
+            if (Math.abs(pd - pu.rad) < 46) d.boost = Math.min(1.5, d.boost + 0.1 * pu.a);
+          }
+          fctx.fillStyle = 'rgba(' + d.color + ',' + alpha.toFixed(3) + ')';
+          fctx.beginPath();
+          fctx.arc(x, y, Math.max(0.4, size), 0, Math.PI * 2);
+          fctx.fill();
+          if (size > 2.15 || d.boost > 0.5) {
+            fctx.fillStyle = 'rgba(' + d.color + ',' + (alpha * 0.16).toFixed(3) + ')';
+            fctx.beginPath(); fctx.arc(x, y, size * 3.4, 0, Math.PI * 2); fctx.fill();
+          }
+        }
+      });
+
+      if (pointer.active && !still) {
+        var pr = 150 + Math.sin(t * 0.002) * 10;
+        fctx.strokeStyle = 'rgba(110,179,212,0.08)';
+        fctx.lineWidth = 1;
+        fctx.beginPath(); fctx.arc(pointer.x, pointer.y, pr, 0, Math.PI * 2); fctx.stroke();
+        fctx.fillStyle = 'rgba(240,235,227,0.5)';
+        fctx.beginPath(); fctx.arc(pointer.x, pointer.y, 1.6, 0, Math.PI * 2); fctx.fill();
+      }
+
+      for (var pj = pulses.length - 1; pj >= 0; pj--) {
+        var p = pulses[pj];
+        if (still) { pulses.splice(pj, 1); continue; }
+        var age = Math.max(0, (now - p.t0) / 1000);
+        var k = age / 1.1;
+        if (k >= 1) { pulses.splice(pj, 1); continue; }
+        p.rad = p.max * (1 - Math.pow(1 - k, 2));
+        p.a = 1 - k;
+        fctx.strokeStyle = 'rgba(' + p.color + ',' + (0.5 * p.a).toFixed(3) + ')';
+        fctx.lineWidth = 1.6;
+        fctx.beginPath(); fctx.arc(p.x, p.y, p.rad, 0, Math.PI * 2); fctx.stroke();
+        fctx.strokeStyle = 'rgba(' + p.color + ',' + (0.2 * p.a).toFixed(3) + ')';
+        fctx.lineWidth = 1;
+        fctx.beginPath(); fctx.arc(p.x, p.y, p.rad * 0.82, 0, Math.PI * 2); fctx.stroke();
+      }
+    }
+
+    function fieldLoop(now){
+      if (reduce || fieldPaused || document.hidden) { fieldRaf = null; return; }
+      if (!fieldLast) fieldLast = now;
+      var dt = Math.min(50, Math.max(0, now - fieldLast));
+      fieldLast = now;
+      fieldTime += dt;
+      drawField(fieldTime, dt, now);
+      fieldRaf = requestAnimationFrame(fieldLoop);
+    }
+    function startField(){
+      if (fieldRaf) return;
+      if (reduce || fieldPaused) { drawField(fieldTime, 0, performance.now()); return; }
+      fieldLast = 0;
+      fieldRaf = requestAnimationFrame(fieldLoop);
+    }
+    function stopField(){ if (fieldRaf) { cancelAnimationFrame(fieldRaf); fieldRaf = null; } }
+    function triggerPulse(x, y){
+      if (reduce || fieldPaused) return;
+      pulses.push({ x: x, y: y, t0: performance.now(), max: Math.min(FW, FH) * 0.62 + 140, color: (pulses.length % 2 ? '110,179,212' : '232,93,26'), rad: 0, a: 1 });
+      if (pulses.length > 6) pulses.shift();
+    }
+
+    window.addEventListener('pointermove', function(e){
+      if (reduce || fieldPaused || dispOpen) return;
+      pointer.tx = e.clientX; pointer.ty = e.clientY;
+      if (!pointer.active) { pointer.x = pointer.tx; pointer.y = pointer.ty; pointer.active = true; }
+    }, { passive: true });
+    document.addEventListener('pointerleave', function(){ pointer.active = false; });
+    window.addEventListener('pointerdown', function(e){
+      if (reduce || fieldPaused || dispOpen) return;
+      var tgt = e.target;
+      if (tgt && tgt.closest && tgt.closest('a,button,summary,input,select,textarea,label,dialog,[role="tab"]')) return;
+      pointer.tx = e.clientX; pointer.ty = e.clientY;
+      if (!pointer.active) { pointer.x = e.clientX; pointer.y = e.clientY; pointer.active = true; }
+      triggerPulse(e.clientX, e.clientY);
+    }, { passive: true });
+    document.addEventListener('keydown', function(e){
+      if (reduce || fieldPaused || dispOpen) return;
+      var tag = (e.target && e.target.tagName || '').toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable)) return;
+      if (e.key === 'p' || e.key === 'P') {
+        var px = FW * 0.5 + (Math.random() - 0.5) * FW * 0.5;
+        var py = FH * 0.5 + (Math.random() - 0.5) * FH * 0.4;
+        triggerPulse(px, py);
+      }
+    });
+    window.addEventListener('scroll', function(){
+      var y = window.scrollY || 0;
+      var d = y - lastScrollY;
+      lastScrollY = y;
+      if (!reduce && !fieldPaused) scrollVel += Math.max(-42, Math.min(42, d));
+    }, { passive: true });
+
+    var fieldHintText = document.getElementById('fieldHintText');
+    var pulseBtn = document.getElementById('fieldPulse');
+    var pauseBtn = document.getElementById('fieldPause');
+    function updateFieldHint(){
+      if (fieldHintText) fieldHintText.textContent = reduce ? 'Orbit display: reduced motion, still frame. Open the full display for the static map.' : 'Orbit display: move the pointer to bend the orbits, click empty space to pulse, or open the full display (F).';
+    }
+    if (pulseBtn) pulseBtn.addEventListener('click', function(){ triggerPulse(FW * 0.64, FH * 0.46); });
+    if (pauseBtn) pauseBtn.addEventListener('click', function(){
+      fieldPaused = !fieldPaused;
+      pauseBtn.setAttribute('aria-pressed', fieldPaused ? 'true' : 'false');
+      pauseBtn.textContent = fieldPaused ? 'Play' : 'Pause';
+      if (fieldPaused) { stopField(); } else { fieldLast = 0; startField(); }
+    });
+    updateFieldHint();
+
+    if (reduceQuery.addEventListener) {
+      reduceQuery.addEventListener('change', function(e){
+        if (e.matches) { stopField(); pointer.active = false; pulses = []; fieldTime = 0; drawField(0, 0, performance.now()); }
+        else { fieldLast = 0; startField(); }
+        updateFieldHint();
+      });
+    }
+    document.addEventListener('visibilitychange', function(){
+      if (document.hidden) stopField();
+      else if (!fieldPaused && !dispOpen) startField();
+    });
+    var fieldResizeTimer = null;
+    window.addEventListener('resize', function(){
+      clearTimeout(fieldResizeTimer);
+      fieldResizeTimer = setTimeout(function(){ resizeField(); if (!fieldPaused) startField(); }, 90);
+    });
+    resizeField();
+    if (reduce) drawField(0, 0, performance.now());
+    else startField();
+
+    /* ---------- full-screen interactive orbit display ---------- */
+    var disp = document.getElementById('display');
+    var dispCanvas = document.getElementById('displayCanvas');
+    var dispTip = document.getElementById('displayTip');
+    var dispOpenBtn = document.getElementById('fieldDisplay');
+    var dispCloseBtn = document.getElementById('displayClose');
+    var dispPlayBtn = document.getElementById('displayPlay');
+    var dispLabelsBtn = document.getElementById('displayLabels');
+    var dispResetBtn = document.getElementById('displayReset');
+    var dispSpeed = document.getElementById('displaySpeed');
+    if (disp && dispCanvas && dispCanvas.getContext) {
+      var dctx = dispCanvas.getContext('2d');
+      var DW = 0, DH = 0, DDPR = 1;
+      var dispRaf = null, dispLast = 0, dispTime = 0;
+      var dispPaused = false, dispLabelsOn = true;
+      var dispRot = 0, dispRotVel = 0, dispTilt = 0, dispZoom = 1, dispSpeedMul = 1;
+      var dispNodes = [], dispDecor = [], dispClusters = [], dispPulses = [];
+      var dispHover = null, dispLastFocus = null;
+      var dispPointer = { x: -9999, y: -9999, active: false, down: false, moved: false, lastX: 0, lastY: 0 };
+
+      function dispRnd(seed){
+        var s = seed % 2147483647; if (s <= 0) s += 2147483646;
+        return function(){ s = s * 16807 % 2147483647; return (s - 1) / 2147483646; };
+      }
+      function collectDisplayData(){
+        function grab(sel, kind){
+          return Array.prototype.map.call(document.querySelectorAll(sel), function(el){
+            var title = el.getAttribute('data-title');
+            if (!title) { var h = el.querySelector('h3,h4,h2'); title = h ? h.textContent.trim() : el.id; }
+            return { id: el.id, title: title, kind: kind };
+          }).filter(function(x){ return x.id; });
+        }
+        return {
+          people: grab('.rel-panel[data-find]', 'Person'),
+          poems: grab('.poem-item', 'Poem'),
+          systems: grab('.card[data-find]', 'System'),
+          signals: grab('.signal[data-find]', 'Signal').concat(grab('.arch-cell[data-find]', 'Mode'))
+        };
+      }
+      function shortTitle(s){ s = String(s || ''); return s.length > 26 ? s.slice(0, 25) + '\u2026' : s; }
+      function buildDisplay(){
+        dispClusters = []; dispNodes = []; dispDecor = []; dispHover = null;
+        var small = DW < 760;
+        var data = collectDisplayData();
+        var defs = small ? [
+          { key: 'people', label: 'PEOPLE', items: data.people, x: 0.5, y: 0.255, r: 0.32, rings: 2, nearOnly: true, palette: '232,93,26' },
+          { key: 'poems', label: 'POEMS', items: data.poems, x: 0.5, y: 0.452, r: 0.34, rings: 3, nearOnly: true, palette: '196,168,90' },
+          { key: 'signals', label: 'SIGNALS + MODES', items: data.signals, x: 0.5, y: 0.648, r: 0.32, rings: 2, nearOnly: true, palette: '45,107,69' },
+          { key: 'systems', label: 'SYSTEMS', items: data.systems, x: 0.5, y: 0.835, r: 0.33, rings: 3, nearOnly: true, palette: '110,179,212' }
+        ] : [
+          { key: 'people', label: 'PEOPLE', items: data.people, x: 0.24, y: 0.31, r: 0.215, rings: 2, nearOnly: false, palette: '232,93,26' },
+          { key: 'poems', label: 'POEMS', items: data.poems, x: 0.75, y: 0.30, r: 0.285, rings: 3, nearOnly: true, palette: '196,168,90' },
+          { key: 'signals', label: 'SIGNALS + MODES', items: data.signals, x: 0.24, y: 0.74, r: 0.21, rings: 2, nearOnly: false, palette: '45,107,69' },
+          { key: 'systems', label: 'SYSTEMS', items: data.systems, x: 0.75, y: 0.74, r: 0.225, rings: 3, nearOnly: true, palette: '110,179,212' }
+        ];
+        var rnd = dispRnd(5512026);
+        var counter = 0;
+        defs.forEach(function(def, ci){
+          var n = def.items.length;
+          var ringCounts = [];
+          var remaining = n;
+          for (var r = 0; r < def.rings; r++) { var share = Math.ceil(remaining / (def.rings - r)); ringCounts.push(share); remaining -= share; }
+          var counts = []; for (var z = 0; z < def.rings; z++) counts.push(0);
+          var cl = { label: def.label, x: def.x, y: def.y, r: def.r, palette: def.palette, rings: def.rings, nearOnly: def.nearOnly, count: n };
+          def.items.forEach(function(it){
+            var ring = 0;
+            for (var rr = 0; rr < def.rings; rr++) { if (counts[rr] < ringCounts[rr]) { ring = rr; break; } }
+            counts[ring]++;
+            var perRing = Math.max(1, ringCounts[ring]);
+            var pos = counts[ring] - 1;
+            var ang = (pos / perRing) * Math.PI * 2 + ring * 0.82 + counter * 0.11;
+            var ringF = 0.46 + ring * (0.5 / Math.max(1, def.rings - 1));
+            var poem = def.key === 'poems';
+            dispNodes.push({
+              kind: it.kind, title: it.title, target: it.id, color: def.palette, cluster: ci,
+              ring: ring, ringF: ringF, angle: ang,
+              speed: (ring === 1 ? -1 : 1) * (0.05 + 0.04 / (ring + 1)) * (0.75 + rnd() * 0.5),
+              size: poem ? 2.3 : (def.key === 'people' ? 3.8 : 3.3),
+              nearOnly: def.nearOnly || small, label: shortTitle(it.title)
+            });
+            counter++;
+          });
+          var dn = small ? 6 : 12;
+          for (var d = 0; d < dn; d++) {
+            dispDecor.push({ cluster: ci, angle: rnd() * Math.PI * 2, radiusF: 0.38 + rnd() * 0.64, speed: (0.04 + rnd() * 0.11) * (rnd() < 0.5 ? -1 : 1), size: 0.5 + rnd() * 1.3, color: def.palette, alpha: 0.18 + rnd() * 0.32 });
+          }
+          dispClusters.push(cl);
+        });
+      }
+      function dispResize(){
+        DDPR = Math.min(window.devicePixelRatio || 1, 1.75);
+        DW = Math.max(1, disp.clientWidth || window.innerWidth);
+        DH = Math.max(1, disp.clientHeight || window.innerHeight);
+        dispCanvas.width = Math.round(DW * DDPR);
+        dispCanvas.height = Math.round(DH * DDPR);
+        dctx.setTransform(DDPR, 0, 0, DDPR, 0, 0);
+        buildDisplay();
+        if (dispOpen) dispDraw(dispTime, 0, performance.now());
+      }
+      function dispClusterPos(cl){
+        return { x: cl.x * DW, y: cl.y * DH, R: Math.min(DW, DH) * cl.r * dispZoom };
+      }
+      function dispNodePos(n){
+        var cl = dispClusters[n.cluster];
+        var c = dispClusterPos(cl);
+        var ringR = c.R * n.ringF;
+        var ringRy = ringR * 0.42;
+        var ang = n.angle + dispTime * 0.0016 * n.speed + dispRot;
+        var tilt = dispTilt + Math.sin(dispTime * 0.00003 + n.cluster * 1.7) * 0.05;
+        var ex = Math.cos(ang) * ringR, ey = Math.sin(ang) * ringRy;
+        return {
+          x: c.x + ex * Math.cos(tilt) - ey * Math.sin(tilt),
+          y: c.y + ex * Math.sin(tilt) + ey * Math.cos(tilt),
+          cx: c.x, cy: c.y, R: c.R
+        };
+      }
+      function dispDraw(t, dt, now){
+        if (!DW || !DH) return;
+        dctx.clearRect(0, 0, DW, DH);
+        dispClusters.forEach(function(cl, ci){
+          var c = dispClusterPos(cl);
+          var g = dctx.createRadialGradient(c.x, c.y, 0, c.x, c.y, c.R * 0.92);
+          g.addColorStop(0, 'rgba(' + cl.palette + ',0.11)');
+          g.addColorStop(1, 'rgba(4,4,7,0)');
+          dctx.fillStyle = g;
+          dctx.beginPath(); dctx.arc(c.x, c.y, c.R * 0.92, 0, Math.PI * 2); dctx.fill();
+          var tilt = dispTilt + Math.sin(t * 0.00003 + ci * 1.7) * 0.05;
+          for (var r = 0; r < cl.rings; r++) {
+            var rr = c.R * (0.46 + r * (0.5 / Math.max(1, cl.rings - 1)));
+            dctx.save();
+            dctx.translate(c.x, c.y);
+            dctx.rotate(tilt);
+            dctx.lineWidth = 1;
+            dctx.strokeStyle = 'rgba(' + cl.palette + ',0.22)';
+            dctx.beginPath(); dctx.ellipse(0, 0, rr, rr * 0.42, 0, 0, Math.PI * 2); dctx.stroke();
+            dctx.strokeStyle = 'rgba(255,255,255,0.045)';
+            dctx.beginPath(); dctx.ellipse(0, 0, rr + 7, rr * 0.42 + 3, 0, 0, Math.PI * 2); dctx.stroke();
+            dctx.restore();
+          }
+          dctx.font = '600 10px "Cascadia Mono", Consolas, monospace';
+          dctx.fillStyle = 'rgba(196,168,90,0.85)';
+          dctx.textAlign = 'center'; dctx.textBaseline = 'alphabetic';
+          dctx.fillText(cl.label + ' \u00b7 ' + cl.count, c.x, Math.max(78, c.y - c.R * 0.56 - 14));
+          dispDecor.forEach(function(d){
+            if (d.cluster !== ci) return;
+            var dr = c.R * d.radiusF;
+            var ang = d.angle + t * 0.0011 * d.speed * dispSpeedMul + dispRot;
+            var ex = Math.cos(ang) * dr, ey = Math.sin(ang) * dr * 0.42;
+            var x = c.x + ex * Math.cos(tilt) - ey * Math.sin(tilt);
+            var y = c.y + ex * Math.sin(tilt) + ey * Math.cos(tilt);
+            dctx.fillStyle = 'rgba(' + d.color + ',' + d.alpha.toFixed(3) + ')';
+            dctx.beginPath(); dctx.arc(x, y, d.size, 0, Math.PI * 2); dctx.fill();
+          });
+        });
+        var labelFont = '600 11px "Cascadia Mono", Consolas, monospace';
+        dispNodes.forEach(function(n){
+          var pos = dispNodePos(n);
+          var cl = dispClusters[n.cluster];
+          var hovered = dispHover === n;
+          var near = dispPointer.active && Math.hypot(dispPointer.x - pos.x, dispPointer.y - pos.y) < 72;
+          dctx.strokeStyle = hovered ? 'rgba(' + n.color + ',0.6)' : 'rgba(255,255,255,' + (n.nearOnly ? 0.045 : 0.11) + ')';
+          dctx.lineWidth = hovered ? 1.2 : 1;
+          dctx.beginPath();
+          dctx.moveTo(pos.cx, pos.cy);
+          dctx.quadraticCurveTo((pos.cx + pos.x) / 2, (pos.cy + pos.y) / 2 - 6, pos.x, pos.y);
+          dctx.stroke();
+          var sz = n.size * (hovered ? 1.9 : 1) * Math.min(1.5, dispZoom);
+          if (hovered || near) {
+            dctx.fillStyle = 'rgba(' + n.color + ',0.16)';
+            dctx.beginPath(); dctx.arc(pos.x, pos.y, sz + 12, 0, Math.PI * 2); dctx.fill();
+          }
+          dctx.fillStyle = 'rgba(' + n.color + ',' + (hovered ? 0.98 : 0.84) + ')';
+          dctx.beginPath(); dctx.arc(pos.x, pos.y, Math.max(1.3, sz), 0, Math.PI * 2); dctx.fill();
+          if (hovered) {
+            dctx.strokeStyle = 'rgba(240,235,227,0.75)';
+            dctx.lineWidth = 1;
+            dctx.beginPath(); dctx.arc(pos.x, pos.y, Math.max(2, sz) + 7, 0, Math.PI * 2); dctx.stroke();
+          }
+          var showLabel = dispLabelsOn && (!n.nearOnly || hovered || near);
+          if (showLabel) {
+            dctx.font = labelFont;
+            dctx.fillStyle = hovered ? 'rgba(240,235,227,0.98)' : 'rgba(212,207,200,0.84)';
+            var vx = pos.x - pos.cx, vy = pos.y - pos.cy;
+            var vlen = Math.hypot(vx, vy) || 1;
+            var ux = vx / vlen, uy = vy / vlen;
+            var lw = dctx.measureText(n.label).width;
+            var lx, ly;
+            if (ux > 0.3) { lx = pos.x + 12 + ux * 5; ly = pos.y + uy * 11; }
+            else if (ux < -0.3) { lx = pos.x - 12 - lw + ux * 5; ly = pos.y + uy * 11; }
+            else if (uy < 0) { lx = pos.x - lw / 2; ly = pos.y - 20; }
+            else { lx = pos.x - lw / 2; ly = pos.y + 20; }
+            if (lx < 8) lx = 8;
+            if (lx + lw > DW - 8) lx = DW - 8 - lw;
+            ly += (n.nearOnly ? 0 : ((n.ring % 3) - 1) * 3);
+            dctx.textAlign = 'left';
+            dctx.textBaseline = 'middle';
+            dctx.fillText(n.label, lx, ly);
+          }
+        });
+        for (var pi = dispPulses.length - 1; pi >= 0; pi--) {
+          var p = dispPulses[pi];
+          var age = Math.max(0, (now - p.t0) / 1000);
+          var k = age / 1.0;
+          if (k >= 1) { dispPulses.splice(pi, 1); continue; }
+          var rad = p.max * (1 - Math.pow(1 - k, 2));
+          var a = 1 - k;
+          dctx.strokeStyle = 'rgba(' + p.color + ',' + (0.55 * a).toFixed(3) + ')';
+          dctx.lineWidth = 1.5;
+          dctx.beginPath(); dctx.arc(p.x, p.y, rad, 0, Math.PI * 2); dctx.stroke();
+          dctx.strokeStyle = 'rgba(' + p.color + ',' + (0.2 * a).toFixed(3) + ')';
+          dctx.lineWidth = 1;
+          dctx.beginPath(); dctx.arc(p.x, p.y, rad * 0.84, 0, Math.PI * 2); dctx.stroke();
+        }
+        if (dispPointer.active && !dispPointer.down) {
+          dctx.strokeStyle = 'rgba(110,179,212,0.18)';
+          dctx.lineWidth = 1;
+          dctx.beginPath(); dctx.arc(dispPointer.x, dispPointer.y, 18, 0, Math.PI * 2); dctx.stroke();
+        }
+      }
+      function dispFindHover(x, y){
+        var best = null, bestD = 26;
+        for (var i = 0; i < dispNodes.length; i++) {
+          var n = dispNodes[i];
+          var pos = dispNodePos(n);
+          var d = Math.hypot(x - pos.x, y - pos.y);
+          var lim = n.nearOnly ? (DW < 760 ? 22 : 16) : 24;
+          if (d < lim && d < bestD) { bestD = d; best = n; }
+        }
+        return best;
+      }
+      function dispUpdateTip(){
+        if (!dispTip) return;
+        if (dispHover && dispPointer.active) {
+          dispTip.hidden = false;
+          dispTip.innerHTML = '';
+          var b = document.createElement('b'); b.textContent = dispHover.kind.toUpperCase() + ' \u00b7 CLICK TO OPEN';
+          var s = document.createElement('span'); s.textContent = dispHover.title;
+          dispTip.appendChild(b); dispTip.appendChild(s);
+          dispTip.style.left = Math.max(8, Math.min(window.innerWidth - 290, dispPointer.x + 16)) + 'px';
+          dispTip.style.top = Math.max(8, Math.min(window.innerHeight - 70, dispPointer.y + 16)) + 'px';
+        } else {
+          dispTip.hidden = true;
+        }
+      }
+      function dispUpdatePlayLabel(){ if (dispPlayBtn) dispPlayBtn.textContent = dispPaused ? 'Play' : 'Pause'; }
+      function dispLoop(now){
+        if (!dispOpen) { dispRaf = null; return; }
+        if (!dispLast) dispLast = now;
+        var dt = Math.min(50, Math.max(0, now - dispLast));
+        dispLast = now;
+        if (!dispPaused) {
+          dispTime += dt * dispSpeedMul;
+          dispRot += dispRotVel * (dt / 16.6);
+          dispRotVel *= Math.pow(0.93, dt / 16.6);
+          if (Math.abs(dispRotVel) < 0.00008) dispRotVel = 0;
+        }
+        if (dispPointer.active) {
+          dispHover = dispFindHover(dispPointer.x, dispPointer.y);
+          dispUpdateTip();
+          dispCanvas.style.cursor = dispHover ? 'pointer' : (dispPointer.down ? 'grabbing' : 'grab');
+        } else if (dispHover) {
+          dispHover = null; dispUpdateTip();
+        }
+        dispDraw(dispTime, dt, now);
+        dispRaf = requestAnimationFrame(dispLoop);
+      }
+      function openDisplay(trigger){
+        if (!disp || dispOpen) return;
+        dispLastFocus = trigger || document.activeElement;
+        stopField();
+        dispOpen = true;
+        disp.hidden = false;
+        document.body.classList.add('display-open');
+        dispPaused = reduce;
+        dispTime = 0; dispRot = 0; dispRotVel = 0; dispTilt = 0; dispZoom = 1; dispSpeedMul = 1;
+        dispPulses = []; dispHover = null; dispLabelsOn = true;
+        dispPointer.active = false; dispPointer.down = false; dispPointer.moved = false;
+        if (dispSpeed) dispSpeed.value = '100';
+        if (dispLabelsBtn) dispLabelsBtn.setAttribute('aria-pressed', 'true');
+        dispUpdatePlayLabel();
+        dispResize();
+        if (dispCloseBtn) dispCloseBtn.focus();
+        dispLast = 0;
+        if (!dispRaf) dispRaf = requestAnimationFrame(dispLoop);
+      }
+      function closeDisplay(){
+        if (!dispOpen) return;
+        dispOpen = false;
+        if (dispRaf) { cancelAnimationFrame(dispRaf); dispRaf = null; }
+        disp.hidden = true;
+        document.body.classList.remove('display-open');
+        if (dispTip) dispTip.hidden = true;
+        dispPointer.active = false; dispPointer.down = false;
+        if (dispLastFocus && dispLastFocus.focus) { try { dispLastFocus.focus(); } catch (e) {} }
+        if (!fieldPaused) startField();
+      }
+      if (dispOpenBtn) dispOpenBtn.addEventListener('click', function(){ openDisplay(dispOpenBtn); });
+      if (dispCloseBtn) dispCloseBtn.addEventListener('click', closeDisplay);
+      if (dispPlayBtn) dispPlayBtn.addEventListener('click', function(){ dispPaused = !dispPaused; dispUpdatePlayLabel(); });
+      if (dispLabelsBtn) dispLabelsBtn.addEventListener('click', function(){ dispLabelsOn = !dispLabelsOn; dispLabelsBtn.setAttribute('aria-pressed', dispLabelsOn ? 'true' : 'false'); });
+      if (dispResetBtn) dispResetBtn.addEventListener('click', function(){
+        dispRot = 0; dispRotVel = 0; dispTilt = 0; dispZoom = 1; dispTime = 0; dispPulses = [];
+        dispPaused = reduce; dispSpeedMul = 1; dispLabelsOn = true;
+        if (dispSpeed) dispSpeed.value = '100';
+        if (dispLabelsBtn) dispLabelsBtn.setAttribute('aria-pressed', 'true');
+        dispUpdatePlayLabel();
+      });
+      if (dispSpeed) dispSpeed.addEventListener('input', function(){ dispSpeedMul = (parseInt(dispSpeed.value, 10) || 100) / 100; });
+      dispCanvas.addEventListener('pointerdown', function(e){
+        dispPointer.active = true; dispPointer.x = e.clientX; dispPointer.y = e.clientY;
+        dispPointer.down = true; dispPointer.moved = false;
+        dispPointer.lastX = e.clientX; dispPointer.lastY = e.clientY;
+        dispRotVel = 0;
+        try { dispCanvas.setPointerCapture(e.pointerId); } catch (err) {}
+        dispCanvas.classList.add('dragging');
+      });
+      dispCanvas.addEventListener('pointermove', function(e){
+        dispPointer.x = e.clientX; dispPointer.y = e.clientY; dispPointer.active = true;
+        if (dispPointer.down) {
+          var dx = e.clientX - dispPointer.lastX, dy = e.clientY - dispPointer.lastY;
+          if (Math.abs(dx) + Math.abs(dy) > 1.5) dispPointer.moved = true;
+          dispRot += dx * 0.006;
+          dispTilt = Math.max(-0.75, Math.min(0.75, dispTilt + dy * 0.0025));
+          dispRotVel = dx * 0.00055;
+          dispPointer.lastX = e.clientX; dispPointer.lastY = e.clientY;
+        }
+      });
+      dispCanvas.addEventListener('pointerup', function(e){
+        var wasDown = dispPointer.down;
+        dispPointer.down = false;
+        dispCanvas.classList.remove('dragging');
+        if (!wasDown) return;
+        if (!dispPointer.moved) {
+          var hit = dispFindHover(e.clientX, e.clientY);
+          if (hit) { closeDisplay(); openTarget(hit.target, { scroll: true, hash: true }); return; }
+          if (!dispPaused) dispPulses.push({ x: e.clientX, y: e.clientY, t0: performance.now(), max: Math.min(DW, DH) * 0.62 + 140, color: '232,93,26' });
+        }
+      });
+      dispCanvas.addEventListener('pointerleave', function(){ dispPointer.active = false; dispHover = null; dispUpdateTip(); });
+      dispCanvas.addEventListener('wheel', function(e){
+        e.preventDefault();
+        dispZoom = Math.max(0.55, Math.min(1.9, dispZoom * (e.deltaY < 0 ? 1.08 : 0.93)));
+      }, { passive: false });
+      window.addEventListener('resize', function(){ if (dispOpen) dispResize(); });
+      document.addEventListener('keydown', function(e){
+        var tag = (e.target && e.target.tagName || '').toLowerCase();
+        var typing = tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable);
+        if (dispOpen) {
+          if (e.key === 'Escape') { e.preventDefault(); closeDisplay(); }
+          else if (e.key === ' ' && !/^(button|input)$/i.test(tag)) { e.preventDefault(); dispPaused = !dispPaused; dispUpdatePlayLabel(); }
+          else if (e.key === 'l' || e.key === 'L') { if (dispLabelsBtn) dispLabelsBtn.click(); }
+          else if (e.key === 'r' || e.key === 'R') { if (dispResetBtn) dispResetBtn.click(); }
+          else if (e.key === 'p' || e.key === 'P') { if (!dispPaused) dispPulses.push({ x: DW * 0.5, y: DH * 0.5, t0: performance.now(), max: Math.min(DW, DH) * 0.62 + 140, color: '110,179,212' }); }
+          else if (e.key === 'Tab') {
+            var f = [dispCloseBtn, dispPlayBtn, dispSpeed, dispLabelsBtn, dispResetBtn].filter(Boolean);
+            if (f.length) {
+              var idx = f.indexOf(document.activeElement);
+              if (e.shiftKey) { if (idx <= 0) { e.preventDefault(); f[f.length - 1].focus(); } }
+              else if (idx === -1 || idx === f.length - 1) { e.preventDefault(); f[0].focus(); }
+            }
+          }
+          return;
+        }
+        if (typing) return;
+        if (e.key === 'f' || e.key === 'F') {
+          var sdlg = document.getElementById('searchDialog');
+          if (sdlg && sdlg.open) return;
+          e.preventDefault();
+          openDisplay(dispOpenBtn || document.body);
+        }
+      });
+    }
   }
 
   /* ---------- reveal helpers, deep links and search ---------- */
