@@ -1,0 +1,48 @@
+# PHONEDATA
+
+Portfolio data assets sorted out of the phone dump (`D:\phonme`, index of 2026-12-25) that are not yet on [FinalPortfolio](https://github.com/swappy-ops/FinalPortfolio). This repository is the staging area for content additions; nothing here is modified from the source files, only renamed to URL-safe kebab-case.
+
+Every file's original path, byte size, and SHA-256 is recorded in `manifest.json`.
+
+## Contents
+
+### `academic/`
+| File | Source | For |
+| --- | --- | --- |
+| `game-analysis-8-ball-pool.pdf` | `01-AMITY\Download\Game-Analysis-Assignment-8-Ball-Pool (1) copy.pdf` | College case study / assignment (Oct 2025) |
+| `graphic-design-task-1.pdf` | `01-AMITY\Download\Graphic Desiging task 1.pdf` | College artefact (May 2025) |
+| `intellidb-internship-assignment-graphics.pdf` | `01-AMITY\Download\IntelliDB Enterprise Internship Assignment - Graphics.pdf` | Internship assignment (Mar 2026) |
+| `scratch-games-guide.pdf` | `01-AMITY\Download\Scratch_Games_Guide_Swapnil_Karki.pdf` | Scratch guide carrying your name (Oct 2025) |
+
+### `experience/`
+| File | Source | For |
+| --- | --- | --- |
+| `resume.pdf` | `01-AMITY\Download\RESUME.pdf` | Downloadable resume for the portfolio |
+| `resume-internshala.pdf` | `01-AMITY\Download\SwapnilKarki_InternshalaResume.pdf` | Alternate resume |
+| `kind-beings-internship-tasks.pdf` | `01-AMITY\Download\12 Internship Tasks - Kind Beings.pdf` | Companion artefact for the Kind Beings fieldwork already on the site |
+
+### `protest/`
+| File | Source | For |
+| --- | --- | --- |
+| `police-as-performers.html` | `03-PROJECTS\protest-sansad-marg\Police as Performers.html` | Research protocol artefact for the Sansad Marg protest thread |
+
+### `web-artefacts/`
+| File | Source | For |
+| --- | --- | --- |
+| `kasar/kasar-devi-atlas.html` | `03-PROJECTS\kasar\Download\kasar-devi-atlas.html` | Earlier Kasar build (Kasar Devi Atlas - Geographic Intelligence System) |
+| `kasar/kasar-commons.html` | `03-PROJECTS\kasar\Download\kasar-commons.html` | Earlier Kasar build (Kasar Commons - Community Intelligence Platform) |
+| `kasar/kasar-devi-commons.html` | `03-PROJECTS\kasar\Download\kasar-devi-commons.html` | Earlier Kasar build (Kasar Devi Commons) |
+| `digidhaara/digidhaara-concept.html` | `03-PROJECTS\digidhaara\Download\digidhaara-concept.html` | DigiDhaara - Community Cloud |
+| `digidhaara/digidhaara-proposal.html` | `03-PROJECTS\digidhaara\Download\digidhaara-proposal.html` | DigiDhaara project proposal |
+| `digidhaara/digidhaara-quotation.html` | `03-PROJECTS\digidhaara\Download\digidhaara-quotation.html` | DigiDhaara quotation |
+| `stars-and-pines/stars-and-pines-dashboard.html` | `03-PROJECTS\web-artifacts\Download\stars-and-pines-dashboard.html` | Stars & Pines operations dashboard |
+| `stars-and-pines/stars-and-pines-operations-pack.zip` | `03-PROJECTS\stars-pines\Stars_Pines_Operations_Pack.zip` | Operations pack (install, nginx, firebase, checklist, recovery, flow audit) |
+| `earlier/swapnil-evolved.html` | `03-PROJECTS\web-artifacts\Download\swapnil_EVOLVED.html` | Earlier "Architecture of a Mind" single-file iteration |
+| `earlier/portfolio-earlier.html` | `03-PROJECTS\web-artifacts\Download\index.html` | Earlier single-file portfolio |
+| `earlier/bhaichara-cafe-earlier.html` | `03-PROJECTS\web-artifacts\Download\index-1.html` | Earlier Bhai-Chara Cafe build |
+
+## Deliberately not uploaded
+
+- Private and third-party material: chats (`05-PEOPLE-CHATS`, `nihari`), the Android WhatsApp backup, offer letters, other students' files (Niharika NTCC, ayush and Shubham Nayak scratch assignments), library books, downloaded media, APKs, and ROMs.
+- Files already in FinalPortfolio: `kasar-devi-digital-twin-5.html` (SHA-256 matches `public/artefacts/kasar-devi-digital-twin/index.html`), `stars-and-pines-v3.5(1).html` (matches `public/artefacts/stars-and-pines-site/index.html`), `campus-marketplace.html`, `menstrual-hygiene-station.html`, and `stars-and-pines-v2.html` (already covered by the site's Stars & Pines V2 entry).
+- Unclear authorship: `How to Make a Jumping Game in Scratch` (an email forward, not a PDF), `_Scratch.pdf`, `Stigmas script.docx`, `cleaned_faithful_transcript.pdf`, `GD_Task.pdf`, `aaparna`.
