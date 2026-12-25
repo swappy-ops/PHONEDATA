@@ -483,32 +483,69 @@
 
   body.display-open{overflow:hidden}
   .display-open .orbit-field{opacity:0}
-  .display{position:fixed;inset:0;z-index:150;background:radial-gradient(1100px 620px at 78% 22%,rgba(200,65,10,.18),transparent 60%),radial-gradient(900px 620px at 18% 82%,rgba(110,179,212,.10),transparent 60%),#040407;color:var(--ghost);overflow:hidden}
+  .display{position:fixed;inset:0;z-index:150;background:
+      radial-gradient(1000px 620px at 78% 20%,rgba(200,65,10,.16),transparent 62%),
+      radial-gradient(900px 620px at 16% 82%,rgba(110,179,212,.09),transparent 60%),
+      radial-gradient(700px 480px at 50% 50%,rgba(45,107,69,.08),transparent 70%),
+      #040407;color:var(--ghost);overflow:hidden}
   .display[hidden]{display:none}
-  #displayCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+  .display::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 95% at 50% 48%,transparent 52%,rgba(0,0,0,.55) 100%)}
+  #displayCanvas{position:absolute;inset:0;z-index:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}
   #displayCanvas.dragging{cursor:grabbing}
-  .display-bar{position:absolute;left:0;right:0;top:0;z-index:2;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;padding:14px clamp(14px,2.4vw,28px);background:linear-gradient(180deg,rgba(4,4,7,.94),rgba(4,4,7,.6) 72%,transparent);pointer-events:none}
-  .display-bar > *{pointer-events:auto}
-  .display-title{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ash)}
-  .display-title b{color:var(--light);font-weight:400}
-  .display-title .fh-dot{width:7px;height:7px;border-radius:50%;background:var(--flame);box-shadow:0 0 10px rgba(232,93,26,.8)}
-  .display-controls{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
-  .display-controls button{appearance:none;background:rgba(8,8,14,.72);border:1px solid var(--line-strong);padding:7px 10px;cursor:pointer;font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--ghost)}
-  .display-controls button:hover,.display-controls button:focus-visible{border-color:var(--flame);color:var(--light)}
-  .display-controls button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
-  .display-speed{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--ash);border:1px solid var(--line);padding:5px 9px;background:rgba(8,8,14,.72)}
-  .display-speed input{width:96px;accent-color:var(--flame)}
-  .display-tip{position:fixed;z-index:3;pointer-events:none;max-width:280px;padding:8px 10px;background:rgba(6,6,11,.95);border:1px solid var(--line-strong);font-family:var(--mono);font-size:10px;line-height:1.55;color:var(--ghost)}
-  .display-tip b{display:block;color:var(--gold);font-weight:400;font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:3px}
-  .display-tip span{display:block;color:var(--light);font-size:11px;letter-spacing:.01em}
-  .display-foot{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:12px clamp(14px,2.4vw,28px);text-align:center;font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--ash);background:linear-gradient(0deg,rgba(4,4,7,.92),transparent);pointer-events:none;line-height:1.8}
+  .display-nav{position:absolute;left:0;right:0;top:0;z-index:3;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px 20px;padding:15px clamp(16px,3vw,38px) 22px;background:linear-gradient(180deg,rgba(4,4,8,.95) 0%,rgba(4,4,8,.74) 62%,transparent 100%);pointer-events:none}
+  .display-nav > *{pointer-events:auto}
+  .dn-brand{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ash);white-space:nowrap}
+  .dn-glyph{width:9px;height:9px;border-radius:50%;background:var(--flame);box-shadow:0 0 12px rgba(232,93,26,.9),0 0 0 4px rgba(232,93,26,.14);flex:0 0 auto}
+  .dn-brand b{font-family:var(--sans);font-weight:700;font-stretch:condensed;font-size:22px;line-height:1;letter-spacing:.04em;color:var(--light);text-transform:uppercase}
+  .dn-brand b i{font-style:normal;color:var(--flame);margin-left:3px}
+  .dn-sub{font-size:8.5px;letter-spacing:.12em;color:var(--ash)}
+  .dn-focus{justify-self:center;display:flex;align-items:center;gap:2px;padding:4px;border:1px solid var(--line);border-radius:999px;background:rgba(8,8,14,.7);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);max-width:100%;overflow-x:auto;scrollbar-width:none}
+  .dn-focus::-webkit-scrollbar{display:none}
+  .dn-focus button{appearance:none;border:1px solid transparent;background:transparent;border-radius:999px;padding:8px 13px;cursor:pointer;font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--ash);white-space:nowrap;transition:color .18s ease,background .18s ease,border-color .18s ease}
+  .dn-focus button span{color:var(--gold);font-size:8px;margin-left:3px}
+  .dn-focus button:hover{color:var(--light)}
+  .dn-focus button[aria-pressed="true"]{color:var(--light);background:rgba(232,93,26,.16);border-color:rgba(232,93,26,.5)}
+  .dn-controls{justify-self:end;display:flex;align-items:center;gap:7px;font-family:var(--mono)}
+  .dn-controls button{appearance:none;background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 12px;cursor:pointer;font-family:var(--mono);font-size:8.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--ghost);white-space:nowrap;transition:border-color .18s ease,color .18s ease,background .18s ease}
+  .dn-controls button:hover,.dn-controls button:focus-visible{border-color:var(--flame);color:var(--light);background:rgba(232,93,26,.08)}
+  .dn-controls button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+  .dn-close{border-color:var(--line-strong)}
+  .dn-close kbd{font-family:var(--mono);font-size:8px;color:var(--ash);margin-left:4px}
+  .dn-speed{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:999px;padding:6px 11px;font-size:8.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--ash)}
+  .dn-speed input{-webkit-appearance:none;appearance:none;width:72px;height:2px;background:linear-gradient(90deg,var(--flame),var(--gold));border-radius:2px;cursor:pointer}
+  .dn-speed input::-webkit-slider-thumb{-webkit-appearance:none;width:11px;height:11px;border-radius:50%;background:var(--light);border:1px solid var(--flame);box-shadow:0 0 8px rgba(232,93,26,.6)}
+  .dn-speed input::-moz-range-thumb{width:10px;height:10px;border-radius:50%;background:var(--light);border:1px solid var(--flame)}
+  .dn-speed output{color:var(--light);font-size:8.5px;min-width:3.2em;text-align:right}
+  .display-tip{position:fixed;z-index:5;pointer-events:none;max-width:300px;padding:10px 12px;background:rgba(6,6,11,.96);border:1px solid var(--line-strong);border-left:2px solid var(--flame);font-family:var(--mono);font-size:10px;line-height:1.55;color:var(--ghost);box-shadow:0 14px 40px rgba(0,0,0,.5)}
+  .display-tip b{display:block;color:var(--gold);font-weight:400;font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
+  .display-tip span{display:block;color:var(--light);font-size:13px;letter-spacing:.01em;font-family:var(--sans);font-weight:600;font-stretch:condensed;text-transform:uppercase;line-height:1.2}
+  .display-foot{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:14px clamp(14px,2.4vw,30px) 16px;text-align:center;font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ash);background:linear-gradient(0deg,rgba(4,4,8,.94),transparent);pointer-events:none;line-height:1.9}
+  @media (max-width:1180px){
+    .display-nav{grid-template-columns:1fr;justify-items:center;gap:9px;padding:12px 14px 18px}
+    .dn-brand{justify-self:start}
+    .dn-controls{flex-wrap:wrap;justify-content:center}
+    .dn-focus{order:3;max-width:calc(100vw - 24px)}
+    .dn-sub{display:none}
+  }
   @media (max-width:760px){
-    .display-title .dt-long{display:none}
-    .display-speed input{width:70px}
-    .display-foot{font-size:8px}
-    .display-controls button{padding:7px 8px}
+    .display-nav{gap:7px;padding:10px 10px 14px}
+    .dn-brand b{font-size:19px}
+    .dn-sub{display:none}
+    .dn-controls{gap:5px}
+    .dn-controls button{padding:6px 9px;font-size:8px}
+    .dn-speed{padding:4px 8px}
+    .dn-speed span{display:none}
+    .dn-speed input{width:54px}
+    .dn-focus button{padding:6px 10px;font-size:8px}
+    .display-foot{font-size:8px;padding-bottom:10px}
   }
 
+  .bar{background:linear-gradient(180deg,rgba(7,7,12,.95),rgba(5,5,8,.84));box-shadow:inset 0 -1px rgba(255,255,255,.03)}
+  .nav a{position:relative;border-bottom-color:transparent;transition:color .18s ease,background .18s ease,border-radius .18s ease}
+  .nav a::after{content:"";position:absolute;left:9px;right:9px;bottom:2px;height:1px;background:linear-gradient(90deg,var(--flame),var(--gold));transform:scaleX(0);transform-origin:left;transition:transform .22s ease}
+  .nav a:hover::after{transform:scaleX(1)}
+  .nav a.active{color:var(--light);background:rgba(232,93,26,.12);border-bottom-color:transparent;border-radius:999px}
+  .nav a.active::after{transform:scaleX(1)}
   /* reveal */
   .js .reveal{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
   .js .reveal.in{opacity:1;transform:none}
@@ -3368,18 +3405,25 @@ else has been taken"</p>
 
 <div class="display" id="display" role="dialog" aria-modal="true" aria-labelledby="displayTitle" hidden>
   <canvas id="displayCanvas" aria-hidden="true"></canvas>
-  <div class="display-bar">
-    <div class="display-title"><span class="fh-dot" aria-hidden="true"></span><b id="displayTitle">Orbit display</b><span class="dt-long">55 entries: 8 people, 30 poems, 9 systems, 4 signals, 4 modes</span></div>
-    <div class="display-controls">
+  <header class="display-nav">
+    <div class="dn-brand"><span class="dn-glyph" aria-hidden="true"></span><b id="displayTitle">COGNITION <i>V5</i></b><span class="dn-sub">Orbit display · 55 entries</span></div>
+    <nav class="dn-focus" aria-label="Focus a cluster">
+      <button type="button" data-focus="all" aria-pressed="true">All</button>
+      <button type="button" data-focus="0" aria-pressed="false">People <span>8</span></button>
+      <button type="button" data-focus="1" aria-pressed="false">Poems <span>30</span></button>
+      <button type="button" data-focus="2" aria-pressed="false">Signals <span>8</span></button>
+      <button type="button" data-focus="3" aria-pressed="false">Systems <span>9</span></button>
+    </nav>
+    <div class="dn-controls">
+      <label class="dn-speed" title="Orbit speed"><span>Speed</span><input id="displaySpeed" type="range" min="25" max="250" step="5" value="100" aria-label="Orbit speed"><output id="displaySpeedOut">1.0x</output></label>
       <button type="button" id="displayPlay">Pause</button>
-      <label class="display-speed">Speed <input id="displaySpeed" type="range" min="25" max="250" step="5" value="100" aria-label="Orbit speed"></label>
       <button type="button" id="displayLabels" aria-pressed="true">Labels</button>
       <button type="button" id="displayReset">Reset</button>
-      <button type="button" id="displayClose">Close (Esc)</button>
+      <button type="button" id="displayClose" class="dn-close">Close <kbd>Esc</kbd></button>
     </div>
-  </div>
+  </header>
   <div class="display-tip" id="displayTip" hidden></div>
-  <div class="display-foot" id="displayFoot">Drag to rotate &middot; Scroll to zoom &middot; Click a dot to open its entry &middot; Click empty space to pulse &middot; P pulses &middot; Space pauses &middot; L labels &middot; R resets</div>
+  <div class="display-foot">Drag to rotate · Scroll to zoom · Click a dot to open its entry · Top nav or a cluster name focuses it · 0-4 focus · P pulse · Space pause · L labels · R reset</div>
 </div>
 
 <dialog class="search-dlg" id="searchDialog" aria-labelledby="searchTitle">
@@ -3823,19 +3867,31 @@ else has been taken"</p>
     var dispLabelsBtn = document.getElementById('displayLabels');
     var dispResetBtn = document.getElementById('displayReset');
     var dispSpeed = document.getElementById('displaySpeed');
+    var dispSpeedOut = document.getElementById('displaySpeedOut');
+    var dispFocusBtns = Array.prototype.slice.call(document.querySelectorAll('[data-focus]'));
     if (disp && dispCanvas && dispCanvas.getContext) {
       var dctx = dispCanvas.getContext('2d');
-      var DW = 0, DH = 0, DDPR = 1;
+      var DW = 0, DH = 0, DDPR = 1, DSAFE_TOP = 70, DSAFE_BOT = 44;
+      var DISP_ELLIPSE = 0.54;
+      var DISP_MONO = '"Cascadia Mono", Consolas, monospace';
+      var DISP_SANS = 'Bahnschrift, "DIN Alternate", "Arial Narrow", sans-serif';
       var dispRaf = null, dispLast = 0, dispTime = 0;
       var dispPaused = false, dispLabelsOn = true;
       var dispRot = 0, dispRotVel = 0, dispTilt = 0, dispZoom = 1, dispSpeedMul = 1;
-      var dispNodes = [], dispDecor = [], dispClusters = [], dispPulses = [];
+      var dispFocus = -1, dispFocusAmt = 0;
+      var dispNodes = [], dispDecor = [], dispClusters = [], dispPulses = [], dispStars = [], dispLinks = [];
       var dispHover = null, dispLastFocus = null;
       var dispPointer = { x: -9999, y: -9999, active: false, down: false, moved: false, lastX: 0, lastY: 0 };
 
       function dispRnd(seed){
         var s = seed % 2147483647; if (s <= 0) s += 2147483646;
         return function(){ s = s * 16807 % 2147483647; return (s - 1) / 2147483646; };
+      }
+      function dispIsSmall(){ return DW < 760; }
+      function dispCoreCenter(){
+        var small = dispIsSmall();
+        var base = Math.min(DW, DH);
+        return { x: DW * 0.5, y: DH * (small ? 0.552 : 0.525), base: base * (small ? 0.55 : 1) };
       }
       function collectDisplayData(){
         function grab(sel, kind){
@@ -3854,19 +3910,19 @@ else has been taken"</p>
       }
       function shortTitle(s){ s = String(s || ''); return s.length > 26 ? s.slice(0, 25) + '\u2026' : s; }
       function buildDisplay(){
-        dispClusters = []; dispNodes = []; dispDecor = []; dispHover = null;
-        var small = DW < 760;
+        dispClusters = []; dispNodes = []; dispDecor = []; dispLinks = []; dispHover = null;
+        var small = dispIsSmall();
         var data = collectDisplayData();
         var defs = small ? [
-          { key: 'people', label: 'PEOPLE', items: data.people, x: 0.5, y: 0.255, r: 0.32, rings: 2, nearOnly: true, palette: '232,93,26' },
-          { key: 'poems', label: 'POEMS', items: data.poems, x: 0.5, y: 0.452, r: 0.34, rings: 3, nearOnly: true, palette: '196,168,90' },
-          { key: 'signals', label: 'SIGNALS + MODES', items: data.signals, x: 0.5, y: 0.648, r: 0.32, rings: 2, nearOnly: true, palette: '45,107,69' },
-          { key: 'systems', label: 'SYSTEMS', items: data.systems, x: 0.5, y: 0.835, r: 0.33, rings: 3, nearOnly: true, palette: '110,179,212' }
+          { key: 'people', label: 'PEOPLE', items: data.people, x: 0.5, y: 0.30, r: 0.255, rings: 2, nearOnly: true, rotBase: 0.03, palette: '232,93,26' },
+          { key: 'poems', label: 'POEMS', items: data.poems, x: 0.5, y: 0.468, r: 0.255, rings: 3, nearOnly: true, rotBase: 0.06, palette: '196,168,90' },
+          { key: 'signals', label: 'SIGNALS + MODES', items: data.signals, x: 0.5, y: 0.636, r: 0.255, rings: 2, nearOnly: true, rotBase: -0.05, palette: '45,107,69' },
+          { key: 'systems', label: 'SYSTEMS', items: data.systems, x: 0.5, y: 0.802, r: 0.255, rings: 3, nearOnly: true, rotBase: -0.08, palette: '110,179,212' }
         ] : [
-          { key: 'people', label: 'PEOPLE', items: data.people, x: 0.24, y: 0.31, r: 0.215, rings: 2, nearOnly: false, palette: '232,93,26' },
-          { key: 'poems', label: 'POEMS', items: data.poems, x: 0.75, y: 0.30, r: 0.285, rings: 3, nearOnly: true, palette: '196,168,90' },
-          { key: 'signals', label: 'SIGNALS + MODES', items: data.signals, x: 0.24, y: 0.74, r: 0.21, rings: 2, nearOnly: false, palette: '45,107,69' },
-          { key: 'systems', label: 'SYSTEMS', items: data.systems, x: 0.75, y: 0.74, r: 0.225, rings: 3, nearOnly: true, palette: '110,179,212' }
+          { key: 'people', label: 'PEOPLE', items: data.people, x: 0.215, y: 0.295, r: 0.225, rings: 2, nearOnly: false, rotBase: -0.18, palette: '232,93,26' },
+          { key: 'poems', label: 'POEMS', items: data.poems, x: 0.785, y: 0.33, r: 0.30, rings: 3, nearOnly: true, rotBase: 0.12, palette: '196,168,90' },
+          { key: 'signals', label: 'SIGNALS + MODES', items: data.signals, x: 0.235, y: 0.75, r: 0.205, rings: 2, nearOnly: false, rotBase: 0.16, palette: '45,107,69' },
+          { key: 'systems', label: 'SYSTEMS', items: data.systems, x: 0.775, y: 0.765, r: 0.245, rings: 3, nearOnly: true, rotBase: -0.12, palette: '110,179,212' }
         ];
         var rnd = dispRnd(5512026);
         var counter = 0;
@@ -3876,31 +3932,59 @@ else has been taken"</p>
           var remaining = n;
           for (var r = 0; r < def.rings; r++) { var share = Math.ceil(remaining / (def.rings - r)); ringCounts.push(share); remaining -= share; }
           var counts = []; for (var z = 0; z < def.rings; z++) counts.push(0);
-          var cl = { label: def.label, x: def.x, y: def.y, r: def.r, palette: def.palette, rings: def.rings, nearOnly: def.nearOnly, count: n };
+          var cl = {
+            key: def.key, label: def.label, palette: def.palette, rings: def.rings, nearOnly: def.nearOnly, count: n,
+            nx: def.x, ny: def.y, nr: def.r, rotBase: def.rotBase,
+            x: def.x, y: def.y, r: def.r, vis: 1, focusK: 0, titleBox: null
+          };
           def.items.forEach(function(it){
             var ring = 0;
             for (var rr = 0; rr < def.rings; rr++) { if (counts[rr] < ringCounts[rr]) { ring = rr; break; } }
             counts[ring]++;
             var perRing = Math.max(1, ringCounts[ring]);
             var pos = counts[ring] - 1;
-            var ang = (pos / perRing) * Math.PI * 2 + ring * 0.82 + counter * 0.11;
-            var ringF = 0.46 + ring * (0.5 / Math.max(1, def.rings - 1));
+            var ang = (pos / perRing) * Math.PI * 2 + ring * 0.82 + counter * 0.11 + (rnd() - 0.5) * 0.30;
+            var ringF = 0.46 + ring * (0.5 / Math.max(1, def.rings - 1)) + (rnd() - 0.5) * 0.14;
+            ringF = Math.max(0.34, Math.min(1.10, ringF));
             var poem = def.key === 'poems';
             dispNodes.push({
               kind: it.kind, title: it.title, target: it.id, color: def.palette, cluster: ci,
               ring: ring, ringF: ringF, angle: ang,
               speed: (ring === 1 ? -1 : 1) * (0.05 + 0.04 / (ring + 1)) * (0.75 + rnd() * 0.5),
-              size: poem ? 2.3 : (def.key === 'people' ? 3.8 : 3.3),
+              size: poem ? (small ? 2.5 : 2.8) : (def.key === 'people' ? (small ? 3.8 : 4.4) : (def.key === 'signals' ? 3.7 : 4.0)),
               nearOnly: def.nearOnly || small, label: shortTitle(it.title)
             });
             counter++;
           });
-          var dn = small ? 6 : 12;
+          var dn = small ? 6 : 14;
           for (var d = 0; d < dn; d++) {
-            dispDecor.push({ cluster: ci, angle: rnd() * Math.PI * 2, radiusF: 0.38 + rnd() * 0.64, speed: (0.04 + rnd() * 0.11) * (rnd() < 0.5 ? -1 : 1), size: 0.5 + rnd() * 1.3, color: def.palette, alpha: 0.18 + rnd() * 0.32 });
+            dispDecor.push({ cluster: ci, angle: rnd() * Math.PI * 2, radiusF: 0.36 + rnd() * 0.78, speed: (0.04 + rnd() * 0.11) * (rnd() < 0.5 ? -1 : 1), size: 0.55 + rnd() * 1.35, color: def.palette, alpha: 0.2 + rnd() * 0.34 });
           }
           dispClusters.push(cl);
         });
+        // cross-cluster constellation links
+        var linkRnd = dispRnd(99173);
+        var targetLinks = small ? 6 : 12;
+        var guard = 0;
+        while (dispLinks.length < targetLinks && guard < 200 && dispNodes.length > 2) {
+          guard++;
+          var a = Math.floor(linkRnd() * dispNodes.length);
+          var b = Math.floor(linkRnd() * dispNodes.length);
+          if (a === b || dispNodes[a].cluster === dispNodes[b].cluster) continue;
+          if (dispLinks.some(function(lk){ return (lk.a === a && lk.b === b) || (lk.a === b && lk.b === a); })) continue;
+          dispLinks.push({ a: a, b: b, bend: (linkRnd() - 0.5) * 0.5, alpha: 0.05 + linkRnd() * 0.07 });
+        }
+        // background stars
+        var starCount = small ? 64 : 130;
+        for (var s = 0; s < starCount; s++) {
+          var sc = rnd();
+          dispStars.push({
+            x: rnd(), y: rnd(), size: 0.35 + rnd() * 1.15,
+            alpha: 0.10 + rnd() * 0.34, phase: rnd() * Math.PI * 2,
+            speed: 0.3 + rnd() * 1.2,
+            color: sc < 0.18 ? '196,168,90' : (sc < 0.36 ? '110,179,212' : '226,222,214')
+          });
+        }
       }
       function dispResize(){
         DDPR = Math.min(window.devicePixelRatio || 1, 1.75);
@@ -3909,19 +3993,59 @@ else has been taken"</p>
         dispCanvas.width = Math.round(DW * DDPR);
         dispCanvas.height = Math.round(DH * DDPR);
         dctx.setTransform(DDPR, 0, 0, DDPR, 0, 0);
+        var navEl = disp.querySelector('.display-nav');
+        var footEl = disp.querySelector('.display-foot');
+        DSAFE_TOP = navEl ? Math.max(62, Math.round(navEl.getBoundingClientRect().bottom) - 10) : 72;
+        DSAFE_BOT = footEl ? Math.max(30, Math.round(DH - footEl.getBoundingClientRect().top)) : 44;
         buildDisplay();
+        syncClusterInstant();
         if (dispOpen) dispDraw(dispTime, 0, performance.now());
       }
+      function dispClusterTargets(cl, ci){
+        var small = dispIsSmall();
+        if (dispFocus < 0) return { x: cl.nx, y: cl.ny, r: cl.nr, vis: 1, focusK: 0 };
+        if (dispFocus === ci) {
+          return { x: 0.5, y: small ? 0.545 : 0.525, r: small ? 0.47 : 0.40, vis: 1, focusK: 1 };
+        }
+        var push = small ? 0.22 : 0.15;
+        var ox = cl.nx - 0.5, oy = cl.ny - 0.5;
+        return { x: cl.nx + ox * push, y: cl.ny + oy * push, r: cl.nr * 0.8, vis: 0.07, focusK: 0 };
+      }
+      function syncClusterInstant(){
+        dispFocusAmt = dispFocus >= 0 ? 1 : 0;
+        dispClusters.forEach(function(cl, ci){
+          var t = dispClusterTargets(cl, ci);
+          cl.x = t.x; cl.y = t.y; cl.r = t.r; cl.vis = t.vis; cl.focusK = t.focusK;
+        });
+      }
+      function dispStepClusters(dt){
+        var ease = reduce ? 1 : 1 - Math.pow(0.0015, dt / 650);
+        var fTarget = dispFocus >= 0 ? 1 : 0;
+        dispFocusAmt += (fTarget - dispFocusAmt) * (reduce ? 1 : 1 - Math.pow(0.0015, dt / 520));
+        if (Math.abs(fTarget - dispFocusAmt) < 0.002) dispFocusAmt = fTarget;
+        for (var ci = 0; ci < dispClusters.length; ci++) {
+          var cl = dispClusters[ci];
+          var t = dispClusterTargets(cl, ci);
+          cl.x += (t.x - cl.x) * ease;
+          cl.y += (t.y - cl.y) * ease;
+          cl.r += (t.r - cl.r) * ease;
+          cl.vis += (t.vis - cl.vis) * ease;
+          cl.focusK += (t.focusK - cl.focusK) * ease;
+        }
+      }
       function dispClusterPos(cl){
-        return { x: cl.x * DW, y: cl.y * DH, R: Math.min(DW, DH) * cl.r * dispZoom };
+        var R = Math.min(DW, DH) * cl.r * dispZoom;
+        var maxR = Math.max(62, Math.min(DW * 0.47, DH * 0.5));
+        if (R > maxR) R = maxR;
+        return { x: cl.x * DW, y: cl.y * DH, R: R };
       }
       function dispNodePos(n){
         var cl = dispClusters[n.cluster];
         var c = dispClusterPos(cl);
         var ringR = c.R * n.ringF;
-        var ringRy = ringR * 0.42;
+        var ringRy = ringR * DISP_ELLIPSE;
         var ang = n.angle + dispTime * 0.0016 * n.speed + dispRot;
-        var tilt = dispTilt + Math.sin(dispTime * 0.00003 + n.cluster * 1.7) * 0.05;
+        var tilt = cl.rotBase + dispTilt + Math.sin(dispTime * 0.00003 + n.cluster * 1.7) * 0.045;
         var ex = Math.cos(ang) * ringR, ey = Math.sin(ang) * ringRy;
         return {
           x: c.x + ex * Math.cos(tilt) - ey * Math.sin(tilt),
@@ -3929,89 +4053,300 @@ else has been taken"</p>
           cx: c.x, cy: c.y, R: c.R
         };
       }
+      function dispDrawCore(t){
+        if (dispIsSmall()) return;
+        var a = 1 - dispFocusAmt;
+        if (a <= 0.02) return;
+        var core = dispCoreCenter();
+        var cx = core.x, cy = core.y, base = core.base;
+        dctx.save();
+        dctx.globalAlpha = a;
+        var g = dctx.createRadialGradient(cx, cy, 0, cx, cy, base * 0.24);
+        g.addColorStop(0, 'rgba(232,93,26,0.12)');
+        g.addColorStop(0.5, 'rgba(196,168,90,0.045)');
+        g.addColorStop(1, 'rgba(4,4,7,0)');
+        dctx.fillStyle = g;
+        dctx.beginPath(); dctx.arc(cx, cy, base * 0.24, 0, Math.PI * 2); dctx.fill();
+        dctx.lineWidth = 1;
+        dctx.strokeStyle = 'rgba(196,168,90,0.2)';
+        dctx.beginPath(); dctx.arc(cx, cy, base * 0.088, 0, Math.PI * 2); dctx.stroke();
+        dctx.strokeStyle = 'rgba(232,93,26,0.18)';
+        dctx.setLineDash([2, 7]);
+        dctx.save();
+        dctx.translate(cx, cy);
+        dctx.rotate(t * 0.00012);
+        dctx.beginPath(); dctx.arc(0, 0, base * 0.128, 0, Math.PI * 2); dctx.stroke();
+        dctx.restore();
+        dctx.setLineDash([]);
+        var tr = base * 0.168;
+        dctx.strokeStyle = 'rgba(240,235,227,0.12)';
+        for (var i = 0; i < 36; i++) {
+          var ang = (i / 36) * Math.PI * 2 + t * 0.00004;
+          var r2 = tr + (i % 3 === 0 ? 7 : 3);
+          dctx.beginPath();
+          dctx.moveTo(cx + Math.cos(ang) * tr, cy + Math.sin(ang) * tr);
+          dctx.lineTo(cx + Math.cos(ang) * r2, cy + Math.sin(ang) * r2);
+          dctx.stroke();
+        }
+        dctx.textAlign = 'center'; dctx.textBaseline = 'middle';
+        dctx.font = '700 ' + Math.round(base * 0.155) + 'px ' + DISP_SANS;
+        if (dctx.letterSpacing !== undefined) dctx.letterSpacing = '2px';
+        dctx.fillStyle = 'rgba(240,235,227,0.07)';
+        dctx.fillText('V5', cx, cy - base * 0.004);
+        dctx.font = '600 ' + (dispIsSmall() ? 7.5 : 8.5) + 'px ' + DISP_MONO;
+        if (dctx.letterSpacing !== undefined) dctx.letterSpacing = '2px';
+        dctx.fillStyle = 'rgba(196,168,90,0.62)';
+        dctx.fillText('COGNITION V5  \u00b7  55 ENTRIES  \u00b7  4 CLUSTERS', cx, cy + base * 0.125);
+        if (dctx.letterSpacing !== undefined) dctx.letterSpacing = '0px';
+        dctx.restore();
+      }
+      function dispDrawSpokes(){
+        var a = 1 - dispFocusAmt;
+        if (a <= 0.02) return;
+        var core = dispCoreCenter();
+        dctx.save();
+        dispClusters.forEach(function(cl){
+          var c = dispClusterPos(cl);
+          var dx = c.x - core.x, dy = c.y - core.y;
+          var d = Math.hypot(dx, dy) || 1;
+          var ex = c.x - (dx / d) * c.R * 0.34, ey = c.y - (dy / d) * c.R * DISP_ELLIPSE * 0.66;
+          var g = dctx.createLinearGradient(core.x, core.y, ex, ey);
+          g.addColorStop(0, 'rgba(' + cl.palette + ',0)');
+          g.addColorStop(0.55, 'rgba(' + cl.palette + ',' + (0.11 * a).toFixed(3) + ')');
+          g.addColorStop(1, 'rgba(' + cl.palette + ',0)');
+          dctx.strokeStyle = g;
+          dctx.lineWidth = 1;
+          dctx.beginPath(); dctx.moveTo(core.x, core.y); dctx.lineTo(ex, ey); dctx.stroke();
+        });
+        dctx.restore();
+      }
+      function dispDrawClusterTitle(cl, c, t){
+        var small = dispIsSmall();
+        var titleSize = small ? 16 : 25;
+        var subSize = small ? 8.5 : 9.5;
+        var y = c.y - c.R * DISP_ELLIPSE - (small ? 15 : 24);
+        var minY = DSAFE_TOP + (small ? 14 : 18);
+        if (y < minY) y = minY;
+        var gap = small ? 6 : 10;
+        var sub = cl.count < 10 ? '0' + cl.count : String(cl.count);
+        dctx.save();
+        dctx.font = '700 ' + titleSize + 'px ' + DISP_SANS;
+        if (dctx.letterSpacing !== undefined) dctx.letterSpacing = (small ? '1.2px' : '2.2px');
+        var nw = dctx.measureText(cl.label).width;
+        dctx.font = '600 ' + subSize + 'px ' + DISP_MONO;
+        if (dctx.letterSpacing !== undefined) dctx.letterSpacing = '1px';
+        var sw = dctx.measureText(sub).width;
+        var total = nw + gap + sw;
+        var left = c.x - total / 2;
+        if (left < 10) left = 10;
+        if (left + total > DW - 10) left = DW - 10 - total;
+        dctx.textAlign = 'left'; dctx.textBaseline = 'middle';
+        dctx.font = '700 ' + titleSize + 'px ' + DISP_SANS;
+        if (dctx.letterSpacing !== undefined) dctx.letterSpacing = (small ? '1.2px' : '2.2px');
+        dctx.fillStyle = 'rgba(240,235,227,0.94)';
+        dctx.fillText(cl.label, left, y);
+        dctx.font = '600 ' + subSize + 'px ' + DISP_MONO;
+        if (dctx.letterSpacing !== undefined) dctx.letterSpacing = '1px';
+        dctx.fillStyle = 'rgba(' + cl.palette + ',1)';
+        dctx.fillText(sub, left + nw + gap, y + 1);
+        if (dctx.letterSpacing !== undefined) dctx.letterSpacing = '0px';
+        dctx.strokeStyle = 'rgba(' + cl.palette + ',0.55)';
+        dctx.lineWidth = 1;
+        dctx.beginPath(); dctx.moveTo(left, y + titleSize * 0.62 + 3); dctx.lineTo(left + Math.min(46, total), y + titleSize * 0.62 + 3); dctx.stroke();
+        dctx.restore();
+        cl.titleBox = { x: left - 8, y: y - titleSize * 0.7, w: total + 16, h: titleSize * 1.4 + 8 };
+      }
       function dispDraw(t, dt, now){
         if (!DW || !DH) return;
+        var small = dispIsSmall();
+        var core = dispCoreCenter();
         dctx.clearRect(0, 0, DW, DH);
+
+        // star field
+        for (var si = 0; si < dispStars.length; si++) {
+          var st = dispStars[si];
+          var tw = 0.55 + 0.45 * Math.sin(t * 0.0011 * st.speed + st.phase);
+          dctx.globalAlpha = (1 - 0.55 * dispFocusAmt) * st.alpha * tw;
+          dctx.fillStyle = 'rgb(' + st.color + ')';
+          dctx.beginPath(); dctx.arc(st.x * DW, st.y * DH, st.size, 0, Math.PI * 2); dctx.fill();
+        }
+        dctx.globalAlpha = 1;
+
+        dispDrawCore(t);
+        dispDrawSpokes();
+
+        // cross-cluster constellation links
+        if (dispLinks.length) {
+          dctx.save();
+          var linkMul = 1 - 0.65 * dispFocusAmt;
+          for (var li = 0; li < dispLinks.length; li++) {
+            var lk = dispLinks[li];
+            var na = dispNodes[lk.a], nb = dispNodes[lk.b];
+            if (!na || !nb) continue;
+            var ca = dispClusters[na.cluster], cb = dispClusters[nb.cluster];
+            var pa = dispNodePos(na), pb = dispNodePos(nb);
+            var mx = (pa.x + pb.x) / 2 + (core.x - (pa.x + pb.x) / 2) * lk.bend;
+            var my = (pa.y + pb.y) / 2 + (core.y - (pa.y + pb.y) / 2) * lk.bend;
+            var linkAlpha = lk.alpha * linkMul * Math.max(0.35, Math.min(ca.vis, cb.vis));
+            dctx.strokeStyle = 'rgba(' + na.color + ',' + linkAlpha.toFixed(3) + ')';
+            dctx.lineWidth = 0.8;
+            dctx.beginPath(); dctx.moveTo(pa.x, pa.y); dctx.quadraticCurveTo(mx, my, pb.x, pb.y); dctx.stroke();
+          }
+          dctx.restore();
+        }
+
+        var labelFont = '600 ' + (small ? 10 : 11.5) + 'px ' + DISP_MONO;
         dispClusters.forEach(function(cl, ci){
           var c = dispClusterPos(cl);
-          var g = dctx.createRadialGradient(c.x, c.y, 0, c.x, c.y, c.R * 0.92);
-          g.addColorStop(0, 'rgba(' + cl.palette + ',0.11)');
+          var R = c.R;
+          var vis = cl.vis;
+          if (vis < 0.02) { cl.titleBox = null; return; }
+          var tilt = cl.rotBase + dispTilt + Math.sin(t * 0.00003 + ci * 1.7) * 0.045;
+
+          dctx.save();
+          dctx.globalAlpha = vis;
+          var g = dctx.createRadialGradient(c.x, c.y, 0, c.x, c.y, R * 1.06);
+          g.addColorStop(0, 'rgba(' + cl.palette + ',' + (0.13 + 0.05 * cl.focusK).toFixed(3) + ')');
           g.addColorStop(1, 'rgba(4,4,7,0)');
           dctx.fillStyle = g;
-          dctx.beginPath(); dctx.arc(c.x, c.y, c.R * 0.92, 0, Math.PI * 2); dctx.fill();
-          var tilt = dispTilt + Math.sin(t * 0.00003 + ci * 1.7) * 0.05;
+          dctx.beginPath(); dctx.arc(c.x, c.y, R * 1.06, 0, Math.PI * 2); dctx.fill();
           for (var r = 0; r < cl.rings; r++) {
-            var rr = c.R * (0.46 + r * (0.5 / Math.max(1, cl.rings - 1)));
+            var rr = R * (0.46 + r * (0.5 / Math.max(1, cl.rings - 1)));
             dctx.save();
             dctx.translate(c.x, c.y);
             dctx.rotate(tilt);
             dctx.lineWidth = 1;
-            dctx.strokeStyle = 'rgba(' + cl.palette + ',0.22)';
-            dctx.beginPath(); dctx.ellipse(0, 0, rr, rr * 0.42, 0, 0, Math.PI * 2); dctx.stroke();
-            dctx.strokeStyle = 'rgba(255,255,255,0.045)';
-            dctx.beginPath(); dctx.ellipse(0, 0, rr + 7, rr * 0.42 + 3, 0, 0, Math.PI * 2); dctx.stroke();
+            dctx.strokeStyle = 'rgba(' + cl.palette + ',0.30)';
+            dctx.beginPath(); dctx.ellipse(0, 0, rr, rr * DISP_ELLIPSE, 0, 0, Math.PI * 2); dctx.stroke();
+            dctx.strokeStyle = 'rgba(255,255,255,0.055)';
+            dctx.beginPath(); dctx.ellipse(0, 0, rr + 8, rr * DISP_ELLIPSE + 4, 0, 0, Math.PI * 2); dctx.stroke();
+            var beadAng = t * 0.00035 * (r % 2 ? -1 : 1) * (1 + r * 0.4) + ci * 1.3 + r * 0.9;
+            dctx.fillStyle = 'rgba(240,235,227,0.55)';
+            dctx.beginPath(); dctx.arc(Math.cos(beadAng) * rr, Math.sin(beadAng) * rr * DISP_ELLIPSE, 1.4, 0, Math.PI * 2); dctx.fill();
             dctx.restore();
           }
-          dctx.font = '600 10px "Cascadia Mono", Consolas, monospace';
-          dctx.fillStyle = 'rgba(196,168,90,0.85)';
-          dctx.textAlign = 'center'; dctx.textBaseline = 'alphabetic';
-          dctx.fillText(cl.label + ' \u00b7 ' + cl.count, c.x, Math.max(78, c.y - c.R * 0.56 - 14));
           dispDecor.forEach(function(d){
             if (d.cluster !== ci) return;
-            var dr = c.R * d.radiusF;
+            var dr = R * d.radiusF;
             var ang = d.angle + t * 0.0011 * d.speed * dispSpeedMul + dispRot;
-            var ex = Math.cos(ang) * dr, ey = Math.sin(ang) * dr * 0.42;
+            var ex = Math.cos(ang) * dr, ey = Math.sin(ang) * dr * DISP_ELLIPSE;
             var x = c.x + ex * Math.cos(tilt) - ey * Math.sin(tilt);
             var y = c.y + ex * Math.sin(tilt) + ey * Math.cos(tilt);
             dctx.fillStyle = 'rgba(' + d.color + ',' + d.alpha.toFixed(3) + ')';
             dctx.beginPath(); dctx.arc(x, y, d.size, 0, Math.PI * 2); dctx.fill();
           });
-        });
-        var labelFont = '600 11px "Cascadia Mono", Consolas, monospace';
-        dispNodes.forEach(function(n){
-          var pos = dispNodePos(n);
-          var cl = dispClusters[n.cluster];
-          var hovered = dispHover === n;
-          var near = dispPointer.active && Math.hypot(dispPointer.x - pos.x, dispPointer.y - pos.y) < 72;
-          dctx.strokeStyle = hovered ? 'rgba(' + n.color + ',0.6)' : 'rgba(255,255,255,' + (n.nearOnly ? 0.045 : 0.11) + ')';
-          dctx.lineWidth = hovered ? 1.2 : 1;
-          dctx.beginPath();
-          dctx.moveTo(pos.cx, pos.cy);
-          dctx.quadraticCurveTo((pos.cx + pos.x) / 2, (pos.cy + pos.y) / 2 - 6, pos.x, pos.y);
-          dctx.stroke();
-          var sz = n.size * (hovered ? 1.9 : 1) * Math.min(1.5, dispZoom);
-          if (hovered || near) {
-            dctx.fillStyle = 'rgba(' + n.color + ',0.16)';
-            dctx.beginPath(); dctx.arc(pos.x, pos.y, sz + 12, 0, Math.PI * 2); dctx.fill();
+          dctx.restore();
+
+          dctx.save();
+          dctx.globalAlpha = vis;
+          dispDrawClusterTitle(cl, c, t);
+          dctx.restore();
+
+          var drawNodes = [];
+          for (var ni = 0; ni < dispNodes.length; ni++) {
+            var n = dispNodes[ni];
+            if (n.cluster !== ci) continue;
+            var pos = dispNodePos(n);
+            var hovered = dispHover === n;
+            var near = dispPointer.active && !dispPointer.down && Math.hypot(dispPointer.x - pos.x, dispPointer.y - pos.y) < 78;
+            var activeA = Math.max(vis, (hovered || near) ? 1 : 0);
+            if (activeA < 0.015) continue;
+            var sz = n.size * (hovered ? 1.75 : 1) * (1 + 0.30 * cl.focusK) * Math.min(1.45, dispZoom);
+            drawNodes.push({ n: n, pos: pos, hovered: hovered, near: near, activeA: activeA });
+            dctx.save();
+            dctx.globalAlpha = activeA;
+            dctx.strokeStyle = hovered ? 'rgba(' + n.color + ',0.8)' : 'rgba(255,255,255,' + ((n.nearOnly ? 0.05 : 0.13) * (0.6 + 0.4 * cl.focusK)).toFixed(3) + ')';
+            dctx.lineWidth = hovered ? 1.3 : 1;
+            dctx.beginPath();
+            dctx.moveTo(pos.cx, pos.cy);
+            dctx.quadraticCurveTo((pos.cx + pos.x) / 2, (pos.cy + pos.y) / 2 - 6, pos.x, pos.y);
+            dctx.stroke();
+            if (hovered || near) {
+              var hg = dctx.createRadialGradient(pos.x, pos.y, 0, pos.x, pos.y, sz * 4.2 + 14);
+              hg.addColorStop(0, 'rgba(' + n.color + ',0.4)');
+              hg.addColorStop(1, 'rgba(' + n.color + ',0)');
+              dctx.fillStyle = hg;
+              dctx.beginPath(); dctx.arc(pos.x, pos.y, sz * 4.2 + 14, 0, Math.PI * 2); dctx.fill();
+            } else {
+              dctx.fillStyle = 'rgba(' + n.color + ',0.14)';
+              dctx.beginPath(); dctx.arc(pos.x, pos.y, sz + 5, 0, Math.PI * 2); dctx.fill();
+            }
+            dctx.fillStyle = 'rgba(' + n.color + ',' + (hovered ? 1 : 0.9).toFixed(3) + ')';
+            dctx.beginPath(); dctx.arc(pos.x, pos.y, Math.max(1.4, sz), 0, Math.PI * 2); dctx.fill();
+            if (sz > 2.4) {
+              dctx.fillStyle = 'rgba(255,248,238,' + (hovered ? 0.85 : 0.45).toFixed(3) + ')';
+              dctx.beginPath(); dctx.arc(pos.x - sz * 0.22, pos.y - sz * 0.25, Math.max(0.6, sz * 0.28), 0, Math.PI * 2); dctx.fill();
+            }
+            if (hovered) {
+              dctx.strokeStyle = 'rgba(240,235,227,0.8)';
+              dctx.lineWidth = 1;
+              dctx.beginPath(); dctx.arc(pos.x, pos.y, Math.max(2, sz) + 7, 0, Math.PI * 2); dctx.stroke();
+            }
+            dctx.restore();
           }
-          dctx.fillStyle = 'rgba(' + n.color + ',' + (hovered ? 0.98 : 0.84) + ')';
-          dctx.beginPath(); dctx.arc(pos.x, pos.y, Math.max(1.3, sz), 0, Math.PI * 2); dctx.fill();
-          if (hovered) {
-            dctx.strokeStyle = 'rgba(240,235,227,0.75)';
-            dctx.lineWidth = 1;
-            dctx.beginPath(); dctx.arc(pos.x, pos.y, Math.max(2, sz) + 7, 0, Math.PI * 2); dctx.stroke();
-          }
-          var showLabel = dispLabelsOn && (!n.nearOnly || hovered || near);
-          if (showLabel) {
+
+          // labels, placed in priority order with collision avoidance
+          var occupied = [];
+          if (cl.titleBox) occupied.push(cl.titleBox);
+          drawNodes.sort(function(a, b){
+            var pa = a.hovered ? 0 : (a.near ? 1 : 2), pb = b.hovered ? 0 : (b.near ? 1 : 2);
+            return pa - pb;
+          });
+          var focusedCluster = dispFocus === ci;
+          for (var lni = 0; lni < drawNodes.length; lni++) {
+            var dn = drawNodes[lni];
+            var nn = dn.n;
+            var showLabel = dispLabelsOn && (dn.hovered || dn.near || (!small && (focusedCluster || (!nn.nearOnly && vis > 0.5))));
+            if (!showLabel) continue;
             dctx.font = labelFont;
-            dctx.fillStyle = hovered ? 'rgba(240,235,227,0.98)' : 'rgba(212,207,200,0.84)';
-            var vx = pos.x - pos.cx, vy = pos.y - pos.cy;
+            var lw = dctx.measureText(nn.label).width;
+            var p2 = dn.pos;
+            var vx = p2.x - p2.cx, vy = p2.y - p2.cy;
             var vlen = Math.hypot(vx, vy) || 1;
             var ux = vx / vlen, uy = vy / vlen;
-            var lw = dctx.measureText(n.label).width;
-            var lx, ly;
-            if (ux > 0.3) { lx = pos.x + 12 + ux * 5; ly = pos.y + uy * 11; }
-            else if (ux < -0.3) { lx = pos.x - 12 - lw + ux * 5; ly = pos.y + uy * 11; }
-            else if (uy < 0) { lx = pos.x - lw / 2; ly = pos.y - 20; }
-            else { lx = pos.x - lw / 2; ly = pos.y + 20; }
-            if (lx < 8) lx = 8;
-            if (lx + lw > DW - 8) lx = DW - 8 - lw;
-            ly += (n.nearOnly ? 0 : ((n.ring % 3) - 1) * 3);
+            var order;
+            if (ux > 0.25) order = ['right', 'top', 'bottom', 'left'];
+            else if (ux < -0.25) order = ['left', 'top', 'bottom', 'right'];
+            else if (uy < 0) order = ['top', 'right', 'left', 'bottom'];
+            else order = ['bottom', 'right', 'left', 'top'];
+            var chosen = null, preferred = null;
+            for (var oi = 0; oi < order.length; oi++) {
+              var lx, ly;
+              if (order[oi] === 'right') { lx = p2.x + 12; ly = p2.y + uy * 5; }
+              else if (order[oi] === 'left') { lx = p2.x - 12 - lw; ly = p2.y + uy * 5; }
+              else if (order[oi] === 'top') { lx = p2.x - lw / 2; ly = p2.y - 18; }
+              else { lx = p2.x - lw / 2; ly = p2.y + 18; }
+              if (lx < 8) lx = 8;
+              if (lx + lw > DW - 8) lx = DW - 8 - lw;
+              if (ly < DSAFE_TOP + 12) ly = DSAFE_TOP + 12;
+              if (ly > DH - DSAFE_BOT - 10) ly = DH - DSAFE_BOT - 10;
+              var rect = { x: lx - 3, y: ly - 8, w: lw + 6, h: 16, lx: lx, ly: ly };
+              if (!preferred) preferred = rect;
+              var clash = false;
+              for (var ki = 0; ki < occupied.length; ki++) {
+                var o = occupied[ki];
+                if (rect.x < o.x + o.w + 3 && rect.x + rect.w + 3 > o.x && rect.y < o.y + o.h + 3 && rect.y + rect.h + 3 > o.y) { clash = true; break; }
+              }
+              if (!clash) { chosen = rect; break; }
+            }
+            if (!chosen) {
+              if (dn.hovered || dn.near) chosen = preferred;
+              else continue;
+            }
+            occupied.push(chosen);
+            dctx.save();
+            dctx.globalAlpha = dn.activeA;
+            dctx.shadowColor = 'rgba(4,4,7,0.95)';
+            dctx.shadowBlur = 6;
+            dctx.fillStyle = dn.hovered ? 'rgba(246,242,234,0.98)' : (focusedCluster ? 'rgba(228,224,217,0.95)' : 'rgba(212,207,200,0.84)');
             dctx.textAlign = 'left';
             dctx.textBaseline = 'middle';
-            dctx.fillText(n.label, lx, ly);
+            dctx.fillText(nn.label, chosen.lx, chosen.ly);
+            dctx.restore();
           }
         });
+        dctx.globalAlpha = 1;
+
         for (var pi = dispPulses.length - 1; pi >= 0; pi--) {
           var p = dispPulses[pi];
           var age = Math.max(0, (now - p.t0) / 1000);
@@ -4033,15 +4368,23 @@ else has been taken"</p>
         }
       }
       function dispFindHover(x, y){
-        var best = null, bestD = 26;
+        var best = null, bestD = 30;
         for (var i = 0; i < dispNodes.length; i++) {
           var n = dispNodes[i];
           var pos = dispNodePos(n);
           var d = Math.hypot(x - pos.x, y - pos.y);
-          var lim = n.nearOnly ? (DW < 760 ? 22 : 16) : 24;
+          var lim = n.nearOnly ? (DW < 760 ? 24 : 18) : 26;
           if (d < lim && d < bestD) { bestD = d; best = n; }
         }
         return best;
+      }
+      function dispFindTitle(x, y){
+        for (var i = 0; i < dispClusters.length; i++) {
+          var b = dispClusters[i].titleBox;
+          if (!b || dispClusters[i].vis < 0.35) continue;
+          if (x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h) return i;
+        }
+        return -1;
       }
       function dispUpdateTip(){
         if (!dispTip) return;
@@ -4051,13 +4394,43 @@ else has been taken"</p>
           var b = document.createElement('b'); b.textContent = dispHover.kind.toUpperCase() + ' \u00b7 CLICK TO OPEN';
           var s = document.createElement('span'); s.textContent = dispHover.title;
           dispTip.appendChild(b); dispTip.appendChild(s);
-          dispTip.style.left = Math.max(8, Math.min(window.innerWidth - 290, dispPointer.x + 16)) + 'px';
-          dispTip.style.top = Math.max(8, Math.min(window.innerHeight - 70, dispPointer.y + 16)) + 'px';
+          dispTip.style.left = Math.max(8, Math.min(window.innerWidth - 300, dispPointer.x + 16)) + 'px';
+          dispTip.style.top = Math.max(8, Math.min(window.innerHeight - 90, dispPointer.y + 16)) + 'px';
         } else {
           dispTip.hidden = true;
         }
       }
       function dispUpdatePlayLabel(){ if (dispPlayBtn) dispPlayBtn.textContent = dispPaused ? 'Play' : 'Pause'; }
+      function dispUpdateSpeedOut(){ if (dispSpeedOut) dispSpeedOut.textContent = (Math.round(dispSpeedMul * 10) / 10).toFixed(1) + 'x'; }
+      function updateFocusButtons(){
+        dispFocusBtns.forEach(function(btn){
+          var v = btn.getAttribute('data-focus');
+          var on = v === 'all' ? dispFocus < 0 : (parseInt(v, 10) === dispFocus);
+          btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+      }
+      function setDisplayFocus(i){
+        if (i < 0 || i >= dispClusters.length) i = -1;
+        if (dispFocus === i) { updateFocusButtons(); return; }
+        dispFocus = i;
+        dispRotVel = 0;
+        updateFocusButtons();
+      }
+      function dispTabStops(){
+        var list = dispFocusBtns.slice();
+        [dispSpeed, dispPlayBtn, dispLabelsBtn, dispResetBtn, dispCloseBtn].forEach(function(el){ if (el) list.push(el); });
+        return list;
+      }
+      function resetDisplay(){
+        dispRot = 0; dispRotVel = 0; dispTilt = 0; dispZoom = 1; dispTime = 0; dispPulses = []; dispHover = null;
+        dispPaused = reduce; dispSpeedMul = 1; dispLabelsOn = true; dispFocus = -1;
+        if (dispSpeed) dispSpeed.value = '100';
+        if (dispLabelsBtn) dispLabelsBtn.setAttribute('aria-pressed', 'true');
+        dispUpdatePlayLabel();
+        dispUpdateSpeedOut();
+        updateFocusButtons();
+        syncClusterInstant();
+      }
       function dispLoop(now){
         if (!dispOpen) { dispRaf = null; return; }
         if (!dispLast) dispLast = now;
@@ -4069,10 +4442,11 @@ else has been taken"</p>
           dispRotVel *= Math.pow(0.93, dt / 16.6);
           if (Math.abs(dispRotVel) < 0.00008) dispRotVel = 0;
         }
+        dispStepClusters(dt);
         if (dispPointer.active) {
           dispHover = dispFindHover(dispPointer.x, dispPointer.y);
           dispUpdateTip();
-          dispCanvas.style.cursor = dispHover ? 'pointer' : (dispPointer.down ? 'grabbing' : 'grab');
+          dispCanvas.style.cursor = dispHover ? 'pointer' : (dispPointer.down ? 'grabbing' : (dispFindTitle(dispPointer.x, dispPointer.y) >= 0 ? 'pointer' : 'grab'));
         } else if (dispHover) {
           dispHover = null; dispUpdateTip();
         }
@@ -4089,11 +4463,14 @@ else has been taken"</p>
         dispPaused = reduce;
         dispTime = 0; dispRot = 0; dispRotVel = 0; dispTilt = 0; dispZoom = 1; dispSpeedMul = 1;
         dispPulses = []; dispHover = null; dispLabelsOn = true;
+        dispFocus = -1; dispFocusAmt = 0; updateFocusButtons();
         dispPointer.active = false; dispPointer.down = false; dispPointer.moved = false;
         if (dispSpeed) dispSpeed.value = '100';
         if (dispLabelsBtn) dispLabelsBtn.setAttribute('aria-pressed', 'true');
         dispUpdatePlayLabel();
+        dispUpdateSpeedOut();
         dispResize();
+        syncClusterInstant();
         if (dispCloseBtn) dispCloseBtn.focus();
         dispLast = 0;
         if (!dispRaf) dispRaf = requestAnimationFrame(dispLoop);
@@ -4113,14 +4490,18 @@ else has been taken"</p>
       if (dispCloseBtn) dispCloseBtn.addEventListener('click', closeDisplay);
       if (dispPlayBtn) dispPlayBtn.addEventListener('click', function(){ dispPaused = !dispPaused; dispUpdatePlayLabel(); });
       if (dispLabelsBtn) dispLabelsBtn.addEventListener('click', function(){ dispLabelsOn = !dispLabelsOn; dispLabelsBtn.setAttribute('aria-pressed', dispLabelsOn ? 'true' : 'false'); });
-      if (dispResetBtn) dispResetBtn.addEventListener('click', function(){
-        dispRot = 0; dispRotVel = 0; dispTilt = 0; dispZoom = 1; dispTime = 0; dispPulses = [];
-        dispPaused = reduce; dispSpeedMul = 1; dispLabelsOn = true;
-        if (dispSpeed) dispSpeed.value = '100';
-        if (dispLabelsBtn) dispLabelsBtn.setAttribute('aria-pressed', 'true');
-        dispUpdatePlayLabel();
+      if (dispResetBtn) dispResetBtn.addEventListener('click', resetDisplay);
+      if (dispSpeed) dispSpeed.addEventListener('input', function(){
+        dispSpeedMul = (parseInt(dispSpeed.value, 10) || 100) / 100;
+        dispUpdateSpeedOut();
       });
-      if (dispSpeed) dispSpeed.addEventListener('input', function(){ dispSpeedMul = (parseInt(dispSpeed.value, 10) || 100) / 100; });
+      dispFocusBtns.forEach(function(btn){
+        btn.addEventListener('click', function(){
+          var v = btn.getAttribute('data-focus');
+          if (v === 'all') setDisplayFocus(-1);
+          else setDisplayFocus(parseInt(v, 10));
+        });
+      });
       dispCanvas.addEventListener('pointerdown', function(e){
         dispPointer.active = true; dispPointer.x = e.clientX; dispPointer.y = e.clientY;
         dispPointer.down = true; dispPointer.moved = false;
@@ -4148,7 +4529,13 @@ else has been taken"</p>
         if (!dispPointer.moved) {
           var hit = dispFindHover(e.clientX, e.clientY);
           if (hit) { closeDisplay(); openTarget(hit.target, { scroll: true, hash: true }); return; }
-          if (!dispPaused) dispPulses.push({ x: e.clientX, y: e.clientY, t0: performance.now(), max: Math.min(DW, DH) * 0.62 + 140, color: '232,93,26' });
+          var ti = dispFindTitle(e.clientX, e.clientY);
+          if (ti >= 0) { setDisplayFocus(dispFocus === ti ? -1 : ti); return; }
+          if (!dispPaused) {
+            var core = dispCoreCenter();
+            var maxPulse = Math.hypot(Math.max(core.x, DW - core.x), Math.max(core.y, DH - core.y)) + 60;
+            dispPulses.push({ x: e.clientX, y: e.clientY, t0: performance.now(), max: maxPulse, color: '232,93,26' });
+          }
         }
       });
       dispCanvas.addEventListener('pointerleave', function(){ dispPointer.active = false; dispHover = null; dispUpdateTip(); });
@@ -4165,9 +4552,19 @@ else has been taken"</p>
           else if (e.key === ' ' && !/^(button|input)$/i.test(tag)) { e.preventDefault(); dispPaused = !dispPaused; dispUpdatePlayLabel(); }
           else if (e.key === 'l' || e.key === 'L') { if (dispLabelsBtn) dispLabelsBtn.click(); }
           else if (e.key === 'r' || e.key === 'R') { if (dispResetBtn) dispResetBtn.click(); }
-          else if (e.key === 'p' || e.key === 'P') { if (!dispPaused) dispPulses.push({ x: DW * 0.5, y: DH * 0.5, t0: performance.now(), max: Math.min(DW, DH) * 0.62 + 140, color: '110,179,212' }); }
+          else if (e.key === 'p' || e.key === 'P') {
+            if (!dispPaused) {
+              var core = dispCoreCenter();
+              var maxPulse = Math.hypot(Math.max(core.x, DW - core.x), Math.max(core.y, DH - core.y)) + 60;
+              dispPulses.push({ x: core.x, y: core.y, t0: performance.now(), max: maxPulse, color: '110,179,212' });
+            }
+          }
+          else if (!typing && e.key >= '0' && e.key <= '4') {
+            e.preventDefault();
+            setDisplayFocus(e.key === '0' ? -1 : parseInt(e.key, 10) - 1);
+          }
           else if (e.key === 'Tab') {
-            var f = [dispCloseBtn, dispPlayBtn, dispSpeed, dispLabelsBtn, dispResetBtn].filter(Boolean);
+            var f = dispTabStops();
             if (f.length) {
               var idx = f.indexOf(document.activeElement);
               if (e.shiftKey) { if (idx <= 0) { e.preventDefault(); f[f.length - 1].focus(); } }
