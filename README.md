@@ -6,6 +6,10 @@ Every file's original path, byte size, and SHA-256 is recorded in `manifest.json
 
 Browse the files at [swappy-ops.github.io/PHONEDATA](https://swappy-ops.github.io/PHONEDATA/).
 
+## Hosted build: COGNITION v5
+
+[COGNITION v5](https://swappy-ops.github.io/PHONEDATA/cognition-v5/) is a new single-file build hosted in this repo at `cognition-v5/index.html`, separate from the 15 phone-dump files above and not listed in `manifest.json`. It evolves the earlier EVOLVED page (`web-artefacts/earlier/swapnil-evolved.html`) and COGNITION v4, merging the relational map, replacing the presentational metrics with counts from the journal export, and mapping the four cognitive modes to public repositories. Source: `cognition-v5/index.html`.
+
 ## Contents
 
 ### `academic/`

@@ -1,0 +1,1453 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COGNITION v5 - The Architecture of a Mind - Swapnil S. Karki</title>
+<meta name="description" content="COGNITION v5: the cognitive architecture document, rebuilt as a single-file system atlas. Architecture, relational map, compression archive, signals, profile, voltage theory, state monitor, and the public repositories where the four modes were shipped.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050508'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23e85d1a'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+  :root{
+    --void:#050508;
+    --deep:#07070d;
+    --panel:#0a0a12;
+    --panel-2:#0e0e18;
+    --ember:#c8410a;
+    --flame:#e85d1a;
+    --ash:#8a8a9a;
+    --smoke:#2a2a38;
+    --line:rgba(255,255,255,.09);
+    --line-strong:rgba(255,255,255,.16);
+    --ghost:#d4cfc8;
+    --light:#f0ebe3;
+    --reactor:#0d1f16;
+    --reactor-glow:#2d6b45;
+    --reactor-text:#8fca9f;
+    --gold:#c4a85a;
+    --cold:#1a2a3a;
+    --ice:#6eb3d4;
+    --sans:"Bahnschrift","DIN Alternate","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+    --serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+    --mono:"Cascadia Mono","JetBrains Mono","SFMono-Regular",Consolas,Menlo,monospace;
+    --max:1240px;
+    --gut:clamp(18px,4vw,48px);
+    --bar:54px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + 18px);-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:
+      radial-gradient(900px 520px at 84% -6%,rgba(200,65,10,.17),transparent 62%),
+      radial-gradient(760px 520px at -8% 26%,rgba(110,179,212,.06),transparent 60%),
+      var(--void);
+    color:var(--ghost);
+    font-family:var(--serif);
+    font-size:16px;
+    line-height:1.65;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--flame);color:#0a0503}
+  img,canvas,svg{max-width:100%;display:block}
+  a{color:inherit}
+  button{font:inherit;color:inherit}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .skip{
+    position:fixed;left:12px;top:-60px;z-index:200;background:var(--gold);color:#0a0a0a;
+    padding:10px 14px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;
+    transition:top .15s ease;
+  }
+  .skip:focus{top:10px}
+  .wrap{width:min(var(--max),100% - (var(--gut) * 2));margin-inline:auto}
+
+  /* top bar */
+  .bar{
+    position:fixed;inset:0 0 auto 0;height:var(--bar);z-index:100;
+    display:flex;align-items:center;gap:18px;
+    padding:0 clamp(12px,2.4vw,28px);
+    background:rgba(5,5,8,.86);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .brand{
+    flex:0 0 auto;display:inline-flex;align-items:center;gap:9px;text-decoration:none;
+    font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--light);white-space:nowrap;
+  }
+  .brand i{width:8px;height:8px;border-radius:50%;background:var(--flame);box-shadow:0 0 10px rgba(232,93,26,.8);flex:0 0 auto}
+  .brand b{color:var(--gold);font-weight:700}
+  .nav{margin-left:auto;min-width:0;overflow-x:auto;scrollbar-width:none}
+  .nav::-webkit-scrollbar{display:none}
+  .nav ul{display:flex;gap:2px;list-style:none;margin:0;padding:0;width:max-content}
+  .nav a{
+    display:block;padding:7px 9px;text-decoration:none;white-space:nowrap;
+    font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ash);
+    border-bottom:1px solid transparent;
+  }
+  .nav a:hover{color:var(--light)}
+  .nav a.active{color:var(--flame);border-bottom-color:var(--flame)}
+  .progress{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:transparent}
+  .progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ice),var(--flame));transition:width .08s linear}
+
+  /* hero */
+  .hero{position:relative;min-height:min(880px,100svh);display:flex;align-items:center;padding:calc(var(--bar) + 44px) 0 52px;overflow:hidden;scroll-margin-top:0}
+  #reactor{position:absolute;inset:0;width:100%;height:100%;opacity:.62;pointer-events:none;z-index:0}
+  .hero::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(5,5,8,.92) 0%,rgba(5,5,8,.62) 44%,rgba(5,5,8,.18) 100%)}
+  .hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(280px,.62fr);gap:clamp(24px,4vw,56px);align-items:end}
+  .kicker{margin:0 0 18px;font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--flame)}
+  .hero h1{
+    margin:0;font-family:var(--sans);font-weight:700;font-stretch:condensed;text-transform:uppercase;
+    font-size:clamp(72px,14.5vw,196px);line-height:.82;letter-spacing:-.02em;color:var(--light);
+    display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .16em;
+  }
+  .hero h1 .v{font-size:.36em;color:var(--flame);letter-spacing:0;line-height:1;transform:translateY(-.18em)}
+  .hero-name{margin:18px 0 0;font-family:var(--mono);font-size:clamp(12px,1.4vw,14px);letter-spacing:.17em;text-transform:uppercase;color:var(--gold)}
+  .hero-name span{color:var(--ash);margin:0 6px}
+  .hero-lede{margin:22px 0 0;max-width:38ch;font-size:clamp(17px,1.6vw,20px);line-height:1.55;color:var(--ghost)}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 0}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;text-decoration:none;cursor:pointer;
+    padding:12px 16px;border:1px solid var(--flame);background:rgba(232,93,26,.12);color:var(--light);
+    font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+    transition:background .15s ease,border-color .15s ease;
+  }
+  .btn:hover{background:rgba(232,93,26,.24)}
+  .btn.ghost{border-color:var(--line-strong);background:transparent;color:var(--ghost)}
+  .btn.ghost:hover{border-color:var(--ice);color:var(--light)}
+  .hero-meta{margin:30px 0 0;font-family:var(--mono);font-size:10.5px;line-height:1.9;letter-spacing:.1em;text-transform:uppercase;color:var(--ash)}
+  .hero-meta span{color:var(--smoke);margin:0 5px}
+  .telemetry{
+    background:rgba(8,8,14,.82);border:1px solid var(--line);padding:20px 22px 18px;
+    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  }
+  .tele-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin:0 0 6px;font-family:var(--mono);font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--ice)}
+  .tele-head em{font-style:normal;color:var(--gold);font-size:9.5px}
+  .telemetry dl{margin:0}
+  .telemetry dl div{display:flex;justify-content:space-between;gap:14px;align-items:baseline;padding:10px 0;border-top:1px solid var(--line)}
+  .telemetry dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--ash)}
+  .telemetry dd{margin:0;font-family:var(--sans);font-weight:600;font-stretch:condensed;font-size:22px;letter-spacing:.01em;color:var(--light);text-align:right;white-space:nowrap}
+  .telemetry dd small{font-family:var(--mono);font-size:10px;font-weight:400;color:var(--ash);letter-spacing:.04em}
+  .tele-note{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line);font-family:var(--mono);font-size:9.5px;line-height:1.65;color:var(--ash)}
+
+  /* ticker */
+  .ticker{overflow:hidden;background:var(--deep);border-block:1px solid var(--line);padding:11px 0}
+  .ticker-track{display:flex;gap:0;width:max-content;animation:ticker 46s linear infinite}
+  .ticker-track p{margin:0;padding:0 28px;white-space:nowrap;font-family:var(--mono);font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--ash)}
+  .ticker-track p b{color:var(--flame);font-weight:400}
+  .ticker-track p i{font-style:normal;color:var(--ice)}
+  @keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* sections */
+  .sec{padding:clamp(56px,8vw,110px) 0;border-top:1px solid var(--line);position:relative}
+  .sec-head{display:grid;grid-template-columns:96px minmax(0,1fr);gap:clamp(14px,2.6vw,34px);align-items:start;margin-bottom:clamp(28px,4vw,50px)}
+  .sec-num{padding-top:8px;border-top:1px solid var(--gold);font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--gold)}
+  .sec-kicker{margin:0 0 10px;font-family:var(--mono);font-size:10.5px;letter-spacing:.17em;text-transform:uppercase;color:var(--flame)}
+  .sec-title{
+    margin:0;font-family:var(--sans);font-weight:700;font-stretch:condensed;text-transform:uppercase;
+    font-size:clamp(44px,7.4vw,94px);line-height:.86;letter-spacing:-.015em;color:var(--light);
+  }
+  .sec-lede{margin:16px 0 0;max-width:64ch;font-family:var(--mono);font-size:11.5px;line-height:1.8;color:var(--ash)}
+
+  /* architecture */
+  .arch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+  .arch-cell{position:relative;padding:clamp(20px,2.8vw,34px);border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(10,10,18,.42)}
+  .arch-cell::before{content:attr(data-n);position:absolute;right:18px;top:12px;font-family:var(--sans);font-weight:700;font-stretch:condensed;font-size:58px;line-height:1;color:rgba(255,255,255,.05)}
+  .arch-label{margin:0 0 12px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+  .arch h3{margin:0 0 14px;font-family:var(--sans);font-weight:600;font-stretch:condensed;text-transform:uppercase;font-size:clamp(24px,2.5vw,34px);line-height:.98;letter-spacing:.005em;color:var(--light);max-width:22ch}
+  .arch p{margin:0;font-size:16px;line-height:1.72;color:var(--ghost)}
+  .arch em{color:var(--light)}
+  .arch-cell:nth-child(2) h3{border-left:2px solid var(--flame);padding-left:12px}
+  .arch-cell:nth-child(4) h3{border-left:2px solid var(--reactor-glow);padding-left:12px}
+
+  /* relations */
+  .rel{display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr);gap:clamp(16px,2.6vw,36px);align-items:start}
+  .rel-tabs{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line)}
+  .rel-tab{
+    appearance:none;background:transparent;border:0;border-bottom:1px solid var(--line);border-left:2px solid transparent;
+    padding:13px 12px;display:grid;grid-template-columns:30px minmax(0,1fr);gap:2px 8px;text-align:left;cursor:pointer;
+    transition:background .15s ease,border-color .15s ease;
+  }
+  .rel-tab:hover{background:rgba(255,255,255,.03)}
+  .rel-tab .idx{grid-row:span 2;font-family:var(--mono);font-size:10px;color:var(--gold);padding-top:2px}
+  .rel-tab .nm{font-family:var(--mono);font-size:12px;letter-spacing:.11em;text-transform:uppercase;color:var(--ghost)}
+  .rel-tab .ph{font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--ash);line-height:1.45}
+  .rel-tab[aria-selected="true"],.rel-tab.is-active{background:var(--panel-2);border-left-color:var(--flame)}
+  .rel-tab[aria-selected="true"] .nm,.rel-tab.is-active .nm{color:var(--light)}
+  .rel-panel{
+    background:linear-gradient(160deg,rgba(14,14,24,.92),rgba(8,8,14,.92));
+    border:1px solid var(--line);padding:clamp(22px,3.6vw,42px);min-height:420px;display:flex;flex-direction:column;
+  }
+  .rel-panel[hidden]{display:none}
+  .rel-phase{margin:0 0 10px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--flame)}
+  .rel-name{margin:0;font-family:var(--sans);font-weight:700;font-stretch:condensed;text-transform:uppercase;font-size:clamp(42px,6vw,76px);line-height:.9;color:var(--light)}
+  .rel-quote{margin:18px 0 22px;padding-left:18px;border-left:2px solid var(--flame);font-style:italic;font-size:clamp(18px,2vw,22px);line-height:1.45;color:var(--light);max-width:40ch}
+  .rel-body p{margin:0 0 14px;font-size:16.5px;line-height:1.75;color:var(--ghost);max-width:68ch}
+  .rel-body em{color:var(--light)}
+  .rel-alt{margin-top:6px;padding-top:14px;border-top:1px dashed var(--line-strong)}
+  .rel-alt .alt-label{display:block;margin-bottom:6px;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ash)}
+  .rel-alt blockquote{margin:0 0 10px;font-style:italic;color:var(--gold);font-size:16px;line-height:1.5}
+  .rel-foot{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:auto;padding-top:22px}
+  .rel-count{font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--ash)}
+  .rel-nav{display:flex;gap:8px}
+  .step{
+    appearance:none;background:transparent;border:1px solid var(--line-strong);width:42px;height:42px;cursor:pointer;
+    font-family:var(--mono);font-size:14px;color:var(--light);transition:border-color .15s ease,background .15s ease;
+  }
+  .step:hover{border-color:var(--flame);background:rgba(232,93,26,.12)}
+
+  /* compression archive */
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;padding:0;border:0}
+  .chip{
+    appearance:none;background:transparent;border:1px solid var(--line);padding:9px 12px;cursor:pointer;
+    font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ash);
+    transition:border-color .15s ease,color .15s ease,background .15s ease;
+  }
+  .chip:hover{border-color:var(--line-strong);color:var(--light)}
+  .chip[aria-pressed="true"]{border-color:var(--flame);color:var(--light);background:rgba(232,93,26,.12)}
+  .chip b{color:var(--gold);font-weight:400;margin-left:4px}
+  .poems{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+  .poem{padding:clamp(20px,2.6vw,32px);border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(10,10,18,.35);display:flex;flex-direction:column}
+  .poem[hidden]{display:none}
+  .poem-top{display:flex;justify-content:space-between;gap:12px;margin:0 0 12px;font-family:var(--mono);font-size:9.5px;letter-spacing:.15em;text-transform:uppercase}
+  .poem-top .n{color:var(--gold)}
+  .poem-top .lang{color:var(--ice)}
+  .poem h3{margin:0 0 14px;font-family:var(--sans);font-weight:700;font-stretch:condensed;text-transform:uppercase;font-size:clamp(24px,2.6vw,32px);line-height:.95;color:var(--light)}
+  .poem-text{margin:0 0 18px;white-space:pre-line;font-size:16.5px;line-height:1.68;color:var(--ghost)}
+  .poem-date{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--ash)}
+  .filter-status{margin:0 0 14px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ash);min-height:1.5em}
+
+  /* signals */
+  .signals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .signal{display:flex;flex-direction:column;background:rgba(10,10,18,.42);border:1px solid var(--line);padding:clamp(20px,2.6vw,30px)}
+  .signal-label{margin:0 0 12px;font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--ash)}
+  .signal h3{margin:0 0 14px;font-family:var(--sans);font-weight:700;font-stretch:condensed;text-transform:uppercase;font-size:clamp(26px,2.8vw,36px);line-height:.95;color:var(--light)}
+  .signal p{margin:0 0 18px;font-size:16px;line-height:1.72;color:var(--ghost)}
+  .transcript{margin-top:auto;padding:16px 18px;border-left:2px solid var(--ice);background:rgba(5,5,9,.72);font-family:var(--mono);font-size:12px;line-height:1.75;color:var(--ghost)}
+  .transcript .who{display:block;margin:0 0 4px;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ice)}
+  .transcript .who + .who,.transcript br + .who{margin-top:12px}
+  .transcript p{margin:0 0 12px;font:inherit;color:inherit;line-height:inherit}
+  .transcript p:last-child{margin-bottom:0}
+
+  /* profile */
+  .profile{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+  .prof-col{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(18px,2.4vw,28px);background:rgba(10,10,18,.35)}
+  .prof-title{margin:0 0 4px;font-family:var(--mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--flame);display:flex;align-items:center;gap:8px}
+  .prof-title::before{content:"";width:18px;height:1px;background:currentColor;display:inline-block}
+  .prof-col[data-accent="cold"] .prof-title{color:var(--ice)}
+  .prof-col[data-accent="gold"] .prof-title{color:var(--gold)}
+  .prof-col ul{list-style:none;margin:10px 0 0;padding:0}
+  .prof-col li{padding:11px 0;border-top:1px solid var(--line);font-size:15.5px;line-height:1.55;color:var(--ghost)}
+
+  /* voltage */
+  .voltage{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(22px,4vw,56px);align-items:start}
+  .pull{margin:0;padding:4px 0 0 22px;border-left:2px solid var(--flame);font-style:italic;font-size:clamp(22px,3vw,31px);line-height:1.34;color:var(--light)}
+  .pull footer{margin-top:16px;font-style:normal;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ash)}
+  .voltage-body p{margin:0 0 16px;font-size:16.5px;line-height:1.78;color:var(--ghost)}
+  .voltage-body p:last-child{margin-bottom:0}
+  .voltage-body em{color:var(--light)}
+  .voltage-body .quote-line{display:inline;color:var(--gold);font-style:italic}
+
+  /* reactor band */
+  .reactor{
+    margin-top:clamp(30px,4vw,48px);border:1px solid rgba(45,107,69,.55);padding:clamp(28px,5vw,64px);text-align:center;position:relative;overflow:hidden;
+    background:
+      repeating-radial-gradient(circle at 50% 50%,rgba(45,107,69,.16) 0 1px,transparent 1px 42px),
+      radial-gradient(620px 300px at 50% 50%,rgba(45,107,69,.34),rgba(13,31,22,.5) 55%,rgba(5,5,8,.92) 100%);
+  }
+  .reactor .r-label{margin:0 0 18px;font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--reactor-text)}
+  .reactor blockquote{margin:0 auto;max-width:22ch;font-size:clamp(26px,4.4vw,52px);line-height:1.04;letter-spacing:-.01em;color:var(--light);font-weight:400}
+  .reactor blockquote em{color:var(--reactor-text);font-style:italic}
+  .reactor .r-meta{margin:24px auto 0;max-width:74ch;font-family:var(--mono);font-size:10px;line-height:1.8;letter-spacing:.13em;text-transform:uppercase;color:var(--ghost)}
+  .reactor-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:24px 0 0;padding:0;list-style:none}
+  .reactor-tags li{border:1px solid rgba(143,202,159,.32);padding:7px 10px;font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--reactor-text)}
+
+  /* monitor */
+  .monitor-stats{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0;list-style:none}
+  .monitor-stats li{border:1px solid var(--line);padding:10px 12px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--ash);background:rgba(10,10,18,.38)}
+  .monitor-stats b{color:var(--light);font-weight:400}
+  .monitor{border-top:1px solid var(--line)}
+  .year{display:grid;grid-template-columns:110px minmax(0,1fr);gap:clamp(10px,2vw,26px);border-bottom:1px solid var(--line);padding:18px 0}
+  .year-label{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--gold);padding-top:4px}
+  .year-label small{display:block;margin-top:4px;font-size:9px;color:var(--ash);letter-spacing:.1em}
+  .entries{display:flex;flex-direction:column}
+  .entry{display:grid;grid-template-columns:104px minmax(0,1fr);gap:clamp(10px,2vw,22px);padding:14px 0;border-top:1px solid var(--line)}
+  .entry:first-child{border-top:0;padding-top:0}
+  .entry:last-child{padding-bottom:0}
+  .entry-date{font-family:var(--mono);font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--ash);padding-top:3px}
+  .entry p{margin:0;white-space:pre-line;font-size:16.5px;line-height:1.7;color:var(--ghost)}
+  .monitor-note{margin:16px 0 0;font-family:var(--mono);font-size:9.5px;line-height:1.7;color:var(--ash);max-width:88ch}
+
+  /* systems */
+  .sys-intro{margin:0 0 28px;max-width:66ch;font-size:17px;line-height:1.7;color:var(--ghost)}
+  .sys-group{border-top:1px solid var(--line);padding:24px 0 30px}
+  .sys-group:last-of-type{padding-bottom:6px}
+  .sys-mode{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;margin:0 0 16px}
+  .sys-mode .m-idx{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--gold)}
+  .sys-mode h3{margin:0;font-family:var(--sans);font-weight:600;font-stretch:condensed;text-transform:uppercase;font-size:clamp(24px,2.7vw,34px);line-height:1;color:var(--light)}
+  .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .card{display:flex;flex-direction:column;gap:10px;background:linear-gradient(165deg,rgba(14,14,24,.86),rgba(7,7,13,.86));border:1px solid var(--line);padding:clamp(18px,2.2vw,26px);transition:border-color .15s ease}
+  .card:hover{border-color:var(--line-strong)}
+  .card-top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-family:var(--mono);font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--ash)}
+  .card-top .repo{color:var(--ice)}
+  .card h4{margin:0;font-family:var(--sans);font-weight:700;font-stretch:condensed;text-transform:uppercase;font-size:clamp(22px,2.2vw,28px);line-height:1;color:var(--light)}
+  .card p{margin:0;font-size:15.5px;line-height:1.68;color:var(--ghost)}
+  .card-meta{margin:0;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ash)}
+  .card-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
+  .card-links a{
+    text-decoration:none;padding:8px 10px;border:1px solid var(--line-strong);
+    font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--light);
+    transition:border-color .15s ease,color .15s ease;
+  }
+  .card-links a:hover{border-color:var(--flame);color:var(--flame)}
+  .sys-note{margin:24px 0 0;font-family:var(--mono);font-size:9.5px;line-height:1.75;color:var(--ash);max-width:90ch}
+
+  /* final */
+  .final{padding:clamp(64px,9vw,120px) 0;border-top:1px solid var(--line);text-align:left}
+  .final-text{max-width:900px;margin:0 auto}
+  .final-text p{margin:0;font-size:clamp(18px,2.4vw,27px);line-height:1.5;color:var(--ghost)}
+  .final-text p strong{font-weight:400;color:var(--light)}
+  .final-text em{font-style:italic;color:var(--light)}
+  .final-text em.hot{color:var(--flame)}
+  .final-sig{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;margin:34px 0 0;padding-top:16px;border-top:1px solid var(--line);font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ash)}
+  .lineage{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0}
+  .lineage a{text-decoration:none;padding:9px 12px;border:1px solid var(--line);font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ghost)}
+  .lineage a:hover{border-color:var(--flame);color:var(--flame)}
+  .lineage a[aria-current="page"]{border-color:var(--gold);color:var(--gold)}
+  .foot{border-top:1px solid var(--line);padding:22px 0 40px;font-family:var(--mono);font-size:9.5px;line-height:1.8;letter-spacing:.1em;text-transform:uppercase;color:var(--ash)}
+  .foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+  .foot a{text-decoration-color:var(--smoke);text-underline-offset:3px}
+  .foot a:hover{color:var(--light)}
+
+  /* reveal */
+  .js .reveal{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
+  .js .reveal.in{opacity:1;transform:none}
+
+  /* responsive */
+  @media (max-width:980px){
+    .hero-inner{grid-template-columns:1fr;align-items:start;gap:30px}
+    .hero{min-height:auto;padding-top:calc(var(--bar) + 56px)}
+    #reactor{opacity:.34}
+    .hero::after{background:linear-gradient(180deg,rgba(5,5,8,.7) 0%,rgba(5,5,8,.45) 50%,rgba(5,5,8,.9) 100%)}
+    .telemetry{max-width:520px}
+    .arch{grid-template-columns:1fr}
+    .rel{grid-template-columns:1fr}
+    .rel-tabs{flex-direction:row;overflow-x:auto;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding-bottom:0;scrollbar-width:none}
+    .rel-tabs::-webkit-scrollbar{display:none}
+    .rel-tab{flex:0 0 auto;border-bottom:0;border-left:0;border-right:1px solid var(--line);border-top:2px solid transparent;padding:11px 14px;grid-template-columns:auto auto;gap:6px 8px}
+    .rel-tab .idx{grid-row:auto;padding-top:0}
+    .rel-tab .ph{display:none}
+    .rel-tab[aria-selected="true"],.rel-tab.is-active{border-top-color:var(--flame)}
+    .rel-panel{min-height:0}
+    .profile{grid-template-columns:1fr}
+    .voltage{grid-template-columns:1fr}
+    .hero h1{font-size:clamp(64px,17vw,150px)}
+  }
+  @media (max-width:760px){
+    #reactor{display:none}
+    .signals{grid-template-columns:1fr}
+    .poems{grid-template-columns:1fr}
+    .cards{grid-template-columns:1fr}
+    .sec-head{grid-template-columns:1fr;gap:10px}
+    .sec-num{width:max-content;padding:6px 10px 6px 0}
+    .year{grid-template-columns:1fr;gap:8px}
+    .year-label{display:flex;align-items:baseline;gap:10px;padding-top:0}
+    .year-label small{margin-top:0}
+    .entry{grid-template-columns:1fr;gap:4px}
+    .entry-date{padding-top:0}
+    .brand span.long{display:none}
+    .hero-meta{line-height:2}
+  }
+  @media (max-width:420px){
+    .hero h1{font-size:clamp(54px,17vw,84px)}
+    .nav a{padding:7px 7px;font-size:9.5px}
+    .ticker-track p{font-size:9.5px;padding:0 18px}
+    .telemetry{padding:16px}
+    .rel-quote{padding-left:14px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none !important;transition:none !important}
+    .ticker-track{width:auto;flex-wrap:wrap}
+    .ticker-track p{white-space:normal;padding:2px 16px}
+    .ticker-track p + p{display:none}
+    .js .reveal{opacity:1;transform:none}
+  }
+  @media print{
+    .bar,.ticker,.skip,#reactor,.rel-nav,.filters,.progress{display:none !important}
+    body{background:#fff;color:#111}
+    .sec,.final{border-color:#ccc;padding:24px 0}
+    .sec-title,.arch h3,.rel-name,.poem h3,.signal h3,.card h4,.hero h1{color:#111}
+    .sec-lede,.arch p,.poem-text,.signal p,.entry p,.card p,.rel-body p{color:#222}
+    .rel-panel[hidden],.poem[hidden]{display:block !important}
+  }
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <a class="brand" href="#top"><i aria-hidden="true"></i>SSK <span class="long">// COGNITION</span> <b>V5</b></a>
+  <nav class="nav" aria-label="Sections">
+    <ul>
+      <li><a href="#architecture">Architecture</a></li>
+      <li><a href="#relations">Relations</a></li>
+      <li><a href="#archive">Archive</a></li>
+      <li><a href="#signals">Signals</a></li>
+      <li><a href="#profile">Profile</a></li>
+      <li><a href="#voltage">Voltage</a></li>
+      <li><a href="#monitor">Monitor</a></li>
+      <li><a href="#systems">Systems</a></li>
+      <li><a href="#final">Final</a></li>
+    </ul>
+  </nav>
+  <div class="progress" aria-hidden="true"><span id="progress"></span></div>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-title">
+    <canvas id="reactor" aria-hidden="true"></canvas>
+    <div class="wrap hero-inner">
+      <div class="hero-main">
+        <p class="kicker">COGNITIVE ARCHITECTURE &middot; DOCUMENT 005 &middot; V5</p>
+        <h1 id="hero-title">COGNITION <span class="v">V5</span></h1>
+        <p class="hero-name">SWAPNIL S. KARKI <span>&middot;</span> THE ARCHITECTURE OF A MIND</p>
+        <p class="hero-lede">Not a romance history. Not an emotional diary. The evolution of a consciousness architecture learning how to integrate, transmit, stabilise, and sustain.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#architecture">Enter the system</a>
+          <a class="btn ghost" href="#systems">Repositories, mapped</a>
+        </div>
+        <p class="hero-meta">28.5355&deg;N 77.3910&deg;E <span>&middot;</span> NOIDA, UP <span>&middot;</span> MAY 2026 <span>&middot;</span> ONGOING <span>&middot;</span> BUILD 05, DEC 2026</p>
+      </div>
+
+      <aside class="telemetry" aria-label="Archive telemetry">
+        <p class="tele-head">ARCHIVE TELEMETRY <em>COUNTED</em></p>
+        <dl>
+          <div><dt>Dated entries</dt><dd>237 <small>rows</small></dd></div>
+          <div><dt>Words logged</dt><dd>57,957</dd></div>
+          <div><dt>Span</dt><dd>2023 <small>to</small> 2026</dd></div>
+          <div><dt>Peak year</dt><dd>2025 <small>161 entries</small></dd></div>
+          <div><dt>Poems shown</dt><dd>6 <small>selected</small></dd></div>
+          <div><dt>Public systems</dt><dd>9 <small>repositories</small></dd></div>
+        </dl>
+        <p class="tele-note">Counted from the archive journal export (237 dated rows, 27 Aug 2023 to 12 May 2026) and the public repositories linked below. The percentages in earlier builds were a presentational device.</p>
+      </aside>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <p><b>Earlier</b> &mdash; a wandering fire &nbsp;&middot;&nbsp; <i>Now</i> &mdash; a reactor building a city around itself &nbsp;&middot;&nbsp; <b>Earlier</b> &mdash; explosive emergence &nbsp;&middot;&nbsp; <i>Now</i> &mdash; sustainable infrastructure &nbsp;&middot;&nbsp;</p>
+      <p><b>Earlier</b> &mdash; a wandering fire &nbsp;&middot;&nbsp; <i>Now</i> &mdash; a reactor building a city around itself &nbsp;&middot;&nbsp; <b>Earlier</b> &mdash; explosive emergence &nbsp;&middot;&nbsp; <i>Now</i> &mdash; sustainable infrastructure &nbsp;&middot;&nbsp;</p>
+    </div>
+  </div>
+
+  <!-- 01 ARCHITECTURE -->
+  <section class="sec" id="architecture" aria-labelledby="t-architecture">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <div class="sec-num">01 / SUBSTRATE</div>
+        <div>
+          <p class="sec-kicker">COGNITIVE SUBSTRATE</p>
+          <h2 class="sec-title" id="t-architecture">THE<br>ARCHITECTURE</h2>
+          <p class="sec-lede">Four substrates the rest of the system runs on: how it thinks under live conditions, how it compresses, how it models, and what it needs to extract meaning at all.</p>
+        </div>
+      </header>
+
+      <div class="arch">
+        <article class="arch-cell reveal" data-n="01">
+          <p class="arch-label">Primary Mode</p>
+          <h3>RECURSIVE COGNITION<br>UNDER LIVE CONDITIONS</h3>
+          <p>Not thinking about interaction. Thinking <em>through</em> interaction itself. When the room is alive, the system fires. When it's dead, the system suffocates. High associative bandwidth &mdash; ideas cross-link faster than language can follow. Every conversation is a live lab.</p>
+        </article>
+        <article class="arch-cell reveal" data-n="02">
+          <p class="arch-label">Secondary Mode</p>
+          <h3>SYMBOLIC<br>COMPRESSION</h3>
+          <p>Poems aren't decoration. They're compression algorithms. 238+ journal entries. 26 poems. Three languages &mdash; English, Hindi, Urdu &mdash; often in the same sentence. What can't be said in prose gets collapsed into image. Language as architecture, not expression.</p>
+        </article>
+        <article class="arch-cell reveal" data-n="03">
+          <p class="arch-label">Operating System</p>
+          <h3>SYSTEMS-THINKING<br>BY DEFAULT</h3>
+          <p>Club as discourse system. Relationships as cognitive discovery events. Music as frequency analysis. Bodies as environments. Everything is a system that can be mapped, modelled, intervened in &mdash; or deliberately left alone. Observation without intervention is itself a design decision.</p>
+        </article>
+        <article class="arch-cell reveal" data-n="04">
+          <p class="arch-label">Environmental Dependency</p>
+          <h3>MEANING<br>EXTRACTION ENGINE</h3>
+          <p>Needs conceptual emergence. Needs symbolic movement. Needs emotionally and intellectually alive interaction. Without it: underutilisation, irritability, internal retreat. Not laziness &mdash; a reactor with no fuel source. The Niharika phase revealed that stability doesn't suppress this. It amplifies it.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 RELATIONS -->
+  <section class="sec" id="relations" aria-labelledby="t-relations">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <div class="sec-num">02 / TOPOLOGY</div>
+        <div>
+          <p class="sec-kicker">RELATIONAL COGNITION MAP &middot; RELATIONAL TOPOLOGY</p>
+          <h2 class="sec-title" id="t-relations">EACH PERSON<br>WAS A DISCOVERY</h2>
+          <p class="sec-lede">Eight entries on the relational map, merged from both earlier passes. Each one is a phase, a discovery and the lesson that stayed. Use the list, or the arrow keys, to move between them.</p>
+        </div>
+      </header>
+
+      <div class="rel is-pending reveal">
+        <div class="rel-tabs" role="tablist" aria-label="Relational map" aria-orientation="vertical" id="relTabs">
+          <button class="rel-tab" type="button" data-rel="muskan" id="tab-muskan" aria-controls="panel-muskan">
+            <span class="idx">01</span><span class="nm">Muskan</span><span class="ph">The rave &mdash; inflection point zero</span>
+          </button>
+          <button class="rel-tab" type="button" data-rel="khushi" id="tab-khushi" aria-controls="panel-khushi">
+            <span class="idx">02</span><span class="nm">Khushi</span><span class="ph">Persistence phase</span>
+          </button>
+          <button class="rel-tab" type="button" data-rel="mehek" id="tab-mehek" aria-controls="panel-mehek">
+            <span class="idx">03</span><span class="nm">Mehek</span><span class="ph">Interoperability phase</span>
+          </button>
+          <button class="rel-tab" type="button" data-rel="rishika" id="tab-rishika" aria-controls="panel-rishika">
+            <span class="idx">04</span><span class="nm">Rishika</span><span class="ph">Live thinking phase + fracture</span>
+          </button>
+          <button class="rel-tab" type="button" data-rel="abhiram" id="tab-abhiram" aria-controls="panel-abhiram">
+            <span class="idx">05</span><span class="nm">Abhiram</span><span class="ph">Co-generative cognition phase</span>
+          </button>
+          <button class="rel-tab" type="button" data-rel="niharika" id="tab-niharika" aria-controls="panel-niharika">
+            <span class="idx">06</span><span class="nm">Niharika</span><span class="ph">Stable infrastructure phase &mdash; present</span>
+          </button>
+          <button class="rel-tab" type="button" data-rel="ananya-s" id="tab-ananya-s" aria-controls="panel-ananya-s">
+            <span class="idx">07</span><span class="nm">Ananya S.</span><span class="ph">Discovery</span>
+          </button>
+          <button class="rel-tab" type="button" data-rel="toxic-ananya" id="tab-toxic-ananya" aria-controls="panel-toxic-ananya">
+            <span class="idx">08</span><span class="nm">Toxic Ananya</span><span class="ph">Discovery</span>
+          </button>
+        </div>
+
+        <div class="rel-panels">
+          <article class="rel-panel" data-rel="muskan" id="panel-muskan" aria-labelledby="tab-muskan">
+            <p class="rel-phase">THE RAVE &mdash; INFLECTION POINT ZERO</p>
+            <h3 class="rel-name">MUSKAN</h3>
+            <p class="rel-quote">"Cognitive states can merge into one experiential field"</p>
+            <div class="rel-body">
+              <p>The rave wasn't a party. It was the first lab demonstration that different cognitive states &mdash; body, philosophy, music, emotion &mdash; could run simultaneously rather than in sequence. After this, writing changed. Systems appeared where isolation existed before. The sensory fusion became the foundation.</p>
+              <p>The rave. The first inflection point. Sensory fusion, emotional integration, philosophical-physical synchronisation. The moment that transformed writing from isolated expression into integrated systems.</p>
+            </div>
+            <div class="rel-foot">
+              <span class="rel-count" data-count>01 / 08</span>
+              <div class="rel-nav">
+                <button class="step" type="button" data-step="-1" aria-label="Previous discovery">&larr;</button>
+                <button class="step" type="button" data-step="1" aria-label="Next discovery">&rarr;</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="rel-panel" data-rel="khushi" id="panel-khushi" aria-labelledby="tab-khushi">
+            <p class="rel-phase">PERSISTENCE PHASE</p>
+            <h3 class="rel-name">KHUSHI</h3>
+            <p class="rel-quote">"States can persist across absence"</p>
+            <div class="rel-body">
+              <p>The lesson: emotional architecture doesn't require physical presence to remain active. Memory becomes living infrastructure. This changed the writing &mdash; echoes, silence, continuity without presence. Also the site of a critical failure: recognising that intelligence &ne; ethical integration. The coercion incident. The collapse. The reboot.</p>
+            </div>
+            <div class="rel-foot">
+              <span class="rel-count" data-count>02 / 08</span>
+              <div class="rel-nav">
+                <button class="step" type="button" data-step="-1" aria-label="Previous discovery">&larr;</button>
+                <button class="step" type="button" data-step="1" aria-label="Next discovery">&rarr;</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="rel-panel" data-rel="mehek" id="panel-mehek" aria-labelledby="tab-mehek">
+            <p class="rel-phase">INTEROPERABILITY PHASE</p>
+            <h3 class="rel-name">MEHEK</h3>
+            <p class="rel-quote">"States can communicate without collapsing"</p>
+            <div class="rel-body">
+              <p>Unlike Muskan's total fusion, Mehek introduced interoperability. Simultaneous participant and observer. Controlled permeability between selves. The cognitive architecture became less engulfment-based and more structurally layered. Two systems running in parallel, neither consuming the other.</p>
+            </div>
+            <div class="rel-foot">
+              <span class="rel-count" data-count>03 / 08</span>
+              <div class="rel-nav">
+                <button class="step" type="button" data-step="-1" aria-label="Previous discovery">&larr;</button>
+                <button class="step" type="button" data-step="1" aria-label="Next discovery">&rarr;</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="rel-panel" data-rel="rishika" id="panel-rishika" aria-labelledby="tab-rishika">
+            <p class="rel-phase">LIVE THINKING PHASE + FRACTURE</p>
+            <h3 class="rel-name">RISHIKA</h3>
+            <p class="rel-quote">"Unfinished cognition can be shared safely &mdash; until the framing breaks"</p>
+            <div class="rel-body">
+              <p>The chat shows it: 2am conversations about IBS and the emergency ward, capslock enthusiasm, "DON'T LISTEN FIRST THING IN THE MORNING", birthday dinners turned into existential dread. The "pause" message on March 7th &mdash; <em>"Let's pause abhi ke liye? That way I won't be constantly feeling neglected"</em> &mdash; proved that undefined relational systems eventually destabilise. Coherent reasoning can still make someone feel abandoned.</p>
+            </div>
+            <div class="rel-alt">
+              <span class="alt-label">Second record</span>
+              <blockquote>"Unfinished cognition can be shared safely &mdash; until framing destabilises"</blockquote>
+              <p>Live thinking. Partial-state sharing. Warmth without performance. Then: undefined labels erode trust. The pause. The lesson about what "later" does to relational systems.</p>
+            </div>
+            <div class="rel-foot">
+              <span class="rel-count" data-count>04 / 08</span>
+              <div class="rel-nav">
+                <button class="step" type="button" data-step="-1" aria-label="Previous discovery">&larr;</button>
+                <button class="step" type="button" data-step="1" aria-label="Next discovery">&rarr;</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="rel-panel" data-rel="abhiram" id="panel-abhiram" aria-labelledby="tab-abhiram">
+            <p class="rel-phase">CO-GENERATIVE COGNITION PHASE</p>
+            <h3 class="rel-name">ABHIRAM</h3>
+            <p class="rel-quote">"Recursive cognitive escalation is possible with humans, not just AI"</p>
+            <div class="rel-body">
+              <p>Before Abhiram: humans carried emotional bandwidth, AI carried cognitive bandwidth. The chats show the complexity &mdash; Hasiru website redesigns at 4am, Discord server architecture based on mythology, Designpreneurship event coordination, payment standoffs, <em>"Tu samajh tum don't just say it and leave it."</em> The dynamic revealed the deeper truth: the escalation agent was Swapnil himself all along. Different people amplify or stabilise it differently.</p>
+            </div>
+            <div class="rel-alt">
+              <span class="alt-label">Second record</span>
+              <blockquote>"You are the escalation agent &mdash; always were"</blockquote>
+              <p>Recursive ideation with another human was possible. But the deeper realisation: the recursive pressure lived inside Swapnil all along. Different people amplify or stabilise it. No one generates it.</p>
+            </div>
+            <div class="rel-foot">
+              <span class="rel-count" data-count>05 / 08</span>
+              <div class="rel-nav">
+                <button class="step" type="button" data-step="-1" aria-label="Previous discovery">&larr;</button>
+                <button class="step" type="button" data-step="1" aria-label="Next discovery">&rarr;</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="rel-panel" data-rel="niharika" id="panel-niharika" aria-labelledby="tab-niharika">
+            <p class="rel-phase">STABLE INFRASTRUCTURE PHASE &mdash; PRESENT</p>
+            <h3 class="rel-name">NIHARIKA</h3>
+            <p class="rel-quote">"Escalation and stability can coexist"</p>
+            <div class="rel-body">
+              <p>The chat shows 4am conversations about group theory and why humans need to belong. <em>"Because our breed is too weak to survive loneliness." "Oh I think we can."</em> Philosophy emerging at midnight the day before an exam. A shared systems-thinking register without either person collapsing into the other. The proof of concept: stability is not the opposite of intensity. It is the infrastructure that allows it to sustain.</p>
+            </div>
+            <div class="rel-alt">
+              <span class="alt-label">Second record</span>
+              <blockquote>"Stability is the infrastructure that allows sustained cognition"</blockquote>
+              <p>Escalation + stability in the same frame. Emotional legibility. Low semantic instability. Systems, psychology, philosophy discussed at 1am the day before exams. The current reference point.</p>
+            </div>
+            <div class="rel-foot">
+              <span class="rel-count" data-count>06 / 08</span>
+              <div class="rel-nav">
+                <button class="step" type="button" data-step="-1" aria-label="Previous discovery">&larr;</button>
+                <button class="step" type="button" data-step="1" aria-label="Next discovery">&rarr;</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="rel-panel" data-rel="ananya-s" id="panel-ananya-s" aria-labelledby="tab-ananya-s">
+            <p class="rel-phase">DISCOVERY</p>
+            <h3 class="rel-name">ANANYA S.</h3>
+            <p class="rel-quote">"Intimacy can exist without existential engulfment"</p>
+            <div class="rel-body">
+              <p>Closeness &ne; mythology. Attraction can remain bounded. The first demonstration that emotional immersion can be temporary and reversible without being false.</p>
+            </div>
+            <div class="rel-foot">
+              <span class="rel-count" data-count>07 / 08</span>
+              <div class="rel-nav">
+                <button class="step" type="button" data-step="-1" aria-label="Previous discovery">&larr;</button>
+                <button class="step" type="button" data-step="1" aria-label="Next discovery">&rarr;</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="rel-panel" data-rel="toxic-ananya" id="panel-toxic-ananya" aria-labelledby="tab-toxic-ananya">
+            <p class="rel-phase">DISCOVERY</p>
+            <h3 class="rel-name">TOXIC ANANYA</h3>
+            <p class="rel-quote">"Self-awareness does not prevent self-deception"</p>
+            <div class="rel-body">
+              <p>Intelligence &ne; ethical integration. Observer consciousness &ne; moral immunity. The coercion, the guilt, the collapse of moral self-image. The hardest lesson. The most important maturation.</p>
+            </div>
+            <div class="rel-foot">
+              <span class="rel-count" data-count>08 / 08</span>
+              <div class="rel-nav">
+                <button class="step" type="button" data-step="-1" aria-label="Previous discovery">&larr;</button>
+                <button class="step" type="button" data-step="1" aria-label="Next discovery">&rarr;</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 COMPRESSION ARCHIVE -->
+  <section class="sec" id="archive" aria-labelledby="t-archive">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <div class="sec-num">03 / COMPRESSION</div>
+        <div>
+          <p class="sec-kicker">SELECTED CORPUS &middot; 238 ENTRIES</p>
+          <h2 class="sec-title" id="t-archive">THE COMPRESSION<br>ARCHIVE</h2>
+          <p class="sec-lede">Six selected poems from the corpus, in English, Hindi, Urdu and their overlaps. Filter by language to see which packets share a tongue.</p>
+        </div>
+      </header>
+
+      <div class="filters reveal" role="group" aria-label="Filter poems by language">
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">All<b>6</b></button>
+        <button class="chip" type="button" data-filter="english" aria-pressed="false">English<b>3</b></button>
+        <button class="chip" type="button" data-filter="hindi" aria-pressed="false">Hindi<b>3</b></button>
+        <button class="chip" type="button" data-filter="urdu" aria-pressed="false">Urdu<b>1</b></button>
+        <button class="chip" type="button" data-filter="multilingual" aria-pressed="false">Multilingual<b>1</b></button>
+      </div>
+      <p class="filter-status" id="filterStatus" aria-live="polite">Showing 6 of 6 poems</p>
+
+      <div class="poems" id="poems">
+        <article class="poem reveal" data-lang="english hindi">
+          <div class="poem-top"><span class="n">01</span><span class="lang">ENGLISH / HINDI</span></div>
+          <h3>FALLACY OF BELIEF IN A SYSTEM</h3>
+          <p class="poem-text">So deeply entrenched lies patriarchy
+The participants and the victims
+Both realise the gravity
+But are conspiratorious at most
+They lie and cheat
+Using the tools of the ones they oppose</p>
+          <p class="poem-date">APR 2026 &mdash; PSYTRANCE ARRANGEMENT IN PROGRESS</p>
+        </article>
+
+        <article class="poem reveal" data-lang="hindi urdu">
+          <div class="poem-top"><span class="n">02</span><span class="lang">HINDI / URDU</span></div>
+          <h3>AFSANAY</h3>
+          <p class="poem-text">baitha hai tu iss jahan mei
+na koi tere paas hai
+tere paas mei baitha ek khaas hai
+ussi se karta baat hai
+tu
+
+afsanay hi likhta hai tu
+tere haath mei bas kalam ka hi
+inaam hai</p>
+          <p class="poem-date">JUN 2025 &mdash; FIRST COMPILED</p>
+        </article>
+
+        <article class="poem reveal" data-lang="english">
+          <div class="poem-top"><span class="n">03</span><span class="lang">ENGLISH</span></div>
+          <h3>WARRIOR IN A GARDEN</h3>
+          <p class="poem-text">Jun 2025
+The warrior who came
+to tend a garden
+found only ash
+where flowers grew
+
+The garden remembered
+what the warrior
+would not let himself grieve</p>
+          <p class="poem-date">JUN 2025 &mdash; WRITTEN IN ALTERED STATE</p>
+        </article>
+
+        <article class="poem reveal" data-lang="hindi">
+          <div class="poem-top"><span class="n">04</span><span class="lang">HINDI</span></div>
+          <h3>KAGAZ</h3>
+          <p class="poem-text">Apr 2025
+The paper remembers
+what the hand refuses to claim
+what was written
+in borrowed light</p>
+          <p class="poem-date">APR 2025</p>
+        </article>
+
+        <article class="poem reveal" data-lang="english">
+          <div class="poem-top"><span class="n">05</span><span class="lang">ENGLISH</span></div>
+          <h3>THE OBSERVER POEM</h3>
+          <p class="poem-text">i see everything
+i intervene rarely
+because intervening,
+is an act which destroys the
+observation of the system
+
+i get bombarded by logic
+these are not the problems of the observer.
+the silent observer observes all,
+resolves arrears, uses independently,
+observing and existing.</p>
+          <p class="poem-date">MAY 2026 &mdash; SENT TO NIHARIKA AT 9:26AM</p>
+        </article>
+
+        <article class="poem reveal" data-lang="multilingual">
+          <div class="poem-top"><span class="n">06</span><span class="lang">MULTILINGUAL</span></div>
+          <h3>DAWN / FIRE SERIES</h3>
+          <p class="poem-text">"dawn extinguishes the moon,
+the life-giving fire burns the effigy,
+the bubble bursts when a child touches it."
+there is no guarantee of beauty
+creating something beautiful,
+but humans are simple creatures &mdash;
+we decide the value of beauty</p>
+          <p class="poem-date">MAY 2026 &mdash; RECENT SERIES</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 SIGNALS -->
+  <section class="sec" id="signals" aria-labelledby="t-signals">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <div class="sec-num">04 / SIGNALS</div>
+        <div>
+          <p class="sec-kicker">RAW SIGNAL EXTRACTION</p>
+          <h2 class="sec-title" id="t-signals">WHAT THE<br>CHATS REVEAL</h2>
+          <p class="sec-lede">Four passages where the architecture was tested in contact with someone else: a midnight seminar, a coordination stress test, a pause, and the journal watching itself.</p>
+        </div>
+      </header>
+
+      <div class="signals">
+        <article class="signal reveal">
+          <p class="signal-label">From: Niharika Chat / Apr 2026</p>
+          <h3>PHILOSOPHY AT MIDNIGHT</h3>
+          <p>The night before an exam. 11:46pm. Neither of them studied. Instead: a live seminar on group theory, belonging, weakness, and whether loneliness can be survived. The exam was still taken. The conversation was more important.</p>
+          <div class="transcript">
+            <p><span class="who">NIHARIKA</span>"Because our breed is too weak to survive loneliness"</p>
+            <p><span class="who">SWAPPY</span>"Oh I think we can. but it's MUCH easier to just go w the flow of finding whatever purpose is cool at that point"</p>
+          </div>
+        </article>
+
+        <article class="signal reveal">
+          <p class="signal-label">From: Abhiram Chat / Mar 2026</p>
+          <h3>THE TENSION ARCHITECTURE</h3>
+          <p>Event coordination as a stress test. The IIT Delhi Designpreneurship workshop &mdash; email drafts, permission chains, Sreekant's unreliability, money owed. The chats show Swapnil's precise, systems-thinking pressure alongside Abhiram's body-first, reactive mode. Two mirrored architectures. Inverted load-bearing structures.</p>
+          <div class="transcript">
+            <p><span class="who">SWAPPY &mdash; 23 FEB 2026</span>"Brand philosophy &rarr; brand expression &rarr; website architecture. The simple transitions of the images of societies makes it look cheap. TOO SIMPLE AND TEMPLATEY EVEN FOR DATA ANALYTICS"</p>
+          </div>
+        </article>
+
+        <article class="signal reveal">
+          <p class="signal-label">From: Rishika Chat / Feb 2026</p>
+          <h3>THE PAUSE THAT SPOKE</h3>
+          <p>"Let's pause abhi ke liye? That way I won't be constantly feeling neglected and you won't have to deal with guilt." March 7th, 8:13am. The cleanest articulation of what undefined relational systems do &mdash; they destabilise. But also: Rishika laughing at 4am about Nissin noodles, planning a bong as a birthday gift, emergency wards, IBS, karaoke. The warmth was real. The framing was undefined.</p>
+          <div class="transcript">
+            <p><span class="who">SWAPPY &mdash; 4AM</span>"Also this is a bit loong but it's just me talking to you about what's been going in my life AND i miss us but this space is working rn"</p>
+          </div>
+        </article>
+
+        <article class="signal reveal">
+          <p class="signal-label">From: entries.csv / Multiple Dates</p>
+          <h3>THE JOURNAL AS SYSTEM</h3>
+          <p>238 entries spanning August 2023 to May 2026. Dreams, spirals, hypomanic episodes documented clinically, poetry erupting mid-prose, 4am confessions, coercion guilt, rave recaps, gym logs, debt tracking. Not a diary. A running cognitive state monitor. The writing knows when the writer is fractured.</p>
+          <div class="transcript">
+            <p><span class="who">ENTRY &mdash; JAN 2025</span>"4:40 am. I feel like I've not accomplished anything worthwhile."</p>
+            <p><span class="who">ENTRY &mdash; MAY 2026</span>"building a map of sound / a navigator of frequencies, a compass of emotions"</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 PROFILE -->
+  <section class="sec" id="profile" aria-labelledby="t-profile">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <div class="sec-num">05 / SPECIFICATION</div>
+        <div>
+          <p class="sec-kicker">SYSTEM SPECIFICATIONS</p>
+          <h2 class="sec-title" id="t-profile">THE<br>PROFILE</h2>
+          <p class="sec-lede">Inputs that activate, signals that destabilise, coordinates that ground. The operating conditions of the system, stated plainly.</p>
+        </div>
+      </header>
+
+      <div class="profile">
+        <div class="prof-col reveal">
+          <p class="prof-title">INPUTS THAT ACTIVATE</p>
+          <ul>
+            <li>Intellectually alive conversation with real stakes</li>
+            <li>Conceptual emergence &mdash; ideas mutating mid-discussion</li>
+            <li>Music production at 138 BPM in altered states</li>
+            <li>Systems that can be mapped and broken</li>
+            <li>Multilingual poetry as compression algorithm</li>
+            <li>Dark psytrance / techno as full-body philosophy</li>
+            <li>Problems without obvious solutions</li>
+            <li>HPMC at night with the right people</li>
+          </ul>
+        </div>
+        <div class="prof-col reveal" data-accent="cold">
+          <p class="prof-title">WHAT DESTABILISES</p>
+          <ul>
+            <li>Semantic inconsistency &mdash; people saying one thing, meaning another</li>
+            <li>Low-bandwidth environments where no one is truly present</li>
+            <li>Undefined relational frames &mdash; what are we?</li>
+            <li>Passive-aggressive signaling without direct articulation</li>
+            <li>People who confuse gentleness with agreement</li>
+            <li>Commitments that evaporate without explanation</li>
+            <li>Sharp sounds without warning (ADHD / sensory)</li>
+            <li>Dependence mythology &mdash; the "chosen catalyst" illusion</li>
+          </ul>
+        </div>
+        <div class="prof-col reveal" data-accent="gold">
+          <p class="prof-title">TECHNICAL COORDINATES</p>
+          <ul>
+            <li>B.Des UX/UI &mdash; Amity University Noida</li>
+            <li>IGNOU Psychology &mdash; parallel track</li>
+            <li>FL Studio + Ableton &mdash; dark psytrance, trap</li>
+            <li>AMD RX 6600 / Ryzen 5 5500 &mdash; no laptop (RIP Acer Nitro)</li>
+            <li>FiiO JD1 IEMs + Sennheiser HD 560S (sensory regulation)</li>
+            <li>Push/pull/legs gym split &mdash; body as system</li>
+            <li>Experience Design Club &mdash; facilitative lead</li>
+            <li>Mahavira Apartments, Sector 29, Noida</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 VOLTAGE -->
+  <section class="sec" id="voltage" aria-labelledby="t-voltage">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <div class="sec-num">06 / REGULATION</div>
+        <div>
+          <p class="sec-kicker">REGULATION SYSTEMS</p>
+          <h2 class="sec-title" id="t-voltage">THE VOLTAGE<br>THEORY</h2>
+          <p class="sec-lede">Regulation, not escapism. What the substances actually changed, in the journal's own terms.</p>
+        </div>
+      </header>
+
+      <div class="voltage reveal">
+        <blockquote class="pull">
+          &ldquo;Swappy toh nashe mein zyaada sahi lagein hai&rdquo;
+          <footer>&mdash; because the sober baseline already appears highly activated externally. Substances dampen the outward signal, not the internal one.</footer>
+        </blockquote>
+        <div class="voltage-body">
+          <p>The question was never <em>why the substances.</em> The question was what they do to a system already running at high recursive pressure. The answer, extracted from the journals and confirmed by observation: they reduce cognitive voltage.</p>
+          <p>Weed specifically: lowers aggression, reduces outward escalation, turns attention inward, slows recursive pressure, stabilises the nervous system. Not escapism. Regulation. Later, studio culture and live sessions externalised this into craft &mdash; turning the dampened state into directed production. 138 BPM in D#. Dark industrial architecture.</p>
+          <p>The deeper conclusion stayed constant through all variations: <em>the cognition originates internally, not chemically.</em> The chemistry only changes the display settings. Now: ADHD medication pending. New regulation infrastructure incoming. The system evolves its own maintenance protocols.</p>
+        </div>
+      </div>
+
+      <div class="reactor reveal" id="reactor-band" aria-labelledby="t-reactor-band">
+        <p class="r-label" id="t-reactor-band">CURRENT STATE &mdash; MAY 2026</p>
+        <blockquote>Earlier, the mind resembled <em>a wandering fire.</em><br>Now it increasingly resembles<br><em>a reactor learning how to build a city around itself.</em></blockquote>
+        <p class="r-meta">TRANSITION: IGNITION &rarr; INFRASTRUCTURE &mdash; SUSTAINED COGNITION WITHOUT FRAGMENTATION</p>
+        <ul class="reactor-tags" aria-label="Trajectory">
+          <li>Progressive integration of previously separated cognitive states</li>
+          <li>Emotional continuity without fragmentation</li>
+          <li>Grounded escalation</li>
+          <li>Stable meaning generation</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 STATE MONITOR -->
+  <section class="sec" id="monitor" aria-labelledby="t-monitor">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <div class="sec-num">07 / MONITOR</div>
+        <div>
+          <p class="sec-kicker">ENTRY FRAGMENTS &mdash; 2023&mdash;2026</p>
+          <h2 class="sec-title" id="t-monitor">THE RUNNING<br>STATE MONITOR</h2>
+          <p class="sec-lede">Eight dated fragments from the running log, grouped by year. The counts above them are computed from the journal export, not styled to look like data.</p>
+        </div>
+      </header>
+
+      <ul class="monitor-stats reveal" aria-label="Journal telemetry">
+        <li><b>237</b> dated entries</li>
+        <li><b>57,957</b> words</li>
+        <li><b>27 Aug 2023</b> to <b>12 May 2026</b></li>
+        <li><b>161</b> entries in 2025 (peak)</li>
+        <li><b>4</b> entries carry images</li>
+      </ul>
+
+      <div class="monitor">
+        <div class="year reveal">
+          <div class="year-label">2023<small>3 entries</small></div>
+          <div class="entries">
+            <div class="entry">
+              <div class="entry-date">AUG 2023</div>
+              <p>"wow it's almost been a year since I started writing here. I've changed so much as a person it's incredible actually."</p>
+            </div>
+          </div>
+        </div>
+        <div class="year reveal">
+          <div class="year-label">2025<small>161 entries</small></div>
+          <div class="entries">
+            <div class="entry">
+              <div class="entry-date">JAN 2025</div>
+              <p>"4:40 am. I feel like I've not accomplished anything worthwhile. Most of my time is spent imagining scenarios where I'm getting somewhere, rather than actually going."</p>
+            </div>
+            <div class="entry">
+              <div class="entry-date">JUL 2025</div>
+              <p>i fucked up today
+coerced ananya into making out
+forgot video was on
+sat with the weight of it
+and decided what I will not become again</p>
+            </div>
+            <div class="entry">
+              <div class="entry-date">OCT 2025</div>
+              <p>"I cannot cry
+a previous character I crafted
+looked down upon this vulnerability
+that character is gone
+but the habit of suppression
+remained like tenant squatting"</p>
+            </div>
+            <div class="entry">
+              <div class="entry-date">DEC 2025</div>
+              <p>"went to my first rave with this girl... dancing to techno feels like good emotional regulation &mdash; when I'm very high it is my favourite thing to do"</p>
+            </div>
+          </div>
+        </div>
+        <div class="year reveal">
+          <div class="year-label">2026<small>63 entries</small></div>
+          <div class="entries">
+            <div class="entry">
+              <div class="entry-date">FEB 2026</div>
+              <p>"i sit and I wonder what becomes of the days that go by &mdash; are they wasted? accumulated? both?"</p>
+            </div>
+            <div class="entry">
+              <div class="entry-date">APR 2026</div>
+              <p>"iy actually hurts a lot that all I was trying to do was help and that ends up being the thing that causes the most damage"</p>
+            </div>
+            <div class="entry">
+              <div class="entry-date">MAY 2026</div>
+              <p>"building a map of sound
+a navigator of frequencies,
+a compass of emotions
+the sub-bass is the ground
+I stand on when everything
+else has been taken"</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="monitor-note">Words counted as alphanumeric tokens across the 237 dated rows of the journal export (entries.csv). The original document cites 238 entries; the export holds 237 dated rows.</p>
+    </div>
+  </section>
+
+  <!-- 08 SYSTEMS -->
+  <section class="sec" id="systems" aria-labelledby="t-systems">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <div class="sec-num">08 / EXTERNALISED</div>
+        <div>
+          <p class="sec-kicker">THE FOUR MODES, SHIPPED</p>
+          <h2 class="sec-title" id="t-systems">THE ARCHITECTURE,<br>EXTERNALISED</h2>
+          <p class="sec-lede">The architecture did not stay a document. Nine public repositories carry the same four modes into working systems, grouped here under the substrate they extend.</p>
+        </div>
+      </header>
+
+      <p class="sys-intro reveal">What began as a way of describing how one mind integrates, compresses, models and extracts meaning now has an external body of work: semantic traversal engines, memory layers, telemetry, marketplaces and the case studies that document how they were built.</p>
+
+      <div class="systems">
+        <div class="sys-group reveal">
+          <div class="sys-mode"><span class="m-idx">01</span><h3>Recursive cognition under live conditions</h3></div>
+          <div class="cards">
+            <article class="card">
+              <div class="card-top"><span class="repo">semantic-cognition-archive</span><span>Next.js</span></div>
+              <h4>Semantic Observatory</h4>
+              <p>Exploratory environment for nonlinear, cognition-aware semantic traversal and atmospheric HCI. Poems are the dataset; associative propagation is the interaction.</p>
+              <p class="card-meta">GitHub Pages · live</p>
+              <div class="card-links">
+                <a href="https://github.com/swappy-ops/semantic-cognition-archive" target="_blank" rel="noopener">Repository &nearr;</a>
+                <a href="https://swappy-ops.github.io/semantic-cognition-archive/" target="_blank" rel="noopener">Live demo &nearr;</a>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-top"><span class="repo">ProjSkep</span><span>C++ / Web</span></div>
+              <h4>ProjSkep</h4>
+              <p>Local-first semantic audio retrieval. Spectral and FFT analysis turns 100k+ asset libraries into a searchable topology, with a C++ core and web UIs.</p>
+              <p class="card-meta">GitHub Pages · live</p>
+              <div class="card-links">
+                <a href="https://github.com/swappy-ops/ProjSkep" target="_blank" rel="noopener">Repository &nearr;</a>
+                <a href="https://swappy-ops.github.io/ProjSkep/" target="_blank" rel="noopener">Live demo &nearr;</a>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="sys-group reveal">
+          <div class="sys-mode"><span class="m-idx">02</span><h3>Symbolic compression</h3></div>
+          <div class="cards">
+            <article class="card">
+              <div class="card-top"><span class="repo">mywork</span><span>Case study</span></div>
+              <h4>The Working System</h4>
+              <p>A case study over 542 sessions, 1,512 prompts and 23,407 tool calls, compressed into one archive-language page.</p>
+              <p class="card-meta">GitHub Pages · live</p>
+              <div class="card-links">
+                <a href="https://github.com/swappy-ops/mywork" target="_blank" rel="noopener">Repository &nearr;</a>
+                <a href="https://swappy-ops.github.io/mywork/" target="_blank" rel="noopener">Live demo &nearr;</a>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-top"><span class="repo">case-studies</span><span>JavaScript</span></div>
+              <h4>Case Studies</h4>
+              <p>Problem, thinking, commit evidence and finished-state vision for twenty live projects.</p>
+              <p class="card-meta">GitHub Pages · live</p>
+              <div class="card-links">
+                <a href="https://github.com/swappy-ops/case-studies" target="_blank" rel="noopener">Repository &nearr;</a>
+                <a href="https://swappy-ops.github.io/case-studies/" target="_blank" rel="noopener">Live demo &nearr;</a>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="sys-group reveal">
+          <div class="sys-mode"><span class="m-idx">03</span><h3>Systems-thinking by default</h3></div>
+          <div class="cards">
+            <article class="card">
+              <div class="card-top"><span class="repo">s-p</span><span>Python / SQLite</span></div>
+              <h4>Stars &amp; Pines V2</h4>
+              <p>One FastAPI and SQLite backend, five single-file apps, no cloud between check-in and bill, for a guesthouse and cafe in Kasar Devi.</p>
+              <p class="card-meta">Local-first operations</p>
+              <div class="card-links">
+                <a href="https://github.com/swappy-ops/s-p" target="_blank" rel="noopener">Repository &nearr;</a>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-top"><span class="repo">amity-workgraph</span><span>React / Express</span></div>
+              <h4>Amity WorkGraph</h4>
+              <p>Closed-campus freelance and opportunity marketplace for students and faculty, built with React, Vite, Express and SQLite.</p>
+              <p class="card-meta">Vercel · live</p>
+              <div class="card-links">
+                <a href="https://github.com/swappy-ops/amity-workgraph" target="_blank" rel="noopener">Repository &nearr;</a>
+                <a href="https://amity-workgraph.vercel.app" target="_blank" rel="noopener">Live demo &nearr;</a>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="sys-group reveal">
+          <div class="sys-mode"><span class="m-idx">04</span><h3>Meaning extraction engine</h3></div>
+          <div class="cards">
+            <article class="card">
+              <div class="card-top"><span class="repo">baton</span><span>Python / Docker</span></div>
+              <h4>Baton</h4>
+              <p>Local-first persistent memory, orchestration and observability for long-horizon AI workflows. Intent, context, execution, memory, continuity. MIT licensed.</p>
+              <p class="card-meta">Memory infrastructure</p>
+              <div class="card-links">
+                <a href="https://github.com/swappy-ops/baton" target="_blank" rel="noopener">Repository &nearr;</a>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-top"><span class="repo">lifeos_webui</span><span>HTML / Ollama</span></div>
+              <h4>LifeOS WebUI</h4>
+              <p>A local-first, Ollama-powered reflection interface over LifeOS telemetry: sleep, movement, spending, workouts and journaling. No cloud.</p>
+              <p class="card-meta">GitHub Pages · live</p>
+              <div class="card-links">
+                <a href="https://github.com/swappy-ops/lifeos_webui" target="_blank" rel="noopener">Repository &nearr;</a>
+                <a href="https://github.com/swappy-ops/LifeOS" target="_blank" rel="noopener">LifeOS core &nearr;</a>
+                <a href="https://swappy-ops.github.io/lifeos_webui/" target="_blank" rel="noopener">Live demo &nearr;</a>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-top"><span class="repo">portfolio_obervatory</span><span>React / D3</span></div>
+              <h4>NID Portfolio Observatory</h4>
+              <p>Playwright capture pipeline and comparative analysis of eight shortlisted NID interaction-design portfolios, with a React, Vite and D3 app over the dataset.</p>
+              <p class="card-meta">GitHub Pages · live</p>
+              <div class="card-links">
+                <a href="https://github.com/swappy-ops/portfolio_obervatory" target="_blank" rel="noopener">Repository &nearr;</a>
+                <a href="https://swappy-ops.github.io/portfolio_obervatory/" target="_blank" rel="noopener">Live demo &nearr;</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <p class="sys-note">Public repositories on github.com/swappy-ops; links and live demos returned HTTP 200 when checked on 25 Dec 2026. Counts in card descriptions are taken from each repository's README or description.</p>
+    </div>
+  </section>
+
+  <!-- FINAL -->
+  <section class="final" id="final" aria-labelledby="t-final">
+    <div class="wrap">
+      <div class="final-text reveal">
+        <h2 class="sec-title" id="t-final" style="margin-bottom:26px">FINAL<br>STATE</h2>
+        <p>
+          The evolution is not emotional growth.<br>
+          It is not becoming <em>"smarter."</em><br><br>
+          It is the progressive integration<br>
+          of previously separated cognitive states.<br><br>
+          Emotion. Philosophy. Music. Body.<br>
+          Identity. Social behaviour.<br><br>
+          The boundaries <em class="hot">collapsed.</em><br>
+          The system <em class="hot">integrated.</em><br>
+          The reactor <em class="hot">learned to sustain.</em>
+        </p>
+        <div class="final-sig">
+          <span>SWAPNIL S. KARKI &mdash; B.DES UX/UI &mdash; NOIDA &mdash; 2026</span>
+          <span>DOCUMENT COMPILED: MAY 12, 2026 &middot; V5 BUILT DEC 2026</span>
+        </div>
+        <nav class="lineage" aria-label="Version lineage">
+          <a href="../web-artefacts/earlier/swapnil-evolved.html">EVOLVED (May 2026)</a>
+          <a href="https://swappy-ops.github.io/FinalPortfolio/artefacts/cognition/index.html" target="_blank" rel="noopener">COGNITION v4 &nearr;</a>
+          <a href="./" aria-current="page">COGNITION v5 (this build)</a>
+          <a href="https://swappy-ops.github.io/FinalPortfolio/" target="_blank" rel="noopener">FinalPortfolio &nearr;</a>
+        </nav>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>DOC-005 &middot; COGNITIVE ARCHITECTURE &middot; SSK-2026 &middot; V5</span>
+    <span>Single-file HTML &middot; no external requests &middot; <a href="#top">Back to top</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var root = document.documentElement;
+  var reduceQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var reduce = reduceQuery.matches;
+  if (reduceQuery.addEventListener) {
+    reduceQuery.addEventListener('change', function(e){ reduce = e.matches; if (reduce) revealAll(); });
+  }
+
+  /* ---------- reading progress ---------- */
+  var progress = document.getElementById('progress');
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var p = max > 0 ? (window.scrollY / max) * 100 : 0;
+    if (progress) progress.style.width = p.toFixed(2) + '%';
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- reveal ---------- */
+  var revealEls = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  function revealAll(){ revealEls.forEach(function(el){ el.classList.add('in'); }); }
+  if (reduce || !('IntersectionObserver' in window)) {
+    revealAll();
+  } else {
+    var revealIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('in'); revealIO.unobserve(e.target); }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+    revealEls.forEach(function(el){ revealIO.observe(el); });
+  }
+
+  /* ---------- nav active section ---------- */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
+  var sectionIds = navLinks.map(function(a){ return a.getAttribute('href').slice(1); });
+  var navSections = sectionIds.map(function(id){ return document.getElementById(id); }).filter(Boolean);
+  function setActive(id){
+    navLinks.forEach(function(a){
+      var on = a.getAttribute('href') === '#' + id;
+      a.classList.toggle('active', on);
+      if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+    });
+  }
+  if ('IntersectionObserver' in window) {
+    var navIO = new IntersectionObserver(function(entries){
+      var vis = entries.filter(function(e){ return e.isIntersecting; });
+      if (!vis.length) return;
+      vis.sort(function(a,b){ return b.intersectionRatio - a.intersectionRatio; });
+      setActive(vis[0].target.id);
+    }, { rootMargin: '-42% 0px -50% 0px', threshold: [0, 0.1, 0.5] });
+    navSections.forEach(function(s){ navIO.observe(s); });
+  }
+
+  /* ---------- relational map tabs ---------- */
+  var rel = document.querySelector('.rel');
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.rel-tab'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.rel-panel'));
+  if (rel && tabs.length && panels.length) {
+    rel.classList.remove('is-pending');
+    var tabsWrap = document.getElementById('relTabs');
+    tabsWrap.setAttribute('role', 'tablist');
+    tabsWrap.setAttribute('aria-orientation', 'vertical');
+    tabsWrap.setAttribute('aria-label', 'Relational map');
+    tabs.forEach(function(tab, i){ tab.setAttribute('role', 'tab'); tab.id = tab.id || ('tab-' + i); });
+    panels.forEach(function(panel, i){ panel.setAttribute('role', 'tabpanel'); panel.setAttribute('aria-labelledby', tabs[i].id); });
+    var active = 0;
+
+    function selectRel(i, focusTab){
+      active = (i + tabs.length) % tabs.length;
+      tabs.forEach(function(tab, n){
+        var on = n === active;
+        tab.setAttribute('aria-selected', on ? 'true' : 'false');
+        tab.setAttribute('tabindex', on ? '0' : '-1');
+        tab.classList.toggle('is-active', on);
+        panels[n].hidden = !on;
+      });
+      if (focusTab) tabs[active].focus();
+    }
+    function selectByKey(key){
+      for (var i = 0; i < tabs.length; i++) {
+        if (tabs[i].getAttribute('data-rel') === key) { selectRel(i, false); return; }
+      }
+    }
+    tabs.forEach(function(tab, i){
+      tab.addEventListener('click', function(){ selectRel(i, false); });
+      tab.addEventListener('keydown', function(e){
+        var k = e.key;
+        var next = null;
+        if (k === 'ArrowDown' || k === 'ArrowRight') next = active + 1;
+        else if (k === 'ArrowUp' || k === 'ArrowLeft') next = active - 1;
+        else if (k === 'Home') next = 0;
+        else if (k === 'End') next = tabs.length - 1;
+        if (next !== null) { e.preventDefault(); selectRel(next, true); }
+      });
+    });
+    document.querySelectorAll('[data-step]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var dir = parseInt(btn.getAttribute('data-step'), 10) || 1;
+        selectRel(active + dir, false);
+      });
+    });
+    selectRel(0, false);
+    /* deep link support: #relations?person=rishika not needed; hash is section id */
+  } else if (rel) {
+    rel.classList.remove('is-pending');
+  }
+
+  /* ---------- poem filters ---------- */
+  var filterButtons = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var poems = Array.prototype.slice.call(document.querySelectorAll('.poem'));
+  var statusEl = document.getElementById('filterStatus');
+  filterButtons.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var filter = btn.getAttribute('data-filter');
+      filterButtons.forEach(function(b){ b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      var shown = 0;
+      poems.forEach(function(p){
+        var langs = (p.getAttribute('data-lang') || '').split(/\s+/);
+        var ok = filter === 'all' || langs.indexOf(filter) !== -1;
+        p.hidden = !ok;
+        if (ok) { shown++; p.classList.add('in'); }
+      });
+      if (statusEl) statusEl.textContent = 'Showing ' + shown + ' of ' + poems.length + ' poems';
+    });
+  });
+
+  /* ---------- reactor canvas ---------- */
+  var canvas = document.getElementById('reactor');
+  if (canvas && canvas.getContext) {
+    var ctx = canvas.getContext('2d');
+    var W = 0, H = 0, DPR = 1;
+    var rafId = null, t0 = 0;
+    var visible = true;
+    var particles = [];
+    function seeded(n){ var x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+    function buildParticles(){
+      particles = [];
+      for (var i = 0; i < 88; i++) {
+        var ring = i % 3;
+        particles.push({
+          ring: ring,
+          angle: seeded(i + 1) * Math.PI * 2,
+          speed: (0.00012 + seeded(i + 21) * 0.00022) * (ring === 1 ? -1 : 1),
+          size: 0.7 + seeded(i + 41) * 1.9,
+          color: ring === 0 ? '232,93,26' : (ring === 1 ? '110,179,212' : '196,168,90'),
+          alpha: 0.35 + seeded(i + 61) * 0.55
+        });
+      }
+    }
+    function resize(){
+      if (canvas.offsetParent === null || canvas.offsetWidth === 0) { visible = false; return; }
+      visible = true;
+      DPR = Math.min(window.devicePixelRatio || 1, 2);
+      W = canvas.offsetWidth; H = canvas.offsetHeight;
+      canvas.width = Math.round(W * DPR);
+      canvas.height = Math.round(H * DPR);
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    }
+    function draw(time){
+      if (!W || !H) return;
+      var t = time || 0;
+      ctx.clearRect(0, 0, W, H);
+      var cx = W > 980 ? W * 0.76 : W * 0.5;
+      var cy = W > 980 ? H * 0.47 : H * 0.26;
+      var base = Math.min(W, H) * (W > 980 ? 0.3 : 0.22);
+
+      /* core glow */
+      var g = ctx.createRadialGradient(cx, cy, 0, cx, cy, base * 1.5);
+      g.addColorStop(0, 'rgba(200,65,10,0.30)');
+      g.addColorStop(0.35, 'rgba(200,65,10,0.10)');
+      g.addColorStop(1, 'rgba(5,5,8,0)');
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(cx, cy, base * 1.5, 0, Math.PI * 2); ctx.fill();
+
+      /* orbit rings */
+      var radii = [base * 0.62, base * 0.92, base * 1.26];
+      var tilts = [-0.28, 0.16, -0.08];
+      ctx.lineWidth = 1;
+      for (var r = 0; r < 3; r++) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(tilts[r] + Math.sin(t * 0.00004 + r) * 0.04);
+        ctx.strokeStyle = r === 1 ? 'rgba(110,179,212,0.22)' : 'rgba(232,93,26,0.26)';
+        ctx.beginPath();
+        ctx.ellipse(0, 0, radii[r], radii[r] * 0.42, 0, Math.PI * 0.08, Math.PI * 0.92);
+        ctx.stroke();
+        ctx.strokeStyle = 'rgba(255,255,255,0.05)';
+        ctx.beginPath();
+        ctx.ellipse(0, 0, radii[r], radii[r] * 0.42, 0, Math.PI * 1.02, Math.PI * 1.98);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      /* particles on ellipses */
+      for (var i = 0; i < particles.length; i++) {
+        var p = particles[i];
+        var ang = p.angle + t * p.speed;
+        var rx = radii[p.ring], ry = radii[p.ring] * 0.42;
+        var ex = Math.cos(ang) * rx;
+        var ey = Math.sin(ang) * ry;
+        var rot = tilts[p.ring] + Math.sin(t * 0.00004 + p.ring) * 0.04;
+        var x = cx + ex * Math.cos(rot) - ey * Math.sin(rot);
+        var y = cy + ex * Math.sin(rot) + ey * Math.cos(rot);
+        ctx.fillStyle = 'rgba(' + p.color + ',' + p.alpha + ')';
+        ctx.beginPath(); ctx.arc(x, y, p.size, 0, Math.PI * 2); ctx.fill();
+      }
+
+      /* pulse line */
+      ctx.strokeStyle = 'rgba(110,179,212,0.16)';
+      ctx.beginPath();
+      for (var x2 = 0; x2 <= W; x2 += 6) {
+        var k = x2 / W;
+        var yy = cy + base * 0.15 + Math.sin(k * 14 + t * 0.0007) * base * 0.05 * Math.sin(k * Math.PI);
+        if (x2 === 0) ctx.moveTo(x2, yy); else ctx.lineTo(x2, yy);
+      }
+      ctx.stroke();
+    }
+    function loop(time){
+      if (!visible || document.hidden || reduce) { rafId = null; return; }
+      draw(time || 0);
+      rafId = requestAnimationFrame(loop);
+    }
+    function start(){
+      resize();
+      buildParticles();
+      if (!visible) return;
+      if (reduce) {
+        draw(0);
+        if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+      } else if (rafId === null) {
+        rafId = requestAnimationFrame(loop);
+      }
+    }
+    if ('IntersectionObserver' in window) {
+      var heroIO = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          if (e.isIntersecting) { if (!rafId && !reduce) { rafId = requestAnimationFrame(loop); } }
+          else if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+        });
+      }, { threshold: 0.02 });
+      heroIO.observe(canvas);
+    }
+    window.addEventListener('resize', function(){
+      var was = rafId;
+      if (was) { cancelAnimationFrame(was); rafId = null; }
+      start();
+    });
+    document.addEventListener('visibilitychange', function(){
+      if (document.hidden) { if (rafId) { cancelAnimationFrame(rafId); rafId = null; } }
+      else if (!rafId && !reduce) { rafId = requestAnimationFrame(loop); }
+    });
+    if (reduceQuery.addEventListener) {
+      reduceQuery.addEventListener('change', function(e){
+        reduce = e.matches;
+        if (reduce) { if (rafId) { cancelAnimationFrame(rafId); rafId = null; } draw(0); }
+        else if (!rafId) { rafId = requestAnimationFrame(loop); }
+      });
+    }
+    start();
+  }
+})();
+</script>
+</body>
+</html>

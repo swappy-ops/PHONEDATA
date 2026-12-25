@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PHONEDATA - Swapnil S. Karki</title>
 <meta name="description" content="Portfolio artefacts sorted out of the phone dump: guides, resumes, single-file web builds and earlier iterations.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23080807'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23e4572e'/%3E%3C/svg%3E">
 <style>
   :root {
     --paper: #080807;
@@ -87,6 +88,49 @@
   }
   li.item .desc { color: var(--ink-2); font-size: 15px; }
   li.item .path { font-family: var(--mono); font-size: 11px; color: var(--ink-3); word-break: break-all; }
+  .featured {
+    margin: 0 0 44px;
+    padding: 22px 24px;
+    background: linear-gradient(150deg, rgba(20, 17, 13, 0.96), rgba(10, 9, 7, 0.96));
+    border: 1px solid var(--line);
+    border-left: 2px solid var(--ember);
+    border-radius: 4px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px 28px;
+  }
+  .featured .tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin: 0 0 8px;
+  }
+  .featured h2 {
+    font-size: clamp(22px, 3.4vw, 32px);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    margin: 0 0 8px;
+    font-weight: 600;
+  }
+  .featured p { margin: 0; color: var(--ink-2); max-width: 68ch; font-size: 15px; }
+  .featured a.open {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--paper);
+    background: var(--ember);
+    padding: 12px 16px;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+  .featured a.open:hover, .featured a.open:focus-visible { background: var(--gold); color: var(--paper); }
   footer {
     border-top: 1px solid var(--line);
     padding: 28px 0 56px;
@@ -111,6 +155,15 @@
   </header>
 
   <main>
+    <section class="featured" aria-labelledby="g-v5">
+      <div>
+        <p class="tag">NEW BUILD / HOSTED HERE</p>
+        <h2 id="g-v5">COGNITION v5 - The Architecture of a Mind</h2>
+        <p>The next version of the cognitive architecture document, built as a self-contained single-file atlas: relational map, compression archive, real archive telemetry, state monitor, and the public repositories where the four modes were shipped.</p>
+      </div>
+      <a class="open" href="cognition-v5/">Open COGNITION v5 &rarr;</a>
+    </section>
+
     <section class="group" aria-labelledby="g-academic">
       <h2 id="g-academic">Academic</h2>
       <ul class="items">
