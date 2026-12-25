@@ -6,9 +6,21 @@ Every file's original path, byte size, and SHA-256 is recorded in `manifest.json
 
 Browse the files at [swappy-ops.github.io/PHONEDATA](https://swappy-ops.github.io/PHONEDATA/).
 
+## Where this sits
+
+The `D:\phonme` archive has one canonical entry point and three public surfaces:
+
+| Surface | Role |
+| --- | --- |
+| [PHONEDATA-paper-room](https://swappy-ops.github.io/PHONEDATA-paper-room/) | Canonical entry point: evidence wall, examination table, timeline, catalogue, and Evidence orbits survey chart |
+| [PHONEDATA/cognition-v5](https://swappy-ops.github.io/PHONEDATA/cognition-v5/) (this repo) | Canonical full COGNITION v5 document |
+| [phonme-atlas](https://swappy-ops.github.io/phonme-atlas/) | Kept quantitative data portrait and Hinglish voice bench |
+
+`swappy-ops/Obsidian` is a private vault for backup and sync, not a public surface.
+
 ## Hosted build: COGNITION v5
 
-[COGNITION v5](https://swappy-ops.github.io/PHONEDATA/cognition-v5/) is a new single-file build hosted in this repo at `cognition-v5/index.html`, separate from the 15 phone-dump files above and not listed in `manifest.json`. It evolves the earlier EVOLVED page (`web-artefacts/earlier/swapnil-evolved.html`) and COGNITION v4, merges the relational map, replaces the presentational metrics with counts from the journal export, and groups nine public repositories under the four sections they relate to. v5 also expands the archive from 6 excerpts to 30 full poem texts (23 from Collected Poems, 4 later EVOLVED sources, the jashn-e-mrityu stage text, the Semantic Observatory dataset poem and I - VII), adds a two-track timeline (the 6 relational phases and a dated milestone list with a 237-entry year chart), an interactive full-viewport orbit display with real entry links (drag, zoom, hover, click to open, pulse, speed, pause), full-text search (`/` or Ctrl+K), direct links for every person, poem, signal, journal entry, system and concept, language and year filters, expandable poems, repository notes, an index, a glossary and a colophon. Source: `cognition-v5/index.html`.
+[COGNITION v5](https://swappy-ops.github.io/PHONEDATA/cognition-v5/) is the canonical single-file document hosted in this repo at `cognition-v5/index.html`, separate from the 15 phone-dump files above and not listed in `manifest.json`. It evolves the earlier EVOLVED page (`web-artefacts/earlier/swapnil-evolved.html`) and COGNITION v4, merges the relational map, replaces the presentational metrics with counts from the journal export, and groups nine public repositories under the four sections they relate to. v5 also expands the archive from 6 excerpts to 30 full poem texts (23 from Collected Poems, 4 later EVOLVED sources, the jashn-e-mrityu stage text, the Semantic Observatory dataset poem and I - VII), adds a two-track timeline (the 6 relational phases and a dated milestone list with a 237-entry year chart), an interactive full-viewport orbit display with real entry links (drag, zoom, hover, click to open, pulse, speed, pause), full-text search (`/` or Ctrl+K), direct links for every person, poem, signal, journal entry, system and concept, language and year filters, expandable poems, repository notes, an index, a glossary and a colophon. Source: `cognition-v5/index.html`.
 
 ## Contents
 

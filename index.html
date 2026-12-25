@@ -157,6 +157,21 @@
   }
   footer p { margin: 0 0 8px; max-width: 76ch; }
   footer a { color: var(--ink-2); text-underline-offset: 3px; }
+  .surfaces {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px;
+    padding: 14px 0; border-bottom: 1px solid var(--line);
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .surfaces a {
+    font-family: var(--sans); font-size: 13px; letter-spacing: 0; text-transform: none;
+    color: var(--ink-2); text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 2px;
+    transition: color var(--dur-hover) var(--ease-out), border-color var(--dur-hover) var(--ease-out);
+  }
+  .surfaces a[aria-current="page"] { color: var(--ember); border-color: var(--ember); }
+  @media (hover: hover) and (pointer: fine) {
+    .surfaces a:hover { color: var(--ember); border-color: var(--ember); }
+  }
   a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
   @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
@@ -172,12 +187,19 @@
     <p class="meta">15 files &middot; <a href="manifest.json">manifest.json</a> (original path, byte size, SHA-256) &middot; <a href="https://github.com/swappy-ops/PHONEDATA">github.com/swappy-ops/PHONEDATA</a></p>
   </header>
 
+  <nav class="surfaces" aria-label="Archive surfaces">
+    <span>Archive surfaces</span>
+    <a href="https://swappy-ops.github.io/PHONEDATA-paper-room/">Evidence room (canonical entry point) &rarr;</a>
+    <a href="cognition-v5/" aria-current="page">COGNITION v5 document</a>
+    <a href="https://swappy-ops.github.io/phonme-atlas/">Kept atlas &nearr;</a>
+  </nav>
+
   <main>
     <section class="featured" aria-labelledby="g-v5">
       <div>
-        <p class="tag">NEW BUILD / HOSTED HERE</p>
+        <p class="tag">CANONICAL DOCUMENT / HOSTED HERE</p>
         <h2 id="g-v5">COGNITION v5 - The Architecture of a Mind</h2>
-        <p>The next version of the cognitive architecture document, built as a single-file page: relational map, two-track timeline, 30 poem texts, journal counts, state monitor, links to public repositories, and an interactive orbit display. Full-text search ( / or Ctrl+K ), direct links for each entry, language and year filters, expandable poems, repo notes, a glossary and a colophon.</p>
+        <p>The canonical cognitive architecture document, built as a single-file page: relational map, two-track timeline, 30 poem texts, journal counts, state monitor, links to public repositories, and an interactive orbit display. Full-text search ( / or Ctrl+K ), direct links for each entry, language and year filters, expandable poems, repo notes, a glossary and a colophon. For the sourced evidence wall and orbital survey chart, start at the <a href="https://swappy-ops.github.io/PHONEDATA-paper-room/" style="color:var(--ink);text-decoration-color:var(--ember);text-underline-offset:3px">Evidence room</a>.</p>
       </div>
       <a class="open" href="cognition-v5/">Open COGNITION v5 &rarr;</a>
     </section>
