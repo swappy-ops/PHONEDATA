@@ -1,23 +1,5 @@
 ﻿[
     {
-        "path":  "academic/game-analysis-8-ball-pool.pdf",
-        "source":  "\\01-AMITY\\Download\\Game-Analysis-Assignment-8-Ball-Pool (1) copy.pdf",
-        "bytes":  1919629,
-        "sha256":  "deec7340ab5a616d371aa36a0bc9de5b9fa155858e71677b8ea240655a02a012"
-    },
-    {
-        "path":  "academic/graphic-design-task-1.pdf",
-        "source":  "\\01-AMITY\\Download\\Graphic Desiging task 1.pdf",
-        "bytes":  323713,
-        "sha256":  "cdbdd88c4e6ed1be633c5ffedb376610bc74faab167587c04d9d29637213c15d"
-    },
-    {
-        "path":  "academic/intellidb-internship-assignment-graphics.pdf",
-        "source":  "\\01-AMITY\\Download\\IntelliDB Enterprise Internship Assignment - Graphics.pdf",
-        "bytes":  152736,
-        "sha256":  "1c2de560e144baf62a1d501a254de390addf14bcfcf31444034879d5a2f5b496"
-    },
-    {
         "path":  "academic/scratch-games-guide.pdf",
         "source":  "\\01-AMITY\\Download\\Scratch_Games_Guide_Swapnil_Karki.pdf",
         "bytes":  134700,
@@ -36,34 +18,10 @@
         "sha256":  "cadf3237e03d0b1823ac86afcb5e13e45044c934eaa2c41390dc8ff31ddff627"
     },
     {
-        "path":  "experience/kind-beings-internship-tasks.pdf",
-        "source":  "\\01-AMITY\\Download\\12 Internship Tasks - Kind Beings.pdf",
-        "bytes":  1100640,
-        "sha256":  "5fcd07a42c75f9a10fd5871a7ac8e9289686e2ea17d365b429573ee692e1b2a5"
-    },
-    {
         "path":  "protest/police-as-performers.html",
         "source":  "\\03-PROJECTS\\protest-sansad-marg\\Police as Performers.html",
         "bytes":  51918,
         "sha256":  "84e3940ed2653cdd58d08c255481b0f7c83331d36f57da7a2d3a37d3199c1fd2"
-    },
-    {
-        "path":  "web-artefacts/kasar/kasar-devi-atlas.html",
-        "source":  "\\03-PROJECTS\\kasar\\Download\\kasar-devi-atlas.html",
-        "bytes":  130313,
-        "sha256":  "c83e4ca2e5a1d9a3ea4c0f6969d496b30690b68d3acc9058c3e81d602a2dae4c"
-    },
-    {
-        "path":  "web-artefacts/kasar/kasar-commons.html",
-        "source":  "\\03-PROJECTS\\kasar\\Download\\kasar-commons.html",
-        "bytes":  80565,
-        "sha256":  "a20fe1c3a58744fd17234ab2a9cfa61b0b8574277fa6fae82296cdafff72baf1"
-    },
-    {
-        "path":  "web-artefacts/kasar/kasar-devi-commons.html",
-        "source":  "\\03-PROJECTS\\kasar\\Download\\kasar-devi-commons.html",
-        "bytes":  66924,
-        "sha256":  "ae0df29bfca916ba3ca91cfb44b87529b054ee856ca20e74f7794fdb6ff2d17e"
     },
     {
         "path":  "web-artefacts/digidhaara/digidhaara-concept.html",
@@ -84,6 +42,42 @@
         "sha256":  "709bcca88ff3f1dbef77d695f200713ff0981a5c94777a60d01a60d6ff2a917c"
     },
     {
+        "path":  "web-artefacts/earlier/bhaichara-cafe-earlier.html",
+        "source":  "\\03-PROJECTS\\web-artifacts\\Download\\index-1.html",
+        "bytes":  28484,
+        "sha256":  "abfea3eb99bb1615dc4661532c3b3fc9e5dde914d4e94f30e1624a1971c44818"
+    },
+    {
+        "path":  "web-artefacts/earlier/portfolio-earlier.html",
+        "source":  "\\03-PROJECTS\\web-artifacts\\Download\\index.html",
+        "bytes":  6877,
+        "sha256":  "81964518a44176edbe9bd8ca1df47d04d1c6b83ca944ff819338d6019f0aeae7"
+    },
+    {
+        "path":  "web-artefacts/earlier/swapnil-evolved.html",
+        "source":  "\\03-PROJECTS\\web-artifacts\\Download\\swapnil_EVOLVED.html",
+        "bytes":  74954,
+        "sha256":  "f2b8d2f9f82b8c63b403808464ac4634f3999f905539375702f451d4eb874b50"
+    },
+    {
+        "path":  "web-artefacts/kasar/kasar-commons.html",
+        "source":  "\\03-PROJECTS\\kasar\\Download\\kasar-commons.html",
+        "bytes":  80565,
+        "sha256":  "a20fe1c3a58744fd17234ab2a9cfa61b0b8574277fa6fae82296cdafff72baf1"
+    },
+    {
+        "path":  "web-artefacts/kasar/kasar-devi-atlas.html",
+        "source":  "\\03-PROJECTS\\kasar\\Download\\kasar-devi-atlas.html",
+        "bytes":  130313,
+        "sha256":  "c83e4ca2e5a1d9a3ea4c0f6969d496b30690b68d3acc9058c3e81d602a2dae4c"
+    },
+    {
+        "path":  "web-artefacts/kasar/kasar-devi-commons.html",
+        "source":  "\\03-PROJECTS\\kasar\\Download\\kasar-devi-commons.html",
+        "bytes":  66924,
+        "sha256":  "ae0df29bfca916ba3ca91cfb44b87529b054ee856ca20e74f7794fdb6ff2d17e"
+    },
+    {
         "path":  "web-artefacts/stars-and-pines/stars-and-pines-dashboard.html",
         "source":  "\\03-PROJECTS\\web-artifacts\\Download\\stars-and-pines-dashboard.html",
         "bytes":  100352,
@@ -94,23 +88,5 @@
         "source":  "\\03-PROJECTS\\stars-pines\\Stars_Pines_Operations_Pack.zip",
         "bytes":  2082,
         "sha256":  "3b87c711b10ba03c846afafb499c780296f2cb4023aca857fdb232a38101fc43"
-    },
-    {
-        "path":  "web-artefacts/earlier/swapnil-evolved.html",
-        "source":  "\\03-PROJECTS\\web-artifacts\\Download\\swapnil_EVOLVED.html",
-        "bytes":  74954,
-        "sha256":  "f2b8d2f9f82b8c63b403808464ac4634f3999f905539375702f451d4eb874b50"
-    },
-    {
-        "path":  "web-artefacts/earlier/portfolio-earlier.html",
-        "source":  "\\03-PROJECTS\\web-artifacts\\Download\\index.html",
-        "bytes":  6877,
-        "sha256":  "81964518a44176edbe9bd8ca1df47d04d1c6b83ca944ff819338d6019f0aeae7"
-    },
-    {
-        "path":  "web-artefacts/earlier/bhaichara-cafe-earlier.html",
-        "source":  "\\03-PROJECTS\\web-artifacts\\Download\\index-1.html",
-        "bytes":  28484,
-        "sha256":  "abfea3eb99bb1615dc4661532c3b3fc9e5dde914d4e94f30e1624a1971c44818"
     }
 ]

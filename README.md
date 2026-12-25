@@ -1,6 +1,6 @@
 # PHONEDATA
 
-Portfolio data assets sorted out of the phone dump (`D:\phonme`, index of 2026-12-25) that are not yet on [FinalPortfolio](https://github.com/swappy-ops/FinalPortfolio). This repository is the staging area for content additions; nothing here is modified from the source files, only renamed to URL-safe kebab-case.
+Portfolio data assets sorted out of the phone dump (`D:\phonme`, index of 2026-12-25) that were not yet on [FinalPortfolio](https://github.com/swappy-ops/FinalPortfolio). This repository is the staging area for content additions; nothing here is modified from the source files, only renamed to URL-safe kebab-case.
 
 Every file's original path, byte size, and SHA-256 is recorded in `manifest.json`.
 
@@ -9,9 +9,6 @@ Every file's original path, byte size, and SHA-256 is recorded in `manifest.json
 ### `academic/`
 | File | Source | For |
 | --- | --- | --- |
-| `game-analysis-8-ball-pool.pdf` | `01-AMITY\Download\Game-Analysis-Assignment-8-Ball-Pool (1) copy.pdf` | College case study / assignment (Oct 2025) |
-| `graphic-design-task-1.pdf` | `01-AMITY\Download\Graphic Desiging task 1.pdf` | College artefact (May 2025) |
-| `intellidb-internship-assignment-graphics.pdf` | `01-AMITY\Download\IntelliDB Enterprise Internship Assignment - Graphics.pdf` | Internship assignment (Mar 2026) |
 | `scratch-games-guide.pdf` | `01-AMITY\Download\Scratch_Games_Guide_Swapnil_Karki.pdf` | Scratch guide carrying your name (Oct 2025) |
 
 ### `experience/`
@@ -19,7 +16,6 @@ Every file's original path, byte size, and SHA-256 is recorded in `manifest.json
 | --- | --- | --- |
 | `resume.pdf` | `01-AMITY\Download\RESUME.pdf` | Downloadable resume for the portfolio |
 | `resume-internshala.pdf` | `01-AMITY\Download\SwapnilKarki_InternshalaResume.pdf` | Alternate resume |
-| `kind-beings-internship-tasks.pdf` | `01-AMITY\Download\12 Internship Tasks - Kind Beings.pdf` | Companion artefact for the Kind Beings fieldwork already on the site |
 
 ### `protest/`
 | File | Source | For |
@@ -45,4 +41,4 @@ Every file's original path, byte size, and SHA-256 is recorded in `manifest.json
 
 - Private and third-party material: chats (`05-PEOPLE-CHATS`, `nihari`), the Android WhatsApp backup, offer letters, other students' files (Niharika NTCC, ayush and Shubham Nayak scratch assignments), library books, downloaded media, APKs, and ROMs.
 - Files already in FinalPortfolio: `kasar-devi-digital-twin-5.html` (SHA-256 matches `public/artefacts/kasar-devi-digital-twin/index.html`), `stars-and-pines-v3.5(1).html` (matches `public/artefacts/stars-and-pines-site/index.html`), `campus-marketplace.html`, `menstrual-hygiene-station.html`, and `stars-and-pines-v2.html` (already covered by the site's Stars & Pines V2 entry).
-- Unclear authorship: `How to Make a Jumping Game in Scratch` (an email forward, not a PDF), `_Scratch.pdf`, `Stigmas script.docx`, `cleaned_faithful_transcript.pdf`, `GD_Task.pdf`, `aaparna`.
+- Not Swapnil's work or authorship unverified: `Game-Analysis-Assignment-8-Ball-Pool (1) copy.pdf` (PDF credits Ayush Verma A021142923009), `Graphic Desiging task 1.pdf` (scanned, no author), `IntelliDB Enterprise Internship Assignment - Graphics.pdf` (company assignment brief), `12 Internship Tasks - Kind Beings.pdf` (Team Kind Beings task brief), `How to Make a Jumping Game in Scratch` (an email forward, not a PDF), `_Scratch.pdf`, `Stigmas script.docx`, `cleaned_faithful_transcript.pdf`, `GD_Task.pdf`, `aaparna`.
