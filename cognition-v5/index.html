@@ -77,7 +77,13 @@
   }
   .brand i{width:8px;height:8px;border-radius:50%;background:var(--flame);box-shadow:0 0 10px rgba(232,93,26,.8);flex:0 0 auto}
   .brand b{color:var(--gold);font-weight:700}
-  .nav{margin-left:auto;min-width:0;overflow-x:auto;scrollbar-width:none}
+  .search-btn{
+    margin-left:auto;display:inline-flex;align-items:center;gap:8px;background:transparent;border:1px solid var(--line-strong);
+    padding:7px 10px;cursor:pointer;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ash);white-space:nowrap;
+  }
+  .search-btn:hover{border-color:var(--flame);color:var(--light)}
+  .search-btn kbd{font-family:var(--mono);font-size:9px;border:1px solid var(--line-strong);padding:1px 5px;color:var(--ash)}
+  .nav{min-width:0;overflow-x:auto;scrollbar-width:none}
   .nav::-webkit-scrollbar{display:none}
   .nav ul{display:flex;gap:2px;list-style:none;margin:0;padding:0;width:max-content}
   .nav a{
@@ -319,6 +325,95 @@
   .foot a{text-decoration-color:var(--smoke);text-underline-offset:3px}
   .foot a:hover{color:var(--light)}
 
+
+  /* search, anchors, atlas index, detail blocks */
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .hero-search{
+    display:flex;align-items:center;gap:10px;margin:24px 0 0;max-width:540px;width:100%;
+    background:rgba(8,8,14,.82);border:1px solid var(--line-strong);padding:12px 14px;cursor:pointer;text-align:left;
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;color:var(--ash);
+  }
+  .hero-search:hover,.hero-search:focus-visible{border-color:var(--flame);color:var(--ghost)}
+  .hero-search .mag{color:var(--flame);letter-spacing:.14em;font-size:9.5px;text-transform:uppercase;flex:0 0 auto}
+  .hero-search .kbd{margin-left:auto;display:flex;gap:4px;flex:0 0 auto}
+  .hero-search kbd{font-family:var(--mono);font-size:9px;border:1px solid var(--line-strong);padding:1px 5px;color:var(--ash)}
+
+  .search-dlg{
+    width:min(780px, calc(100vw - 28px)); max-height:min(700px, calc(100vh - 44px)); margin:11vh auto auto; padding:0;
+    background:#08080e; border:1px solid var(--line-strong); color:var(--ghost); overflow:hidden;
+  }
+  .search-dlg::backdrop{background:rgba(2,2,5,.76);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+  .search-box{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+  .search-box input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--light);font-family:var(--mono);font-size:13px;letter-spacing:.02em}
+  .search-box input::placeholder{color:var(--ash)}
+  .search-box .esc{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--ash);border:1px solid var(--line);padding:4px 7px;background:transparent;cursor:pointer}
+  .search-box .esc:hover{border-color:var(--flame);color:var(--light)}
+  .search-hint{margin:0;padding:9px 16px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--ash);display:flex;flex-wrap:wrap;gap:6px 14px}
+  .search-hint #searchCount{margin-left:auto;color:var(--gold)}
+  .search-results{list-style:none;margin:0;padding:6px;overflow-y:auto;max-height:min(550px, calc(100vh - 236px))}
+  .search-results li{margin:0;padding:0}
+  .search-res{display:grid;grid-template-columns:104px minmax(0,1fr);gap:3px 12px;width:100%;text-align:left;background:transparent;border:1px solid transparent;padding:9px 12px;cursor:pointer}
+  .search-res:hover,.search-res.active{background:rgba(255,255,255,.05);border-color:var(--line-strong)}
+  .search-res .sk{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);padding-top:2px}
+  .search-res .st{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;color:var(--light)}
+  .search-res .ss{grid-column:2;font-family:var(--serif);font-size:13.5px;line-height:1.5;color:var(--ash)}
+  .search-res .ss mark{background:rgba(232,93,26,.24);color:var(--light);padding:0 1px}
+  .search-empty{padding:24px 18px;margin:0;font-family:var(--mono);font-size:11px;color:var(--ash);letter-spacing:.04em;line-height:1.8}
+
+  .anchor{margin-left:7px;text-decoration:none;font-family:var(--mono);font-size:11px;color:var(--smoke);vertical-align:middle;font-style:normal;font-weight:400;letter-spacing:0}
+  a.anchor:hover,a.anchor:focus-visible{color:var(--flame)}
+  .sec-num .anchor,.arch-label .anchor,.signal-label .anchor,.prof-title .anchor,.card-top .anchor,.poem-top .anchor{font-size:10px;margin-left:5px}
+  .flash{animation:flash 1.5s ease}
+  @keyframes flash{0%,35%{box-shadow:0 0 0 2px rgba(232,93,26,.55), 0 0 26px rgba(200,65,10,.25)}100%{box-shadow:0 0 0 2px transparent}}
+  [id]{scroll-margin-top:calc(var(--bar) + 20px)}
+
+  .atlas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .atlas-col{background:rgba(10,10,18,.42);border:1px solid var(--line);padding:17px 19px}
+  .atlas-col h3{margin:0 0 9px;padding-bottom:8px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--ice);display:flex;justify-content:space-between;gap:10px}
+  .atlas-col h3 b{color:var(--gold);font-weight:400}
+  .atlas-col ul{list-style:none;margin:0;padding:0;columns:2;column-gap:18px}
+  .atlas-col li{break-inside:avoid;margin:0 0 3px}
+  .atlas-col a{display:inline-block;text-decoration:none;font-family:var(--mono);font-size:10.5px;line-height:1.75;color:var(--ghost)}
+  .atlas-col a:hover,.atlas-col a:focus-visible{color:var(--flame)}
+  .atlas-col.wide{grid-column:span 2}
+  .atlas-col.wide ul{columns:3}
+
+  .crosslinks{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:16px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+  .crosslinks .cl-label{font-family:var(--mono);font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--ash);margin-right:2px}
+  .crosslinks a{display:inline-block;text-decoration:none;border:1px solid var(--line);padding:4px 8px;font-family:var(--mono);font-size:9.5px;letter-spacing:.05em;color:var(--ghost);text-transform:uppercase}
+  .crosslinks a:hover,.crosslinks a:focus-visible{border-color:var(--flame);color:var(--flame)}
+  .meta-row{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0 0 18px;padding:11px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .meta-row div{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px}
+  .meta-row dt{font-family:var(--mono);font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--ash)}
+  .meta-row dd{margin:0;font-family:var(--mono);font-size:9.5px;letter-spacing:.05em;color:var(--ghost);text-transform:uppercase}
+  .meta-row dd a{color:var(--ice);text-decoration-color:var(--smoke);text-underline-offset:3px}
+  .meta-row dd a:hover{color:var(--light)}
+
+  .specs{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;margin:2px 0 0;padding:12px 0 0;border-top:1px solid var(--line)}
+  .specs dt{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--ash);padding-top:2px}
+  .specs dd{margin:0;font-family:var(--mono);font-size:10px;line-height:1.65;letter-spacing:.02em;color:var(--ghost)}
+  .src-meta{margin:0 0 12px;font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--ash)}
+  .entry-date .entry-words{display:block;margin-top:4px;font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--smoke)}
+  .year-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 18px}
+  .year-actions .ya-label{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ash);margin-right:4px}
+  .entry[hidden], .year[hidden]{display:none}
+
+  .ref-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(22px,4vw,48px);align-items:start}
+  .glossary{margin:0;border-top:1px solid var(--line)}
+  .glossary > div{display:grid;grid-template-columns:minmax(140px,190px) minmax(0,1fr);gap:10px 18px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .glossary dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--light)}
+  .glossary dt a{text-decoration:none}
+  .glossary dt a:hover{color:var(--flame)}
+  .glossary dd{margin:0;font-size:15px;line-height:1.65;color:var(--ghost)}
+  .glossary dd .where{display:block;margin-top:5px;font-family:var(--mono);font-size:9px;letter-spacing:.09em;text-transform:uppercase;color:var(--ash)}
+  .glossary dd .where a{color:var(--ice);text-decoration-color:var(--smoke);text-underline-offset:3px}
+  .colophon{border:1px solid var(--line);background:rgba(10,10,18,.42);padding:clamp(18px,2.4vw,26px)}
+  .colophon h3{margin:0 0 12px;font-family:var(--mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold)}
+  .colophon dl{margin:0}
+  .colophon dl div{display:grid;grid-template-columns:112px minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+  .colophon dt{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--ash);padding-top:2px}
+  .colophon dd{margin:0;font-family:var(--mono);font-size:10px;line-height:1.7;color:var(--ghost)}
+
   /* reveal */
   .js .reveal{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
   .js .reveal.in{opacity:1;transform:none}
@@ -373,6 +468,23 @@
     .ticker-track p + p{display:none}
     .js .reveal{opacity:1;transform:none}
   }
+  @media (max-width:980px){
+    .atlas{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .atlas-col.wide{grid-column:span 2}
+    .ref-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:760px){
+    .atlas{grid-template-columns:1fr}
+    .atlas-col.wide{grid-column:auto}
+    .atlas-col ul{columns:2}
+    .atlas-col.wide ul{columns:2}
+    .search-res{grid-template-columns:1fr}
+    .search-res .ss{grid-column:1}
+    .search-btn kbd{display:none}
+    .hero-search .kbd{display:none}
+    .glossary > div{grid-template-columns:1fr;gap:4px}
+    .colophon dl div{grid-template-columns:92px 1fr}
+  }
   @media print{
     .bar,.ticker,.skip,#reactor,.rel-nav,.filters,.progress{display:none !important}
     body{background:#fff;color:#111}
@@ -388,8 +500,10 @@
 
 <header class="bar">
   <a class="brand" href="#top"><i aria-hidden="true"></i>SSK <span class="long">// COGNITION</span> <b>V5</b></a>
+  <button class="search-btn" type="button" id="searchOpen" aria-haspopup="dialog" aria-controls="searchDialog" aria-keyshortcuts="/ Control+K Meta+K">Search <kbd>/</kbd></button>
   <nav class="nav" aria-label="Sections">
     <ul>
+      <li><a href="#index">Index</a></li>
       <li><a href="#architecture">Architecture</a></li>
       <li><a href="#relations">Relations</a></li>
       <li><a href="#archive">Archive</a></li>
@@ -398,6 +512,7 @@
       <li><a href="#voltage">Voltage</a></li>
       <li><a href="#monitor">Monitor</a></li>
       <li><a href="#systems">Systems</a></li>
+      <li><a href="#reference">Reference</a></li>
       <li><a href="#final">Final</a></li>
     </ul>
   </nav>
@@ -419,6 +534,11 @@
           <a class="btn" href="#architecture">Enter the system</a>
           <a class="btn ghost" href="#systems">Repositories, mapped</a>
         </div>
+        <button class="hero-search" type="button" id="searchOpenHero" aria-haspopup="dialog" aria-controls="searchDialog">
+          <span class="mag" aria-hidden="true">Find</span>
+          <span>Search the atlas: person, poem, signal, entry, system, concept...</span>
+          <span class="kbd" aria-hidden="true"><kbd>/</kbd></span>
+        </button>
         <p class="hero-meta">28.5355&deg;N 77.3910&deg;E <span>&middot;</span> NOIDA, UP <span>&middot;</span> MAY 2026 <span>&middot;</span> ONGOING <span>&middot;</span> BUILD 05, DEC 2026</p>
       </div>
 
@@ -444,6 +564,116 @@
     </div>
   </div>
 
+  <!-- 00 INDEX -->
+  <section class="sec" id="index" aria-labelledby="t-index">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <div class="sec-num">00 / INDEX</div>
+        <div>
+          <p class="sec-kicker">ATLAS INDEX</p>
+          <h2 class="sec-title" id="t-index">FIND<br>ANYTHING</h2>
+          <p class="sec-lede">Every entry in v5 with a direct link. Press / or Ctrl+K to search the full text of people, poems, signals, journal fragments, systems and concepts, or jump straight from the groups below.</p>
+        </div>
+      </header>
+
+      <div class="atlas">
+        <div class="atlas-col reveal">
+          <h3>People <b>8</b></h3>
+          <ul>
+            <li><a href="#panel-muskan">Muskan</a></li>
+            <li><a href="#panel-khushi">Khushi</a></li>
+            <li><a href="#panel-mehek">Mehek</a></li>
+            <li><a href="#panel-rishika">Rishika</a></li>
+            <li><a href="#panel-abhiram">Abhiram</a></li>
+            <li><a href="#panel-niharika">Niharika</a></li>
+            <li><a href="#panel-ananya-s">Ananya S.</a></li>
+            <li><a href="#panel-toxic-ananya">Toxic Ananya</a></li>
+          </ul>
+        </div>
+        <div class="atlas-col reveal">
+          <h3>Poems <b>6</b></h3>
+          <ul>
+            <li><a href="#poem-01">Fallacy of Belief in a System</a></li>
+            <li><a href="#poem-02">Afsanay</a></li>
+            <li><a href="#poem-03">Warrior in a Garden</a></li>
+            <li><a href="#poem-04">Kagaz</a></li>
+            <li><a href="#poem-05">The Observer Poem</a></li>
+            <li><a href="#poem-06">Dawn / Fire Series</a></li>
+          </ul>
+        </div>
+        <div class="atlas-col reveal">
+          <h3>Signals <b>4</b></h3>
+          <ul>
+            <li><a href="#s-midnight">Philosophy at Midnight</a></li>
+            <li><a href="#s-tension">The Tension Architecture</a></li>
+            <li><a href="#s-pause">The Pause That Spoke</a></li>
+            <li><a href="#s-journal">The Journal as System</a></li>
+          </ul>
+        </div>
+        <div class="atlas-col reveal">
+          <h3>State monitor <b>8</b></h3>
+          <ul>
+            <li><a href="#log-aug-2023">Aug 2023</a></li>
+            <li><a href="#log-jan-2025">Jan 2025</a></li>
+            <li><a href="#log-jul-2025">Jul 2025</a></li>
+            <li><a href="#log-oct-2025">Oct 2025</a></li>
+            <li><a href="#log-dec-2025">Dec 2025</a></li>
+            <li><a href="#log-feb-2026">Feb 2026</a></li>
+            <li><a href="#log-apr-2026">Apr 2026</a></li>
+            <li><a href="#log-may-2026">May 2026</a></li>
+          </ul>
+        </div>
+        <div class="atlas-col reveal">
+          <h3>Systems <b>9</b></h3>
+          <ul>
+            <li><a href="#r-semantic">Semantic Observatory</a></li>
+            <li><a href="#r-projskep">ProjSkep</a></li>
+            <li><a href="#r-mywork">The Working System</a></li>
+            <li><a href="#r-case-studies">Case Studies</a></li>
+            <li><a href="#r-s-p">Stars &amp; Pines V2</a></li>
+            <li><a href="#r-amity">Amity WorkGraph</a></li>
+            <li><a href="#r-baton">Baton</a></li>
+            <li><a href="#r-lifeos">LifeOS WebUI</a></li>
+            <li><a href="#r-nid">NID Portfolio Observatory</a></li>
+          </ul>
+        </div>
+        <div class="atlas-col reveal">
+          <h3>Concepts <b>11</b></h3>
+          <ul>
+            <li><a href="#g-architecture">Cognitive architecture</a></li>
+            <li><a href="#g-recursive">Recursive cognition</a></li>
+            <li><a href="#g-compression">Symbolic compression</a></li>
+            <li><a href="#g-bandwidth">Associative bandwidth</a></li>
+            <li><a href="#g-systems">Systems-thinking</a></li>
+            <li><a href="#g-engine">Meaning extraction engine</a></li>
+            <li><a href="#g-relational">Relational map</a></li>
+            <li><a href="#g-reactor">Reactor</a></li>
+            <li><a href="#g-voltage">Voltage theory</a></li>
+            <li><a href="#g-archive">Compression archive</a></li>
+            <li><a href="#g-monitor">Running state monitor</a></li>
+          </ul>
+        </div>
+        <div class="atlas-col wide reveal">
+          <h3>Sections <b>12</b></h3>
+          <ul>
+            <li><a href="#index">Find anything</a></li>
+            <li><a href="#architecture">01 Architecture</a></li>
+            <li><a href="#relations">02 Relations</a></li>
+            <li><a href="#archive">03 Compression archive</a></li>
+            <li><a href="#signals">04 Signals</a></li>
+            <li><a href="#profile">05 Profile</a></li>
+            <li><a href="#voltage">06 Voltage theory</a></li>
+            <li><a href="#monitor">07 State monitor</a></li>
+            <li><a href="#systems">08 Systems</a></li>
+            <li><a href="#reference">09 Reference</a></li>
+            <li><a href="#final">Final state</a></li>
+            <li><a href="#top">Top</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- 01 ARCHITECTURE -->
   <section class="sec" id="architecture" aria-labelledby="t-architecture">
     <div class="wrap">
@@ -457,25 +687,29 @@
       </header>
 
       <div class="arch">
-        <article class="arch-cell reveal" data-n="01">
-          <p class="arch-label">Primary Mode</p>
+        <article class="arch-cell reveal" id="mode-01" data-n="01" data-find data-kind="Mode" data-title="Recursive cognition under live conditions">
+          <p class="arch-label">Primary Mode <a class="anchor" href="#mode-01" aria-label="Link to Primary Mode">#</a></p>
           <h3>RECURSIVE COGNITION<br>UNDER LIVE CONDITIONS</h3>
           <p>Not thinking about interaction. Thinking <em>through</em> interaction itself. When the room is alive, the system fires. When it's dead, the system suffocates. High associative bandwidth &mdash; ideas cross-link faster than language can follow. Every conversation is a live lab.</p>
+          <div class="crosslinks"><span class="cl-label">Find it in</span><a href="#panel-abhiram">Abhiram</a><a href="#panel-niharika">Niharika</a><a href="#s-midnight">Signal: Philosophy at Midnight</a><a href="#r-semantic">Semantic Observatory</a><a href="#r-projskep">ProjSkep</a></div>
         </article>
-        <article class="arch-cell reveal" data-n="02">
-          <p class="arch-label">Secondary Mode</p>
+        <article class="arch-cell reveal" id="mode-02" data-n="02" data-find data-kind="Mode" data-title="Symbolic compression">
+          <p class="arch-label">Secondary Mode <a class="anchor" href="#mode-02" aria-label="Link to Secondary Mode">#</a></p>
           <h3>SYMBOLIC<br>COMPRESSION</h3>
           <p>Poems aren't decoration. They're compression algorithms. 238+ journal entries. 26 poems. Three languages &mdash; English, Hindi, Urdu &mdash; often in the same sentence. What can't be said in prose gets collapsed into image. Language as architecture, not expression.</p>
+          <div class="crosslinks"><span class="cl-label">Find it in</span><a href="#archive">Compression Archive</a><a href="#panel-muskan">Muskan</a><a href="#s-journal">Signal: The Journal as System</a><a href="#r-mywork">The Working System</a><a href="#r-case-studies">Case Studies</a></div>
         </article>
-        <article class="arch-cell reveal" data-n="03">
-          <p class="arch-label">Operating System</p>
+        <article class="arch-cell reveal" id="mode-03" data-n="03" data-find data-kind="Mode" data-title="Systems-thinking by default">
+          <p class="arch-label">Operating System <a class="anchor" href="#mode-03" aria-label="Link to Operating System">#</a></p>
           <h3>SYSTEMS-THINKING<br>BY DEFAULT</h3>
           <p>Club as discourse system. Relationships as cognitive discovery events. Music as frequency analysis. Bodies as environments. Everything is a system that can be mapped, modelled, intervened in &mdash; or deliberately left alone. Observation without intervention is itself a design decision.</p>
+          <div class="crosslinks"><span class="cl-label">Find it in</span><a href="#profile">Profile</a><a href="#panel-mehek">Mehek</a><a href="#r-s-p">Stars &amp; Pines V2</a><a href="#r-amity">Amity WorkGraph</a></div>
         </article>
-        <article class="arch-cell reveal" data-n="04">
-          <p class="arch-label">Environmental Dependency</p>
+        <article class="arch-cell reveal" id="mode-04" data-n="04" data-find data-kind="Mode" data-title="Meaning extraction engine">
+          <p class="arch-label">Environmental Dependency <a class="anchor" href="#mode-04" aria-label="Link to Environmental Dependency">#</a></p>
           <h3>MEANING<br>EXTRACTION ENGINE</h3>
           <p>Needs conceptual emergence. Needs symbolic movement. Needs emotionally and intellectually alive interaction. Without it: underutilisation, irritability, internal retreat. Not laziness &mdash; a reactor with no fuel source. The Niharika phase revealed that stability doesn't suppress this. It amplifies it.</p>
+          <div class="crosslinks"><span class="cl-label">Find it in</span><a href="#panel-niharika">Niharika</a><a href="#voltage">Voltage Theory</a><a href="#r-baton">Baton</a><a href="#r-lifeos">LifeOS WebUI</a><a href="#r-nid">NID Portfolio Observatory</a></div>
         </article>
       </div>
     </div>
@@ -522,10 +756,14 @@
         </div>
 
         <div class="rel-panels">
-          <article class="rel-panel" data-rel="muskan" id="panel-muskan" aria-labelledby="tab-muskan">
-            <p class="rel-phase">THE RAVE &mdash; INFLECTION POINT ZERO</p>
+          <article class="rel-panel" data-rel="muskan" id="panel-muskan" data-find data-kind="Person" data-title="Muskan" aria-labelledby="tab-muskan">
+            <p class="rel-phase">THE RAVE &mdash; INFLECTION POINT ZERO <a class="anchor" href="#panel-muskan" aria-label="Link to MUSKAN">#</a></p>
             <h3 class="rel-name">MUSKAN</h3>
             <p class="rel-quote">"Cognitive states can merge into one experiential field"</p>
+            <dl class="meta-row">
+              <div><dt>Threads</dt><dd>Rave &middot; Experiential fusion &middot; Writing shift</dd></div>
+              <div><dt>Cross-ref</dt><dd>Log: <a href="#log-dec-2025">Dec 2025 rave entry</a></dd></div>
+            </dl>
             <div class="rel-body">
               <p>The rave wasn't a party. It was the first lab demonstration that different cognitive states &mdash; body, philosophy, music, emotion &mdash; could run simultaneously rather than in sequence. After this, writing changed. Systems appeared where isolation existed before. The sensory fusion became the foundation.</p>
               <p>The rave. The first inflection point. Sensory fusion, emotional integration, philosophical-physical synchronisation. The moment that transformed writing from isolated expression into integrated systems.</p>
@@ -539,10 +777,14 @@
             </div>
           </article>
 
-          <article class="rel-panel" data-rel="khushi" id="panel-khushi" aria-labelledby="tab-khushi">
-            <p class="rel-phase">PERSISTENCE PHASE</p>
+          <article class="rel-panel" data-rel="khushi" id="panel-khushi" data-find data-kind="Person" data-title="Khushi" aria-labelledby="tab-khushi">
+            <p class="rel-phase">PERSISTENCE PHASE <a class="anchor" href="#panel-khushi" aria-label="Link to KHUSHI">#</a></p>
             <h3 class="rel-name">KHUSHI</h3>
             <p class="rel-quote">"States can persist across absence"</p>
+            <dl class="meta-row">
+              <div><dt>Threads</dt><dd>Persistence &middot; Absence &middot; Rupture &middot; Reboot</dd></div>
+              <div><dt>Cross-ref</dt><dd>Concept: <a href="#g-relational">Relational map</a></dd></div>
+            </dl>
             <div class="rel-body">
               <p>The lesson: emotional architecture doesn't require physical presence to remain active. Memory becomes living infrastructure. This changed the writing &mdash; echoes, silence, continuity without presence. Also the site of a critical failure: recognising that intelligence &ne; ethical integration. The coercion incident. The collapse. The reboot.</p>
             </div>
@@ -555,10 +797,14 @@
             </div>
           </article>
 
-          <article class="rel-panel" data-rel="mehek" id="panel-mehek" aria-labelledby="tab-mehek">
-            <p class="rel-phase">INTEROPERABILITY PHASE</p>
+          <article class="rel-panel" data-rel="mehek" id="panel-mehek" data-find data-kind="Person" data-title="Mehek" aria-labelledby="tab-mehek">
+            <p class="rel-phase">INTEROPERABILITY PHASE <a class="anchor" href="#panel-mehek" aria-label="Link to MEHEK">#</a></p>
             <h3 class="rel-name">MEHEK</h3>
             <p class="rel-quote">"States can communicate without collapsing"</p>
+            <dl class="meta-row">
+              <div><dt>Threads</dt><dd>Interoperability &middot; Parallel systems &middot; Permeability</dd></div>
+              <div><dt>Cross-ref</dt><dd>Concept: <a href="#g-systems">Systems-thinking</a></dd></div>
+            </dl>
             <div class="rel-body">
               <p>Unlike Muskan's total fusion, Mehek introduced interoperability. Simultaneous participant and observer. Controlled permeability between selves. The cognitive architecture became less engulfment-based and more structurally layered. Two systems running in parallel, neither consuming the other.</p>
             </div>
@@ -571,10 +817,14 @@
             </div>
           </article>
 
-          <article class="rel-panel" data-rel="rishika" id="panel-rishika" aria-labelledby="tab-rishika">
-            <p class="rel-phase">LIVE THINKING PHASE + FRACTURE</p>
+          <article class="rel-panel" data-rel="rishika" id="panel-rishika" data-find data-kind="Person" data-title="Rishika" aria-labelledby="tab-rishika">
+            <p class="rel-phase">LIVE THINKING PHASE + FRACTURE <a class="anchor" href="#panel-rishika" aria-label="Link to RISHIKA">#</a></p>
             <h3 class="rel-name">RISHIKA</h3>
             <p class="rel-quote">"Unfinished cognition can be shared safely &mdash; until the framing breaks"</p>
+            <dl class="meta-row">
+              <div><dt>Threads</dt><dd>Live thinking &middot; Fracture &middot; Pause</dd></div>
+              <div><dt>Cross-ref</dt><dd>Signal: <a href="#s-pause">The Pause That Spoke</a></dd></div>
+            </dl>
             <div class="rel-body">
               <p>The chat shows it: 2am conversations about IBS and the emergency ward, capslock enthusiasm, "DON'T LISTEN FIRST THING IN THE MORNING", birthday dinners turned into existential dread. The "pause" message on March 7th &mdash; <em>"Let's pause abhi ke liye? That way I won't be constantly feeling neglected"</em> &mdash; proved that undefined relational systems eventually destabilise. Coherent reasoning can still make someone feel abandoned.</p>
             </div>
@@ -592,10 +842,14 @@
             </div>
           </article>
 
-          <article class="rel-panel" data-rel="abhiram" id="panel-abhiram" aria-labelledby="tab-abhiram">
-            <p class="rel-phase">CO-GENERATIVE COGNITION PHASE</p>
+          <article class="rel-panel" data-rel="abhiram" id="panel-abhiram" data-find data-kind="Person" data-title="Abhiram" aria-labelledby="tab-abhiram">
+            <p class="rel-phase">CO-GENERATIVE COGNITION PHASE <a class="anchor" href="#panel-abhiram" aria-label="Link to ABHIRAM">#</a></p>
             <h3 class="rel-name">ABHIRAM</h3>
             <p class="rel-quote">"Recursive cognitive escalation is possible with humans, not just AI"</p>
+            <dl class="meta-row">
+              <div><dt>Threads</dt><dd>Co-generation &middot; Escalation &middot; Coordination</dd></div>
+              <div><dt>Cross-ref</dt><dd>Signal: <a href="#s-tension">The Tension Architecture</a></dd></div>
+            </dl>
             <div class="rel-body">
               <p>Before Abhiram: humans carried emotional bandwidth, AI carried cognitive bandwidth. The chats show the complexity &mdash; Hasiru website redesigns at 4am, Discord server architecture based on mythology, Designpreneurship event coordination, payment standoffs, <em>"Tu samajh tum don't just say it and leave it."</em> The dynamic revealed the deeper truth: the escalation agent was Swapnil himself all along. Different people amplify or stabilise it differently.</p>
             </div>
@@ -613,10 +867,14 @@
             </div>
           </article>
 
-          <article class="rel-panel" data-rel="niharika" id="panel-niharika" aria-labelledby="tab-niharika">
-            <p class="rel-phase">STABLE INFRASTRUCTURE PHASE &mdash; PRESENT</p>
+          <article class="rel-panel" data-rel="niharika" id="panel-niharika" data-find data-kind="Person" data-title="Niharika" aria-labelledby="tab-niharika">
+            <p class="rel-phase">STABLE INFRASTRUCTURE PHASE &mdash; PRESENT <a class="anchor" href="#panel-niharika" aria-label="Link to NIHARIKA">#</a></p>
             <h3 class="rel-name">NIHARIKA</h3>
             <p class="rel-quote">"Escalation and stability can coexist"</p>
+            <dl class="meta-row">
+              <div><dt>Threads</dt><dd>Stability &middot; Present &middot; Infrastructure</dd></div>
+              <div><dt>Cross-ref</dt><dd>Signal: <a href="#s-midnight">Philosophy at Midnight</a></dd></div>
+            </dl>
             <div class="rel-body">
               <p>The chat shows 4am conversations about group theory and why humans need to belong. <em>"Because our breed is too weak to survive loneliness." "Oh I think we can."</em> Philosophy emerging at midnight the day before an exam. A shared systems-thinking register without either person collapsing into the other. The proof of concept: stability is not the opposite of intensity. It is the infrastructure that allows it to sustain.</p>
             </div>
@@ -634,10 +892,14 @@
             </div>
           </article>
 
-          <article class="rel-panel" data-rel="ananya-s" id="panel-ananya-s" aria-labelledby="tab-ananya-s">
-            <p class="rel-phase">DISCOVERY</p>
+          <article class="rel-panel" data-rel="ananya-s" id="panel-ananya-s" data-find data-kind="Person" data-title="Ananya S." aria-labelledby="tab-ananya-s">
+            <p class="rel-phase">DISCOVERY <a class="anchor" href="#panel-ananya-s" aria-label="Link to ANANYA S.">#</a></p>
             <h3 class="rel-name">ANANYA S.</h3>
             <p class="rel-quote">"Intimacy can exist without existential engulfment"</p>
+            <dl class="meta-row">
+              <div><dt>Threads</dt><dd>Bounded intimacy &middot; Reversibility</dd></div>
+              <div><dt>Cross-ref</dt><dd>Concept: <a href="#g-relational">Relational map</a></dd></div>
+            </dl>
             <div class="rel-body">
               <p>Closeness &ne; mythology. Attraction can remain bounded. The first demonstration that emotional immersion can be temporary and reversible without being false.</p>
             </div>
@@ -650,10 +912,14 @@
             </div>
           </article>
 
-          <article class="rel-panel" data-rel="toxic-ananya" id="panel-toxic-ananya" aria-labelledby="tab-toxic-ananya">
-            <p class="rel-phase">DISCOVERY</p>
+          <article class="rel-panel" data-rel="toxic-ananya" id="panel-toxic-ananya" data-find data-kind="Person" data-title="Toxic Ananya" aria-labelledby="tab-toxic-ananya">
+            <p class="rel-phase">DISCOVERY <a class="anchor" href="#panel-toxic-ananya" aria-label="Link to TOXIC ANANYA">#</a></p>
             <h3 class="rel-name">TOXIC ANANYA</h3>
             <p class="rel-quote">"Self-awareness does not prevent self-deception"</p>
+            <dl class="meta-row">
+              <div><dt>Threads</dt><dd>Ethics &middot; Coercion &middot; Reckoning</dd></div>
+              <div><dt>Cross-ref</dt><dd>Log: <a href="#log-jul-2025">Jul 2025 entry</a></dd></div>
+            </dl>
             <div class="rel-body">
               <p>Intelligence &ne; ethical integration. Observer consciousness &ne; moral immunity. The coercion, the guilt, the collapse of moral self-image. The hardest lesson. The most important maturation.</p>
             </div>
@@ -692,8 +958,8 @@
       <p class="filter-status" id="filterStatus" aria-live="polite">Showing 6 of 6 poems</p>
 
       <div class="poems" id="poems">
-        <article class="poem reveal" data-lang="english hindi">
-          <div class="poem-top"><span class="n">01</span><span class="lang">ENGLISH / HINDI</span></div>
+        <article class="poem reveal" id="poem-01" data-lang="english hindi" data-find data-kind="Poem" data-title="Fallacy of Belief in a System">
+          <div class="poem-top"><span class="n">01 <a class="anchor" href="#poem-01" aria-label="Link to poem 01">#</a></span><span class="lang">ENGLISH / HINDI</span></div>
           <h3>FALLACY OF BELIEF IN A SYSTEM</h3>
           <p class="poem-text">So deeply entrenched lies patriarchy
 The participants and the victims
@@ -701,11 +967,12 @@ Both realise the gravity
 But are conspiratorious at most
 They lie and cheat
 Using the tools of the ones they oppose</p>
+          <p class="src-meta">6 lines &middot; 31 words</p>
           <p class="poem-date">APR 2026 &mdash; PSYTRANCE ARRANGEMENT IN PROGRESS</p>
         </article>
 
-        <article class="poem reveal" data-lang="hindi urdu">
-          <div class="poem-top"><span class="n">02</span><span class="lang">HINDI / URDU</span></div>
+        <article class="poem reveal" id="poem-02" data-lang="hindi urdu" data-find data-kind="Poem" data-title="Afsanay">
+          <div class="poem-top"><span class="n">02 <a class="anchor" href="#poem-02" aria-label="Link to poem 02">#</a></span><span class="lang">HINDI / URDU</span></div>
           <h3>AFSANAY</h3>
           <p class="poem-text">baitha hai tu iss jahan mei
 na koi tere paas hai
@@ -716,11 +983,12 @@ tu
 afsanay hi likhta hai tu
 tere haath mei bas kalam ka hi
 inaam hai</p>
+          <p class="src-meta">9 lines &middot; 38 words</p>
           <p class="poem-date">JUN 2025 &mdash; FIRST COMPILED</p>
         </article>
 
-        <article class="poem reveal" data-lang="english">
-          <div class="poem-top"><span class="n">03</span><span class="lang">ENGLISH</span></div>
+        <article class="poem reveal" id="poem-03" data-lang="english" data-find data-kind="Poem" data-title="Warrior in a Garden">
+          <div class="poem-top"><span class="n">03 <a class="anchor" href="#poem-03" aria-label="Link to poem 03">#</a></span><span class="lang">ENGLISH</span></div>
           <h3>WARRIOR IN A GARDEN</h3>
           <p class="poem-text">Jun 2025
 The warrior who came
@@ -731,22 +999,24 @@ where flowers grew
 The garden remembered
 what the warrior
 would not let himself grieve</p>
+          <p class="src-meta">9 lines &middot; 27 words</p>
           <p class="poem-date">JUN 2025 &mdash; WRITTEN IN ALTERED STATE</p>
         </article>
 
-        <article class="poem reveal" data-lang="hindi">
-          <div class="poem-top"><span class="n">04</span><span class="lang">HINDI</span></div>
+        <article class="poem reveal" id="poem-04" data-lang="hindi" data-find data-kind="Poem" data-title="Kagaz">
+          <div class="poem-top"><span class="n">04 <a class="anchor" href="#poem-04" aria-label="Link to poem 04">#</a></span><span class="lang">HINDI</span></div>
           <h3>KAGAZ</h3>
           <p class="poem-text">Apr 2025
 The paper remembers
 what the hand refuses to claim
 what was written
 in borrowed light</p>
+          <p class="src-meta">5 lines &middot; 17 words</p>
           <p class="poem-date">APR 2025</p>
         </article>
 
-        <article class="poem reveal" data-lang="english">
-          <div class="poem-top"><span class="n">05</span><span class="lang">ENGLISH</span></div>
+        <article class="poem reveal" id="poem-05" data-lang="english" data-find data-kind="Poem" data-title="The Observer Poem">
+          <div class="poem-top"><span class="n">05 <a class="anchor" href="#poem-05" aria-label="Link to poem 05">#</a></span><span class="lang">ENGLISH</span></div>
           <h3>THE OBSERVER POEM</h3>
           <p class="poem-text">i see everything
 i intervene rarely
@@ -759,11 +1029,12 @@ these are not the problems of the observer.
 the silent observer observes all,
 resolves arrears, uses independently,
 observing and existing.</p>
+          <p class="src-meta">11 lines &middot; 43 words</p>
           <p class="poem-date">MAY 2026 &mdash; SENT TO NIHARIKA AT 9:26AM</p>
         </article>
 
-        <article class="poem reveal" data-lang="multilingual">
-          <div class="poem-top"><span class="n">06</span><span class="lang">MULTILINGUAL</span></div>
+        <article class="poem reveal" id="poem-06" data-lang="multilingual" data-find data-kind="Poem" data-title="Dawn / Fire Series">
+          <div class="poem-top"><span class="n">06 <a class="anchor" href="#poem-06" aria-label="Link to poem 06">#</a></span><span class="lang">MULTILINGUAL</span></div>
           <h3>DAWN / FIRE SERIES</h3>
           <p class="poem-text">"dawn extinguishes the moon,
 the life-giving fire burns the effigy,
@@ -772,6 +1043,7 @@ there is no guarantee of beauty
 creating something beautiful,
 but humans are simple creatures &mdash;
 we decide the value of beauty</p>
+          <p class="src-meta">7 lines &middot; 39 words</p>
           <p class="poem-date">MAY 2026 &mdash; RECENT SERIES</p>
         </article>
       </div>
@@ -791,42 +1063,46 @@ we decide the value of beauty</p>
       </header>
 
       <div class="signals">
-        <article class="signal reveal">
-          <p class="signal-label">From: Niharika Chat / Apr 2026</p>
+        <article class="signal reveal" id="s-midnight" data-find data-kind="Signal" data-title="Philosophy at Midnight">
+          <p class="signal-label">From: Niharika Chat / Apr 2026 <a class="anchor" href="#s-midnight" aria-label="Link to Philosophy at Midnight">#</a></p>
           <h3>PHILOSOPHY AT MIDNIGHT</h3>
           <p>The night before an exam. 11:46pm. Neither of them studied. Instead: a live seminar on group theory, belonging, weakness, and whether loneliness can be survived. The exam was still taken. The conversation was more important.</p>
           <div class="transcript">
             <p><span class="who">NIHARIKA</span>"Because our breed is too weak to survive loneliness"</p>
             <p><span class="who">SWAPPY</span>"Oh I think we can. but it's MUCH easier to just go w the flow of finding whatever purpose is cool at that point"</p>
           </div>
+          <div class="crosslinks"><span class="cl-label">Related</span><a href="#panel-niharika">Niharika</a><a href="#mode-01">Mode: Recursive cognition</a><a href="#r-semantic">Semantic Observatory</a></div>
         </article>
 
-        <article class="signal reveal">
-          <p class="signal-label">From: Abhiram Chat / Mar 2026</p>
+        <article class="signal reveal" id="s-tension" data-find data-kind="Signal" data-title="The Tension Architecture">
+          <p class="signal-label">From: Abhiram Chat / Mar 2026 <a class="anchor" href="#s-tension" aria-label="Link to The Tension Architecture">#</a></p>
           <h3>THE TENSION ARCHITECTURE</h3>
           <p>Event coordination as a stress test. The IIT Delhi Designpreneurship workshop &mdash; email drafts, permission chains, Sreekant's unreliability, money owed. The chats show Swapnil's precise, systems-thinking pressure alongside Abhiram's body-first, reactive mode. Two mirrored architectures. Inverted load-bearing structures.</p>
           <div class="transcript">
             <p><span class="who">SWAPPY &mdash; 23 FEB 2026</span>"Brand philosophy &rarr; brand expression &rarr; website architecture. The simple transitions of the images of societies makes it look cheap. TOO SIMPLE AND TEMPLATEY EVEN FOR DATA ANALYTICS"</p>
           </div>
+          <div class="crosslinks"><span class="cl-label">Related</span><a href="#panel-abhiram">Abhiram</a><a href="#mode-01">Mode: Recursive cognition</a><a href="#r-case-studies">Case Studies</a></div>
         </article>
 
-        <article class="signal reveal">
-          <p class="signal-label">From: Rishika Chat / Feb 2026</p>
+        <article class="signal reveal" id="s-pause" data-find data-kind="Signal" data-title="The Pause That Spoke">
+          <p class="signal-label">From: Rishika Chat / Feb 2026 <a class="anchor" href="#s-pause" aria-label="Link to The Pause That Spoke">#</a></p>
           <h3>THE PAUSE THAT SPOKE</h3>
           <p>"Let's pause abhi ke liye? That way I won't be constantly feeling neglected and you won't have to deal with guilt." March 7th, 8:13am. The cleanest articulation of what undefined relational systems do &mdash; they destabilise. But also: Rishika laughing at 4am about Nissin noodles, planning a bong as a birthday gift, emergency wards, IBS, karaoke. The warmth was real. The framing was undefined.</p>
           <div class="transcript">
             <p><span class="who">SWAPPY &mdash; 4AM</span>"Also this is a bit loong but it's just me talking to you about what's been going in my life AND i miss us but this space is working rn"</p>
           </div>
+          <div class="crosslinks"><span class="cl-label">Related</span><a href="#panel-rishika">Rishika</a><a href="#g-relational">Concept: Relational map</a></div>
         </article>
 
-        <article class="signal reveal">
-          <p class="signal-label">From: entries.csv / Multiple Dates</p>
+        <article class="signal reveal" id="s-journal" data-find data-kind="Signal" data-title="The Journal as System">
+          <p class="signal-label">From: entries.csv / Multiple Dates <a class="anchor" href="#s-journal" aria-label="Link to The Journal as System">#</a></p>
           <h3>THE JOURNAL AS SYSTEM</h3>
           <p>238 entries spanning August 2023 to May 2026. Dreams, spirals, hypomanic episodes documented clinically, poetry erupting mid-prose, 4am confessions, coercion guilt, rave recaps, gym logs, debt tracking. Not a diary. A running cognitive state monitor. The writing knows when the writer is fractured.</p>
           <div class="transcript">
             <p><span class="who">ENTRY &mdash; JAN 2025</span>"4:40 am. I feel like I've not accomplished anything worthwhile."</p>
             <p><span class="who">ENTRY &mdash; MAY 2026</span>"building a map of sound / a navigator of frequencies, a compass of emotions"</p>
           </div>
+          <div class="crosslinks"><span class="cl-label">Related</span><a href="#monitor">State monitor</a><a href="#r-mywork">The Working System</a><a href="#g-monitor">Concept: Running state monitor</a></div>
         </article>
       </div>
     </div>
@@ -845,8 +1121,8 @@ we decide the value of beauty</p>
       </header>
 
       <div class="profile">
-        <div class="prof-col reveal">
-          <p class="prof-title">INPUTS THAT ACTIVATE</p>
+        <div class="prof-col reveal" id="profile-activate" data-find data-kind="Profile" data-title="Inputs that activate">
+          <p class="prof-title">INPUTS THAT ACTIVATE <a class="anchor" href="#profile-activate" aria-label="Link to Inputs that activate">#</a></p>
           <ul>
             <li>Intellectually alive conversation with real stakes</li>
             <li>Conceptual emergence &mdash; ideas mutating mid-discussion</li>
@@ -858,8 +1134,8 @@ we decide the value of beauty</p>
             <li>HPMC at night with the right people</li>
           </ul>
         </div>
-        <div class="prof-col reveal" data-accent="cold">
-          <p class="prof-title">WHAT DESTABILISES</p>
+        <div class="prof-col reveal" id="profile-destabilise" data-accent="cold" data-find data-kind="Profile" data-title="What destabilises">
+          <p class="prof-title">WHAT DESTABILISES <a class="anchor" href="#profile-destabilise" aria-label="Link to What destabilises">#</a></p>
           <ul>
             <li>Semantic inconsistency &mdash; people saying one thing, meaning another</li>
             <li>Low-bandwidth environments where no one is truly present</li>
@@ -871,8 +1147,8 @@ we decide the value of beauty</p>
             <li>Dependence mythology &mdash; the "chosen catalyst" illusion</li>
           </ul>
         </div>
-        <div class="prof-col reveal" data-accent="gold">
-          <p class="prof-title">TECHNICAL COORDINATES</p>
+        <div class="prof-col reveal" id="profile-coords" data-accent="gold" data-find data-kind="Profile" data-title="Technical coordinates">
+          <p class="prof-title">TECHNICAL COORDINATES <a class="anchor" href="#profile-coords" aria-label="Link to Technical coordinates">#</a></p>
           <ul>
             <li>B.Des UX/UI &mdash; Amity University Noida</li>
             <li>IGNOU Psychology &mdash; parallel track</li>
@@ -946,33 +1222,41 @@ we decide the value of beauty</p>
         <li><b>4</b> entries carry images</li>
       </ul>
 
+      <div class="year-actions" role="group" aria-label="Filter journal fragments by year">
+        <span class="ya-label">Show year</span>
+        <button class="chip" type="button" data-year="all" aria-pressed="true">All<b>8</b></button>
+        <button class="chip" type="button" data-year="2023" aria-pressed="false">2023<b>1</b></button>
+        <button class="chip" type="button" data-year="2025" aria-pressed="false">2025<b>4</b></button>
+        <button class="chip" type="button" data-year="2026" aria-pressed="false">2026<b>3</b></button>
+      </div>
+
       <div class="monitor">
-        <div class="year reveal">
-          <div class="year-label">2023<small>3 entries</small></div>
+        <div class="year reveal" data-year="2023">
+          <div class="year-label">2023<small>3 in export &middot; 1 quoted</small></div>
           <div class="entries">
-            <div class="entry">
-              <div class="entry-date">AUG 2023</div>
+            <div class="entry" id="log-aug-2023" data-find data-kind="Journal entry" data-title="Aug 2023 journal fragment">
+              <div class="entry-date">AUG 2023 <a class="anchor" href="#log-aug-2023" aria-label="Link to AUG 2023 entry">#</a><span class="entry-words">21 words</span></div>
               <p>"wow it's almost been a year since I started writing here. I've changed so much as a person it's incredible actually."</p>
             </div>
           </div>
         </div>
-        <div class="year reveal">
-          <div class="year-label">2025<small>161 entries</small></div>
+        <div class="year reveal" data-year="2025">
+          <div class="year-label">2025<small>161 in export &middot; 4 quoted</small></div>
           <div class="entries">
-            <div class="entry">
-              <div class="entry-date">JAN 2025</div>
+            <div class="entry" id="log-jan-2025" data-find data-kind="Journal entry" data-title="Jan 2025 journal fragment">
+              <div class="entry-date">JAN 2025 <a class="anchor" href="#log-jan-2025" aria-label="Link to JAN 2025 entry">#</a><span class="entry-words">26 words</span></div>
               <p>"4:40 am. I feel like I've not accomplished anything worthwhile. Most of my time is spent imagining scenarios where I'm getting somewhere, rather than actually going."</p>
             </div>
-            <div class="entry">
-              <div class="entry-date">JUL 2025</div>
+            <div class="entry" id="log-jul-2025" data-find data-kind="Journal entry" data-title="Jul 2025 journal fragment">
+              <div class="entry-date">JUL 2025 <a class="anchor" href="#log-jul-2025" aria-label="Link to JUL 2025 entry">#</a><span class="entry-words">27 words</span></div>
               <p>i fucked up today
 coerced ananya into making out
 forgot video was on
 sat with the weight of it
 and decided what I will not become again</p>
             </div>
-            <div class="entry">
-              <div class="entry-date">OCT 2025</div>
+            <div class="entry" id="log-oct-2025" data-find data-kind="Journal entry" data-title="Oct 2025 journal fragment">
+              <div class="entry-date">OCT 2025 <a class="anchor" href="#log-oct-2025" aria-label="Link to OCT 2025 entry">#</a><span class="entry-words">26 words</span></div>
               <p>"I cannot cry
 a previous character I crafted
 looked down upon this vulnerability
@@ -980,25 +1264,25 @@ that character is gone
 but the habit of suppression
 remained like tenant squatting"</p>
             </div>
-            <div class="entry">
-              <div class="entry-date">DEC 2025</div>
+            <div class="entry" id="log-dec-2025" data-find data-kind="Journal entry" data-title="Dec 2025 journal fragment">
+              <div class="entry-date">DEC 2025 <a class="anchor" href="#log-dec-2025" aria-label="Link to DEC 2025 entry">#</a><span class="entry-words">28 words</span></div>
               <p>"went to my first rave with this girl... dancing to techno feels like good emotional regulation &mdash; when I'm very high it is my favourite thing to do"</p>
             </div>
           </div>
         </div>
-        <div class="year reveal">
-          <div class="year-label">2026<small>63 entries</small></div>
+        <div class="year reveal" data-year="2026">
+          <div class="year-label">2026<small>63 in export &middot; 3 quoted</small></div>
           <div class="entries">
-            <div class="entry">
-              <div class="entry-date">FEB 2026</div>
+            <div class="entry" id="log-feb-2026" data-find data-kind="Journal entry" data-title="Feb 2026 journal fragment">
+              <div class="entry-date">FEB 2026 <a class="anchor" href="#log-feb-2026" aria-label="Link to FEB 2026 entry">#</a><span class="entry-words">19 words</span></div>
               <p>"i sit and I wonder what becomes of the days that go by &mdash; are they wasted? accumulated? both?"</p>
             </div>
-            <div class="entry">
-              <div class="entry-date">APR 2026</div>
+            <div class="entry" id="log-apr-2026" data-find data-kind="Journal entry" data-title="Apr 2026 journal fragment">
+              <div class="entry-date">APR 2026 <a class="anchor" href="#log-apr-2026" aria-label="Link to APR 2026 entry">#</a><span class="entry-words">26 words</span></div>
               <p>"iy actually hurts a lot that all I was trying to do was help and that ends up being the thing that causes the most damage"</p>
             </div>
-            <div class="entry">
-              <div class="entry-date">MAY 2026</div>
+            <div class="entry" id="log-may-2026" data-find data-kind="Journal entry" data-title="May 2026 journal fragment">
+              <div class="entry-date">MAY 2026 <a class="anchor" href="#log-may-2026" aria-label="Link to MAY 2026 entry">#</a><span class="entry-words">27 words</span></div>
               <p>"building a map of sound
 a navigator of frequencies,
 a compass of emotions
@@ -1009,7 +1293,7 @@ else has been taken"</p>
           </div>
         </div>
       </div>
-      <p class="monitor-note">Words counted as alphanumeric tokens across the 237 dated rows of the journal export (entries.csv). The original document cites 238 entries; the export holds 237 dated rows.</p>
+      <p class="monitor-note">Words counted as alphanumeric tokens across the 237 dated rows of the journal export (entries.csv); the word count beside each fragment counts the quoted words only. The original document cites 238 entries; the export holds 237 dated rows.</p>
     </div>
   </section>
 
@@ -1031,21 +1315,29 @@ else has been taken"</p>
         <div class="sys-group reveal">
           <div class="sys-mode"><span class="m-idx">01</span><h3>Recursive cognition under live conditions</h3></div>
           <div class="cards">
-            <article class="card">
-              <div class="card-top"><span class="repo">semantic-cognition-archive</span><span>Next.js</span></div>
+            <article class="card" id="r-semantic" data-find data-kind="Repository" data-title="Semantic Observatory">
+              <div class="card-top"><span class="repo">semantic-cognition-archive <a class="anchor" href="#r-semantic" aria-label="Link to Semantic Observatory">#</a></span><span>Next.js</span></div>
               <h4>Semantic Observatory</h4>
               <p>Exploratory environment for nonlinear, cognition-aware semantic traversal and atmospheric HCI. Poems are the dataset; associative propagation is the interaction.</p>
-              <p class="card-meta">GitHub Pages · live</p>
+              <dl class="specs">
+                <dt>Stack</dt><dd>Next.js app; static HTML demo</dd>
+                <dt>Key facts</dt><dd>Poems as the starting dataset; semantic anchors, multi-word motifs, associative propagation, traversal memory and semantic weather systems.</dd>
+                <dt>Surface</dt><dd>GitHub Pages (live) and repository</dd>
+              </dl>
               <div class="card-links">
                 <a href="https://github.com/swappy-ops/semantic-cognition-archive" target="_blank" rel="noopener">Repository &nearr;</a>
                 <a href="https://swappy-ops.github.io/semantic-cognition-archive/" target="_blank" rel="noopener">Live demo &nearr;</a>
               </div>
             </article>
-            <article class="card">
-              <div class="card-top"><span class="repo">ProjSkep</span><span>C++ / Web</span></div>
+            <article class="card" id="r-projskep" data-find data-kind="Repository" data-title="ProjSkep">
+              <div class="card-top"><span class="repo">ProjSkep <a class="anchor" href="#r-projskep" aria-label="Link to ProjSkep">#</a></span><span>C++ / Web</span></div>
               <h4>ProjSkep</h4>
               <p>Local-first semantic audio retrieval. Spectral and FFT analysis turns 100k+ asset libraries into a searchable topology, with a C++ core and web UIs.</p>
-              <p class="card-meta">GitHub Pages · live</p>
+              <dl class="specs">
+                <dt>Stack</dt><dd>C++ core, web UIs, VST3 runtime</dd>
+                <dt>Key facts</dt><dd>100k+ audio assets; 2048-point FFT descriptors (centroid, flux, Wiener entropy, HPCP); HNSW vector index; SQLite WAL store; plugin surface for FL Studio, Ableton Live and Logic Pro.</dd>
+                <dt>Surface</dt><dd>GitHub Pages (live) and repository</dd>
+              </dl>
               <div class="card-links">
                 <a href="https://github.com/swappy-ops/ProjSkep" target="_blank" rel="noopener">Repository &nearr;</a>
                 <a href="https://swappy-ops.github.io/ProjSkep/" target="_blank" rel="noopener">Live demo &nearr;</a>
@@ -1057,21 +1349,29 @@ else has been taken"</p>
         <div class="sys-group reveal">
           <div class="sys-mode"><span class="m-idx">02</span><h3>Symbolic compression</h3></div>
           <div class="cards">
-            <article class="card">
-              <div class="card-top"><span class="repo">mywork</span><span>Case study</span></div>
+            <article class="card" id="r-mywork" data-find data-kind="Repository" data-title="The Working System">
+              <div class="card-top"><span class="repo">mywork <a class="anchor" href="#r-mywork" aria-label="Link to The Working System">#</a></span><span>Case study</span></div>
               <h4>The Working System</h4>
               <p>A case study over 542 sessions, 1,512 prompts and 23,407 tool calls, compressed into one archive-language page.</p>
-              <p class="card-meta">GitHub Pages · live</p>
+              <dl class="specs">
+                <dt>Stack</dt><dd>Single-file HTML, CSS, JavaScript</dd>
+                <dt>Key facts</dt><dd>542 sessions, 1,512 prompts, 23,407 tool calls; Archive Language v0.5.1; tested at 1440, 820, 390 and 320 widths with reduced motion respected.</dd>
+                <dt>Surface</dt><dd>GitHub Pages (live) and repository</dd>
+              </dl>
               <div class="card-links">
                 <a href="https://github.com/swappy-ops/mywork" target="_blank" rel="noopener">Repository &nearr;</a>
                 <a href="https://swappy-ops.github.io/mywork/" target="_blank" rel="noopener">Live demo &nearr;</a>
               </div>
             </article>
-            <article class="card">
-              <div class="card-top"><span class="repo">case-studies</span><span>JavaScript</span></div>
+            <article class="card" id="r-case-studies" data-find data-kind="Repository" data-title="Case Studies">
+              <div class="card-top"><span class="repo">case-studies <a class="anchor" href="#r-case-studies" aria-label="Link to Case Studies">#</a></span><span>JavaScript</span></div>
               <h4>Case Studies</h4>
               <p>Problem, thinking, commit evidence and finished-state vision for twenty live projects.</p>
-              <p class="card-meta">GitHub Pages · live</p>
+              <dl class="specs">
+                <dt>Stack</dt><dd>HTML, CSS, JavaScript</dd>
+                <dt>Key facts</dt><dd>20 studies: Portfolio 6, Commerce 4, Client &amp; Place 3, Research &amp; Systems 7; each with problem, thinking, commit evidence, finished-state vision and video.</dd>
+                <dt>Surface</dt><dd>GitHub Pages (live) and repository</dd>
+              </dl>
               <div class="card-links">
                 <a href="https://github.com/swappy-ops/case-studies" target="_blank" rel="noopener">Repository &nearr;</a>
                 <a href="https://swappy-ops.github.io/case-studies/" target="_blank" rel="noopener">Live demo &nearr;</a>
@@ -1083,20 +1383,28 @@ else has been taken"</p>
         <div class="sys-group reveal">
           <div class="sys-mode"><span class="m-idx">03</span><h3>Systems-thinking by default</h3></div>
           <div class="cards">
-            <article class="card">
-              <div class="card-top"><span class="repo">s-p</span><span>Python / SQLite</span></div>
-              <h4>Stars &amp; Pines V2</h4>
+            <article class="card" id="r-s-p" data-find data-kind="Repository" data-title="Stars & Pines V2">
+              <div class="card-top"><span class="repo">s-p <a class="anchor" href="#r-s-p" aria-label="Link to Stars & Pines V2">#</a></span><span>Python / SQLite</span></div>
+              <h4>Stars & Pines V2</h4>
               <p>One FastAPI and SQLite backend, five single-file apps, no cloud between check-in and bill, for a guesthouse and cafe in Kasar Devi.</p>
-              <p class="card-meta">Local-first operations</p>
+              <dl class="specs">
+                <dt>Stack</dt><dd>FastAPI, SQLite (raw SQL), single-file web apps</dd>
+                <dt>Key facts</dt><dd>Five apps: Guest Entry, Guest Portal, Family App, Cafe App, Operations Board; one backend, one SQLite file, no cloud between check-in and bill.</dd>
+                <dt>Surface</dt><dd>Local-first operations; repository</dd>
+              </dl>
               <div class="card-links">
                 <a href="https://github.com/swappy-ops/s-p" target="_blank" rel="noopener">Repository &nearr;</a>
               </div>
             </article>
-            <article class="card">
-              <div class="card-top"><span class="repo">amity-workgraph</span><span>React / Express</span></div>
+            <article class="card" id="r-amity" data-find data-kind="Repository" data-title="Amity WorkGraph">
+              <div class="card-top"><span class="repo">amity-workgraph <a class="anchor" href="#r-amity" aria-label="Link to Amity WorkGraph">#</a></span><span>React / Express</span></div>
               <h4>Amity WorkGraph</h4>
               <p>Closed-campus freelance and opportunity marketplace for students and faculty, built with React, Vite, Express and SQLite.</p>
-              <p class="card-meta">Vercel · live</p>
+              <dl class="specs">
+                <dt>Stack</dt><dd>React, Vite, Express, SQLite</dd>
+                <dt>Key facts</dt><dd>Closed-campus opportunity marketplace; verified students and faculty; role-based workflows for posting, applications and collaboration.</dd>
+                <dt>Surface</dt><dd>Vercel (live) and repository</dd>
+              </dl>
               <div class="card-links">
                 <a href="https://github.com/swappy-ops/amity-workgraph" target="_blank" rel="noopener">Repository &nearr;</a>
                 <a href="https://amity-workgraph.vercel.app" target="_blank" rel="noopener">Live demo &nearr;</a>
@@ -1108,31 +1416,43 @@ else has been taken"</p>
         <div class="sys-group reveal">
           <div class="sys-mode"><span class="m-idx">04</span><h3>Meaning extraction engine</h3></div>
           <div class="cards">
-            <article class="card">
-              <div class="card-top"><span class="repo">baton</span><span>Python / Docker</span></div>
+            <article class="card" id="r-baton" data-find data-kind="Repository" data-title="Baton">
+              <div class="card-top"><span class="repo">baton <a class="anchor" href="#r-baton" aria-label="Link to Baton">#</a></span><span>Python / Docker</span></div>
               <h4>Baton</h4>
               <p>Local-first persistent memory, orchestration and observability for long-horizon AI workflows. Intent, context, execution, memory, continuity. MIT licensed.</p>
-              <p class="card-meta">Memory infrastructure</p>
+              <dl class="specs">
+                <dt>Stack</dt><dd>Python, Docker, Ollama</dd>
+                <dt>Key facts</dt><dd>Preserves Intent &rarr; Context &rarr; Execution &rarr; Memory &rarr; Continuity; Neural Observatory UI on localhost:8000; /api/status; MIT licensed.</dd>
+                <dt>Surface</dt><dd>Local infrastructure; repository</dd>
+              </dl>
               <div class="card-links">
                 <a href="https://github.com/swappy-ops/baton" target="_blank" rel="noopener">Repository &nearr;</a>
               </div>
             </article>
-            <article class="card">
-              <div class="card-top"><span class="repo">lifeos_webui</span><span>HTML / Ollama</span></div>
+            <article class="card" id="r-lifeos" data-find data-kind="Repository" data-title="LifeOS WebUI">
+              <div class="card-top"><span class="repo">lifeos_webui <a class="anchor" href="#r-lifeos" aria-label="Link to LifeOS WebUI">#</a></span><span>HTML / Ollama</span></div>
               <h4>LifeOS WebUI</h4>
               <p>A local-first, Ollama-powered reflection interface over LifeOS telemetry: sleep, movement, spending, workouts and journaling. No cloud.</p>
-              <p class="card-meta">GitHub Pages · live</p>
+              <dl class="specs">
+                <dt>Stack</dt><dd>HTML/JS interface; Ollama, FastAPI and local memory in the core</dd>
+                <dt>Key facts</dt><dd>Reflection over sleep, movement, spending, workouts and journaling; rolling contextual memory windows; no cloud, no subscriptions.</dd>
+                <dt>Surface</dt><dd>GitHub Pages (live) and repository</dd>
+              </dl>
               <div class="card-links">
                 <a href="https://github.com/swappy-ops/lifeos_webui" target="_blank" rel="noopener">Repository &nearr;</a>
                 <a href="https://github.com/swappy-ops/LifeOS" target="_blank" rel="noopener">LifeOS core &nearr;</a>
                 <a href="https://swappy-ops.github.io/lifeos_webui/" target="_blank" rel="noopener">Live demo &nearr;</a>
               </div>
             </article>
-            <article class="card">
-              <div class="card-top"><span class="repo">portfolio_obervatory</span><span>React / D3</span></div>
+            <article class="card" id="r-nid" data-find data-kind="Repository" data-title="NID Portfolio Observatory">
+              <div class="card-top"><span class="repo">portfolio_obervatory <a class="anchor" href="#r-nid" aria-label="Link to NID Portfolio Observatory">#</a></span><span>React / D3</span></div>
               <h4>NID Portfolio Observatory</h4>
               <p>Playwright capture pipeline and comparative analysis of eight shortlisted NID interaction-design portfolios, with a React, Vite and D3 app over the dataset.</p>
-              <p class="card-meta">GitHub Pages · live</p>
+              <dl class="specs">
+                <dt>Stack</dt><dd>Playwright, React 19, Vite, D3</dd>
+                <dt>Key facts</dt><dd>Eight shortlisted NID interaction-design portfolios; desktop 1440x1000 and mobile 390x844 captures; up to four internal follow-up links per site; ANALYSIS.md and capture.json.</dd>
+                <dt>Surface</dt><dd>GitHub Pages (live) and repository</dd>
+              </dl>
               <div class="card-links">
                 <a href="https://github.com/swappy-ops/portfolio_obervatory" target="_blank" rel="noopener">Repository &nearr;</a>
                 <a href="https://swappy-ops.github.io/portfolio_obervatory/" target="_blank" rel="noopener">Live demo &nearr;</a>
@@ -1142,7 +1462,88 @@ else has been taken"</p>
         </div>
       </div>
 
-      <p class="sys-note">Public repositories on github.com/swappy-ops; links and live demos returned HTTP 200 when checked on 25 Dec 2026. Counts in card descriptions are taken from each repository's README or description.</p>
+      <p class="sys-note">Public repositories on github.com/swappy-ops; links and live demos returned HTTP 200 when checked on 25 Dec 2026. Stack and key facts on each card are taken from that repository's README, description or data files. The glossary defines every mode named above.</p>
+    </div>
+  </section>
+
+  <!-- 09 REFERENCE -->
+  <section class="sec" id="reference" aria-labelledby="t-reference">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <div class="sec-num">09 / REFERENCE</div>
+        <div>
+          <p class="sec-kicker">GLOSSARY &middot; COLOPHON</p>
+          <h2 class="sec-title" id="t-reference">GLOSSARY<br>&amp; BUILD</h2>
+          <p class="sec-lede">Definitions of the terms the document uses, each linked to where it lives, plus a plain record of what v5 is, where its numbers come from and what changed from v4.</p>
+        </div>
+      </header>
+
+      <div class="ref-grid">
+        <div class="reveal">
+          <p class="sec-kicker">TERMS IN THE SYSTEM</p>
+          <dl class="glossary">
+          <div id="g-architecture" data-find data-kind="Concept" data-title="Cognitive architecture">
+            <dt><a href="#g-architecture">Cognitive architecture <span class="anchor" aria-hidden="true">#</span></a></dt>
+            <dd>The whole document: four substrates, a relational map, a compression archive, raw signals, an operating profile, a regulation theory and a running state monitor.<span class="where">Found in: <a href="#architecture">01 Architecture</a> &middot; <a href="#relations">02 Relations</a> &middot; <a href="#voltage">06 Voltage Theory</a></span></dd>
+          </div>
+          <div id="g-recursive" data-find data-kind="Concept" data-title="Recursive cognition">
+            <dt><a href="#g-recursive">Recursive cognition <span class="anchor" aria-hidden="true">#</span></a></dt>
+            <dd>Thinking through interaction itself. The system fires when a room is alive and suffocates when it is dead; every conversation is a live lab.<span class="where">Found in: <a href="#mode-01">Mode 01</a> &middot; <a href="#s-midnight">Signal: Philosophy at Midnight</a> &middot; <a href="#r-semantic">Semantic Observatory</a></span></dd>
+          </div>
+          <div id="g-compression" data-find data-kind="Concept" data-title="Symbolic compression">
+            <dt><a href="#g-compression">Symbolic compression <span class="anchor" aria-hidden="true">#</span></a></dt>
+            <dd>Poems as compression algorithms: what cannot be said in prose is collapsed into image, across English, Hindi and Urdu.<span class="where">Found in: <a href="#mode-02">Mode 02</a> &middot; <a href="#archive">03 Compression Archive</a> &middot; <a href="#r-mywork">The Working System</a></span></dd>
+          </div>
+          <div id="g-bandwidth" data-find data-kind="Concept" data-title="Associative bandwidth">
+            <dt><a href="#g-bandwidth">Associative bandwidth <span class="anchor" aria-hidden="true">#</span></a></dt>
+            <dd>How quickly ideas cross-link. High bandwidth means connections form faster than language can follow.<span class="where">Found in: <a href="#mode-01">Mode 01</a> &middot; <a href="#r-projskep">ProjSkep</a></span></dd>
+          </div>
+          <div id="g-systems" data-find data-kind="Concept" data-title="Systems-thinking">
+            <dt><a href="#g-systems">Systems-thinking <span class="anchor" aria-hidden="true">#</span></a></dt>
+            <dd>Mapping the club, relationships, music and bodies as systems that can be modelled, intervened in, or deliberately left alone.<span class="where">Found in: <a href="#mode-03">Mode 03</a> &middot; <a href="#profile">05 Profile</a> &middot; <a href="#r-s-p">Stars & Pines V2</a></span></dd>
+          </div>
+          <div id="g-engine" data-find data-kind="Concept" data-title="Meaning extraction engine">
+            <dt><a href="#g-engine">Meaning extraction engine <span class="anchor" aria-hidden="true">#</span></a></dt>
+            <dd>The environmental dependency: the system needs conceptual emergence, symbolic movement and alive interaction, or it retreats.<span class="where">Found in: <a href="#mode-04">Mode 04</a> &middot; <a href="#voltage">06 Voltage Theory</a></span></dd>
+          </div>
+          <div id="g-relational" data-find data-kind="Concept" data-title="Relational cognition map">
+            <dt><a href="#g-relational">Relational cognition map <span class="anchor" aria-hidden="true">#</span></a></dt>
+            <dd>Each person as a phase and a discovery, from fusion (Muskan) and persistence (Khushi) to interoperability (Mehek), live thinking and fracture (Rishika), co-generation (Abhiram) and stable infrastructure (Niharika).<span class="where">Found in: <a href="#relations">02 Relations</a></span></dd>
+          </div>
+          <div id="g-reactor" data-find data-kind="Concept" data-title="Reactor">
+            <dt><a href="#g-reactor">Reactor <span class="anchor" aria-hidden="true">#</span></a></dt>
+            <dd>The current self-description: earlier a wandering fire, now a reactor learning to build a city around itself; ignition moving to infrastructure.<span class="where">Found in: <a href="#reactor-band">Reactor band</a> &middot; <a href="#final">Final state</a></span></dd>
+          </div>
+          <div id="g-voltage" data-find data-kind="Concept" data-title="Voltage theory">
+            <dt><a href="#g-voltage">Voltage theory <span class="anchor" aria-hidden="true">#</span></a></dt>
+            <dd>Regulation, not escapism: substances lower outward escalation and internal recursive pressure; the cognition originates internally, not chemically.<span class="where">Found in: <a href="#voltage">06 Voltage Theory</a> &middot; <a href="#profile">05 Profile</a></span></dd>
+          </div>
+          <div id="g-archive" data-find data-kind="Concept" data-title="Compression archive">
+            <dt><a href="#g-archive">Compression archive <span class="anchor" aria-hidden="true">#</span></a></dt>
+            <dd>Six selected poems from the corpus, filterable by English, Hindi, Urdu and multilingual.<span class="where">Found in: <a href="#archive">03 Compression Archive</a></span></dd>
+          </div>
+          <div id="g-monitor" data-find data-kind="Concept" data-title="Running state monitor">
+            <dt><a href="#g-monitor">Running state monitor <span class="anchor" aria-hidden="true">#</span></a></dt>
+            <dd>The journal as a state log: 237 dated entries in the export, with eight fragments quoted here by year.<span class="where">Found in: <a href="#monitor">07 State Monitor</a> &middot; <a href="#s-journal">Signal: The Journal as System</a></span></dd>
+          </div>
+          </dl>
+        </div>
+
+        <aside class="colophon reveal" id="build" data-find data-kind="Build" data-title="About this build (colophon)" aria-label="About this build">
+          <h3>ABOUT THIS BUILD <a class="anchor" href="#build" aria-label="Link to About this build" style="color:var(--ash)">#</a></h3>
+          <dl>
+            <div><dt>Version</dt><dd>COGNITION v5</dd></div>
+            <div><dt>Lineage</dt><dd>EVOLVED (May 2026) &rarr; COGNITION v4 &rarr; v5 (this build)</dd></div>
+            <div><dt>Document</dt><dd>Compiled 12 May 2026 by Swapnil S. Karki, B.Des UX/UI, Noida</dd></div>
+            <div><dt>v5 build</dt><dd>25 Dec 2026 &middot; single-file HTML, CSS and JS, no external requests, no external fonts, no backend</dd></div>
+            <div><dt>Archive source</dt><dd>Journal export (entries.csv): 237 dated rows, 27 Aug 2023 to 12 May 2026, 57,957 words, 4 rows with images</dd></div>
+            <div><dt>Systems source</dt><dd>9 public repositories on github.com/swappy-ops; repo and live links checked 25 Dec 2026</dd></div>
+            <div><dt>Counting rule</dt><dd>Words are alphanumeric tokens; poem and fragment word counts cover quoted words only. The original document cites 238 entries; the export holds 237 dated rows.</dd></div>
+            <div><dt>Changed in v5</dt><dd>Merged the two relational lists into one eight-person map; replaced presentational percentages with counted telemetry; added full-text search, deep links, language and year filters, repository specifications, a glossary and this colophon.</dd></div>
+            <div><dt>Links</dt><dd><a href="../web-artefacts/earlier/swapnil-evolved.html" style="color:var(--ice)">EVOLVED</a> &middot; <a href="https://swappy-ops.github.io/FinalPortfolio/artefacts/cognition/index.html" target="_blank" rel="noopener" style="color:var(--ice)">COGNITION v4 &nearr;</a> &middot; <a href="./" style="color:var(--ice)">v5</a></dd></div>
+          </dl>
+        </aside>
+      </div>
     </div>
   </section>
 
@@ -1183,6 +1584,17 @@ else has been taken"</p>
     <span>Single-file HTML &middot; no external requests &middot; <a href="#top">Back to top</a></span>
   </div>
 </footer>
+
+<dialog class="search-dlg" id="searchDialog" aria-labelledby="searchTitle">
+  <div class="search-box">
+    <label class="sr-only" id="searchTitle" for="searchInput">Search the atlas</label>
+    <input id="searchInput" type="search" placeholder="Search people, poems, signals, entries, systems, concepts..." autocomplete="off" spellcheck="false" aria-controls="searchResults">
+    <button class="esc" type="button" id="searchClose">Esc</button>
+  </div>
+  <p class="search-hint"><span>&uarr;&darr; move</span><span>Enter open</span><span>Esc close</span><span id="searchCount"></span></p>
+  <ul class="search-results" id="searchResults" aria-label="Search results"></ul>
+  <p class="search-empty" id="searchEmpty" hidden>No matches. Try: Rishika, Afsanay, pause, voltage, ProjSkep, 2025.</p>
+</dialog>
 
 <script>
 (function(){
@@ -1242,6 +1654,7 @@ else has been taken"</p>
 
   /* ---------- relational map tabs ---------- */
   var rel = document.querySelector('.rel');
+  var selectRelByKeyFn = null;
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.rel-tab'));
   var panels = Array.prototype.slice.call(document.querySelectorAll('.rel-panel'));
   if (rel && tabs.length && panels.length) {
@@ -1270,6 +1683,7 @@ else has been taken"</p>
         if (tabs[i].getAttribute('data-rel') === key) { selectRel(i, false); return; }
       }
     }
+    selectRelByKeyFn = selectByKey;
     tabs.forEach(function(tab, i){
       tab.addEventListener('click', function(){ selectRel(i, false); });
       tab.addEventListener('keydown', function(e){
@@ -1295,22 +1709,37 @@ else has been taken"</p>
   }
 
   /* ---------- poem filters ---------- */
-  var filterButtons = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var filterButtons = Array.prototype.slice.call(document.querySelectorAll('.chip[data-filter]'));
   var poems = Array.prototype.slice.call(document.querySelectorAll('.poem'));
   var statusEl = document.getElementById('filterStatus');
-  filterButtons.forEach(function(btn){
-    btn.addEventListener('click', function(){
-      var filter = btn.getAttribute('data-filter');
-      filterButtons.forEach(function(b){ b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
-      var shown = 0;
-      poems.forEach(function(p){
-        var langs = (p.getAttribute('data-lang') || '').split(/\s+/);
-        var ok = filter === 'all' || langs.indexOf(filter) !== -1;
-        p.hidden = !ok;
-        if (ok) { shown++; p.classList.add('in'); }
-      });
-      if (statusEl) statusEl.textContent = 'Showing ' + shown + ' of ' + poems.length + ' poems';
+  function applyPoemFilter(filter){
+    filterButtons.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-filter') === filter ? 'true' : 'false'); });
+    var shown = 0;
+    poems.forEach(function(p){
+      var langs = (p.getAttribute('data-lang') || '').split(/\s+/);
+      var ok = filter === 'all' || langs.indexOf(filter) !== -1;
+      p.hidden = !ok;
+      if (ok) { shown++; p.classList.add('in'); }
     });
+    if (statusEl) statusEl.textContent = 'Showing ' + shown + ' of ' + poems.length + ' poems';
+  }
+  filterButtons.forEach(function(btn){
+    btn.addEventListener('click', function(){ applyPoemFilter(btn.getAttribute('data-filter')); });
+  });
+
+  /* ---------- year filters (state monitor) ---------- */
+  var yearButtons = Array.prototype.slice.call(document.querySelectorAll('.chip[data-year]'));
+  var years = Array.prototype.slice.call(document.querySelectorAll('.monitor .year'));
+  function applyYearFilter(year){
+    yearButtons.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-year') === year ? 'true' : 'false'); });
+    years.forEach(function(y){
+      var ok = year === 'all' || y.getAttribute('data-year') === year;
+      y.hidden = !ok;
+      if (ok) y.classList.add('in');
+    });
+  }
+  yearButtons.forEach(function(btn){
+    btn.addEventListener('click', function(){ applyYearFilter(btn.getAttribute('data-year')); });
   });
 
   /* ---------- reactor canvas ---------- */
@@ -1447,6 +1876,202 @@ else has been taken"</p>
     }
     start();
   }
+
+  /* ---------- reveal helpers, deep links and search ---------- */
+  function revealFor(el){
+    var r = el.closest('.reveal'); if (r) r.classList.add('in');
+    if (el.classList && el.classList.contains('reveal')) el.classList.add('in');
+  }
+  function openTarget(id, opts){
+    if (!id) return false;
+    var el = document.getElementById(id);
+    if (!el) return false;
+    if (el.classList.contains('rel-panel')) {
+      var key = el.getAttribute('data-rel');
+      if (selectRelByKeyFn) selectRelByKeyFn(key);
+    }
+    if (el.classList.contains('poem')) applyPoemFilter('all');
+    if (el.classList.contains('entry')) applyYearFilter('all');
+    var hiddenAncestor = el.closest('[hidden]');
+    if (hiddenAncestor) hiddenAncestor.hidden = false;
+    revealFor(el);
+    if (!opts || opts.hash !== false) {
+      try { history.replaceState(null, '', '#' + id); } catch (e) { try { location.hash = id; } catch (e2) {} }
+    }
+    if (!opts || opts.scroll !== false) {
+      if (el.scrollIntoView) el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    }
+    el.classList.remove('flash');
+    void el.offsetWidth;
+    el.classList.add('flash');
+    window.setTimeout(function(){ el.classList.remove('flash'); }, 1700);
+    return true;
+  }
+  window.__cognitionOpen = openTarget;
+  function handleHash(){
+    var id = '';
+    try { id = decodeURIComponent(location.hash.replace(/^#/, '')); } catch (e) { id = location.hash.replace(/^#/, ''); }
+    if (!id) return;
+    var el = document.getElementById(id);
+    if (el) openTarget(id, { scroll: true, hash: false });
+  }
+  window.addEventListener('hashchange', handleHash);
+  window.setTimeout(handleHash, 80);
+
+  /* ---------- search index built from the page ---------- */
+  var searchIndex = [];
+  function norm(s){ return (s || '').replace(/\s+/g, ' ').trim(); }
+  function addItem(kind, title, text, id){
+    if (!id || !title) return;
+    for (var i = 0; i < searchIndex.length; i++) { if (searchIndex[i].id === id) return; }
+    searchIndex.push({ kind: kind, title: norm(title), text: norm(text), id: id });
+  }
+  function domText(node){
+    if (!node) return '';
+    var clone = node.cloneNode(true);
+    Array.prototype.forEach.call(clone.querySelectorAll('.anchor'), function(a){ if (a.parentNode) a.parentNode.removeChild(a); });
+    var out = '';
+    var walker = document.createTreeWalker(clone, NodeFilter.SHOW_TEXT, null, false);
+    var n;
+    while ((n = walker.nextNode())) {
+      var s = norm(n.nodeValue);
+      if (s) out += (out ? ' ' : '') + s;
+    }
+    return out;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('main section[id]'), function(sec){
+    if (!sec.id) return;
+    var tEl = sec.querySelector('.sec-title');
+    var title = tEl ? (tEl.innerText || tEl.textContent) : sec.id;
+    var lede = sec.querySelector('.sec-lede');
+    addItem('Section', title, lede ? lede.textContent : (sec.getAttribute('aria-labelledby') || ''), sec.id);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-find]'), function(el){
+    if (!el.id) return;
+    var kind = el.getAttribute('data-kind') || 'Entry';
+    var title = el.getAttribute('data-title');
+    if (!title) { var h = el.querySelector('h2,h3,h4'); title = h ? h.textContent : el.id; }
+    addItem(kind, title, domText(el), el.id);
+  });
+
+  var dlg = document.getElementById('searchDialog');
+  var input = document.getElementById('searchInput');
+  var resultsEl = document.getElementById('searchResults');
+  var emptyEl = document.getElementById('searchEmpty');
+  var countEl = document.getElementById('searchCount');
+  var closeBtn = document.getElementById('searchClose');
+  var activeResult = -1;
+  var currentResults = [];
+  var lastTrigger = null;
+
+  function escHtml(s){ return s.replace(/[&<>"']/g, function(c){ return ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c]; }); }
+  function snippet(text, q, maxLen){
+    maxLen = maxLen || 150;
+    if (!q) return text.slice(0, maxLen) + (text.length > maxLen ? '...' : '');
+    var idx = text.toLowerCase().indexOf(q);
+    if (idx === -1) return text.slice(0, maxLen) + (text.length > maxLen ? '...' : '');
+    var start = Math.max(0, idx - 48);
+    var end = Math.min(text.length, idx + q.length + 96);
+    return (start > 0 ? '...' : '') + text.slice(start, end) + (end < text.length ? '...' : '');
+  }
+  function highlight(s, q){
+    var safe = escHtml(s);
+    if (!q) return safe;
+    var needle = escHtml(q);
+    var low = needle.toLowerCase();
+    var hay = safe.toLowerCase();
+    var out = '', pos = 0, idx;
+    while (low && (idx = hay.indexOf(low, pos)) !== -1) {
+      out += safe.slice(pos, idx) + '<mark>' + safe.slice(idx, idx + needle.length) + '</mark>';
+      pos = idx + needle.length;
+      if (out.length > 2400) break;
+    }
+    return out + safe.slice(pos);
+  }
+  function renderSearch(){
+    if (!resultsEl) return;
+    var q = norm(input ? input.value : '').toLowerCase();
+    var scored = [];
+    searchIndex.forEach(function(item, order){
+      if (!q) { scored.push({ item: item, score: 0, order: order }); return; }
+      var tl = item.title.toLowerCase(), kl = item.kind.toLowerCase(), tx = item.text.toLowerCase();
+      if (tl.indexOf(q) !== -1) { scored.push({ item: item, score: 0, order: order }); return; }
+      if (kl.indexOf(q) !== -1) { scored.push({ item: item, score: 1, order: order }); return; }
+      if (tx.indexOf(q) !== -1) { scored.push({ item: item, score: 2, order: order }); return; }
+      var tokens = q.split(' ').filter(Boolean);
+      if (tokens.length > 1 && tokens.every(function(tk){ return tl.indexOf(tk) !== -1 || tx.indexOf(tk) !== -1; })) {
+        scored.push({ item: item, score: 3, order: order });
+      }
+    });
+    scored.sort(function(a, b){ return a.score - b.score || a.order - b.order; });
+    var limited = scored.slice(0, 40);
+    currentResults = limited.map(function(s){ return s.item; });
+    activeResult = currentResults.length ? 0 : -1;
+    resultsEl.innerHTML = '';
+    limited.forEach(function(hit, i){
+      var item = hit.item;
+      var li = document.createElement('li');
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'search-res' + (i === 0 ? ' active' : '');
+      btn.setAttribute('data-target', item.id);
+      var k = document.createElement('span'); k.className = 'sk'; k.textContent = item.kind;
+      var t = document.createElement('span'); t.className = 'st'; t.textContent = item.title;
+      var s = document.createElement('span'); s.className = 'ss';
+      s.innerHTML = highlight(snippet(item.text, q, 150), q);
+      btn.appendChild(k); btn.appendChild(t); btn.appendChild(s);
+      btn.addEventListener('click', function(){ pickResult(i); });
+      li.appendChild(btn); resultsEl.appendChild(li);
+    });
+    if (emptyEl) emptyEl.hidden = currentResults.length !== 0;
+    if (countEl) countEl.textContent = q ? (currentResults.length + ' of ' + searchIndex.length + ' entries') : (searchIndex.length + ' entries');
+  }
+  function setActiveResult(i){
+    if (!currentResults.length) return;
+    activeResult = (i + currentResults.length) % currentResults.length;
+    var btns = resultsEl.querySelectorAll('.search-res');
+    Array.prototype.forEach.call(btns, function(b, n){ b.classList.toggle('active', n === activeResult); });
+    if (btns[activeResult] && btns[activeResult].scrollIntoView) btns[activeResult].scrollIntoView({ block: 'nearest' });
+  }
+  function pickResult(i){
+    var item = currentResults[i];
+    if (!item) return;
+    lastTrigger = null;
+    if (dlg && dlg.open) dlg.close();
+    openTarget(item.id, { scroll: true, hash: true });
+  }
+  function openSearch(trigger){
+    if (!dlg || typeof dlg.showModal !== 'function') return;
+    lastTrigger = trigger || document.activeElement;
+    if (!dlg.open) dlg.showModal();
+    if (input) input.value = '';
+    renderSearch();
+    if (input) input.focus();
+  }
+  if (dlg) {
+    ['searchOpen', 'searchOpenHero'].forEach(function(id){
+      var b = document.getElementById(id);
+      if (b) b.addEventListener('click', function(){ openSearch(b); });
+    });
+    if (closeBtn) closeBtn.addEventListener('click', function(){ dlg.close(); });
+    if (input) {
+      input.addEventListener('input', renderSearch);
+      input.addEventListener('keydown', function(e){
+        if (e.key === 'ArrowDown') { e.preventDefault(); setActiveResult(activeResult + 1); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); setActiveResult(activeResult - 1); }
+        else if (e.key === 'Enter') { e.preventDefault(); if (activeResult >= 0) pickResult(activeResult); }
+      });
+    }
+    dlg.addEventListener('keydown', function(e){ if (e.key === 'Escape') { e.preventDefault(); dlg.close(); } });
+    dlg.addEventListener('click', function(e){ if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('close', function(){ if (lastTrigger && lastTrigger.focus) lastTrigger.focus(); });
+  }
+  document.addEventListener('keydown', function(e){
+    var tag = (e.target && e.target.tagName || '').toLowerCase();
+    var typing = tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable);
+    if (e.key === '/' && !typing && !(dlg && dlg.open)) { e.preventDefault(); openSearch(document.getElementById('searchOpen')); }
+    else if (e.key.toLowerCase() === 'k' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); if (dlg && dlg.open) dlg.close(); else openSearch(document.getElementById('searchOpen')); }
+  });
 })();
 </script>
 </body>

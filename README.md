@@ -8,7 +8,7 @@ Browse the files at [swappy-ops.github.io/PHONEDATA](https://swappy-ops.github.i
 
 ## Hosted build: COGNITION v5
 
-[COGNITION v5](https://swappy-ops.github.io/PHONEDATA/cognition-v5/) is a new single-file build hosted in this repo at `cognition-v5/index.html`, separate from the 15 phone-dump files above and not listed in `manifest.json`. It evolves the earlier EVOLVED page (`web-artefacts/earlier/swapnil-evolved.html`) and COGNITION v4, merging the relational map, replacing the presentational metrics with counts from the journal export, and mapping the four cognitive modes to public repositories. Source: `cognition-v5/index.html`.
+[COGNITION v5](https://swappy-ops.github.io/PHONEDATA/cognition-v5/) is a new single-file build hosted in this repo at `cognition-v5/index.html`, separate from the 15 phone-dump files above and not listed in `manifest.json`. It evolves the earlier EVOLVED page (`web-artefacts/earlier/swapnil-evolved.html`) and COGNITION v4, merges the relational map, replaces the presentational metrics with counts from the journal export, and maps the four cognitive modes to public repositories. v5 also adds full-text search (`/` or Ctrl+K), direct links for every person, poem, signal, journal entry, system and concept, language and year filters, repository specs, an atlas index, a glossary and a colophon. Source: `cognition-v5/index.html`.
 
 ## Contents
 
