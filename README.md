@@ -4,6 +4,8 @@ Portfolio data assets sorted out of the phone dump (`D:\phonme`, index of 2026-1
 
 Every file's original path, byte size, and SHA-256 is recorded in `manifest.json`.
 
+Browse the files at [swappy-ops.github.io/PHONEDATA](https://swappy-ops.github.io/PHONEDATA/).
+
 ## Contents
 
 ### `academic/`

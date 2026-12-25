@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHONEDATA - Swapnil S. Karki</title>
+<meta name="description" content="Portfolio artefacts sorted out of the phone dump: guides, resumes, single-file web builds and earlier iterations.">
+<style>
+  :root {
+    --paper: #080807;
+    --paper-2: #100e0c;
+    --panel: #16130f;
+    --ink: #f3ead9;
+    --ink-2: #b9ae9c;
+    --ink-3: #8b8172;
+    --line: #2a2520;
+    --ember: #e4572e;
+    --gold: #d9a441;
+    --sans: "Instrument Sans", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--paper); color: var(--ink); }
+  body {
+    margin: 0;
+    font-family: var(--sans);
+    line-height: 1.55;
+    background:
+      radial-gradient(1200px 500px at 85% -10%, rgba(228, 87, 46, 0.14), transparent 60%),
+      var(--paper);
+    color: var(--ink);
+  }
+  .wrap { width: min(1080px, 100% - 40px); margin: 0 auto; }
+  header.top { padding: 64px 0 36px; border-bottom: 1px solid var(--line); }
+  .kicker {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ember);
+    margin: 0 0 14px;
+  }
+  h1 {
+    font-size: clamp(32px, 6vw, 58px);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    margin: 0 0 16px;
+    font-weight: 600;
+  }
+  .lede { color: var(--ink-2); max-width: 62ch; margin: 0 0 18px; font-size: 17px; }
+  .meta { font-family: var(--mono); font-size: 12px; color: var(--ink-3); margin: 0; }
+  .meta a, a { color: inherit; }
+  .meta a { color: var(--ink-2); text-decoration-color: var(--line); text-underline-offset: 3px; }
+  main { padding: 40px 0 72px; }
+  section.group { margin: 0 0 44px; }
+  section.group h2 {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin: 0 0 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  ul.items { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  li.item {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  li.item a.title {
+    font-size: 18px;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  li.item a.title:hover, li.item a.title:focus-visible {
+    color: var(--ember);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  li.item .desc { color: var(--ink-2); font-size: 15px; }
+  li.item .path { font-family: var(--mono); font-size: 11px; color: var(--ink-3); word-break: break-all; }
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 28px 0 56px;
+    color: var(--ink-3);
+    font-size: 13px;
+  }
+  footer p { margin: 0 0 8px; max-width: 76ch; }
+  footer a { color: var(--ink-2); text-underline-offset: 3px; }
+  a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <p class="kicker">PHONEDATA / ARTEFACT ARCHIVE</p>
+    <h1>Portfolio artefacts from the phone dump.</h1>
+    <p class="lede">Files sorted out of the phone dump that were not yet on FinalPortfolio: guides, resumes, single-file web builds and earlier iterations. Source files are unchanged apart from kebab-case names.</p>
+    <p class="meta">15 files &middot; <a href="manifest.json">manifest.json</a> (original path, byte size, SHA-256) &middot; <a href="https://github.com/swappy-ops/PHONEDATA">github.com/swappy-ops/PHONEDATA</a></p>
+  </header>
+
+  <main>
+    <section class="group" aria-labelledby="g-academic">
+      <h2 id="g-academic">Academic</h2>
+      <ul class="items">
+        <li class="item">
+          <a class="title" href="academic/scratch-games-guide.pdf">Scratch Games - Project Guide (PDF)</a>
+          <span class="desc">Written project guide: Scratch basics, how to use Scratch, and 10 game projects. October 2025.</span>
+          <span class="path">academic/scratch-games-guide.pdf</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="group" aria-labelledby="g-experience">
+      <h2 id="g-experience">Experience</h2>
+      <ul class="items">
+        <li class="item">
+          <a class="title" href="experience/resume.pdf">Resume (PDF)</a>
+          <span class="desc">Downloadable resume for the portfolio.</span>
+          <span class="path">experience/resume.pdf</span>
+        </li>
+        <li class="item">
+          <a class="title" href="experience/resume-internshala.pdf">Resume - Internshala (PDF)</a>
+          <span class="desc">Alternate resume.</span>
+          <span class="path">experience/resume-internshala.pdf</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="group" aria-labelledby="g-protest">
+      <h2 id="g-protest">Protest</h2>
+      <ul class="items">
+        <li class="item">
+          <a class="title" href="protest/police-as-performers.html" target="_blank" rel="noopener">Police as Performers (field protocol v2, single-file HTML)</a>
+          <span class="desc">Research protocol for observing Delhi demonstrations: visibility, identification, command and interaction. States plainly that it contains no findings.</span>
+          <span class="path">protest/police-as-performers.html</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="group" aria-labelledby="g-web">
+      <h2 id="g-web">Web artefacts</h2>
+      <ul class="items">
+        <li class="item">
+          <a class="title" href="web-artefacts/kasar/kasar-devi-atlas.html" target="_blank" rel="noopener">Kasar Devi Atlas - Geographic Intelligence System</a>
+          <span class="desc">Earlier Kasar build (single-file HTML).</span>
+          <span class="path">web-artefacts/kasar/kasar-devi-atlas.html</span>
+        </li>
+        <li class="item">
+          <a class="title" href="web-artefacts/kasar/kasar-commons.html" target="_blank" rel="noopener">Kasar Commons - Community Intelligence Platform</a>
+          <span class="desc">Earlier Kasar build (single-file HTML).</span>
+          <span class="path">web-artefacts/kasar/kasar-commons.html</span>
+        </li>
+        <li class="item">
+          <a class="title" href="web-artefacts/kasar/kasar-devi-commons.html" target="_blank" rel="noopener">Kasar Devi Commons</a>
+          <span class="desc">Earlier Kasar build (single-file HTML).</span>
+          <span class="path">web-artefacts/kasar/kasar-devi-commons.html</span>
+        </li>
+        <li class="item">
+          <a class="title" href="web-artefacts/digidhaara/digidhaara-concept.html" target="_blank" rel="noopener">DigiDhaara - Community Cloud (concept)</a>
+          <span class="desc">Concept prototype (single-file HTML).</span>
+          <span class="path">web-artefacts/digidhaara/digidhaara-concept.html</span>
+        </li>
+        <li class="item">
+          <a class="title" href="web-artefacts/digidhaara/digidhaara-proposal.html" target="_blank" rel="noopener">DigiDhaara - Project Proposal</a>
+          <span class="desc">Project proposal (single-file HTML).</span>
+          <span class="path">web-artefacts/digidhaara/digidhaara-proposal.html</span>
+        </li>
+        <li class="item">
+          <a class="title" href="web-artefacts/digidhaara/digidhaara-quotation.html" target="_blank" rel="noopener">DigiDhaara - Quotation</a>
+          <span class="desc">Quotation (single-file HTML).</span>
+          <span class="path">web-artefacts/digidhaara/digidhaara-quotation.html</span>
+        </li>
+        <li class="item">
+          <a class="title" href="web-artefacts/stars-and-pines/stars-and-pines-dashboard.html" target="_blank" rel="noopener">Stars &amp; Pines - Operations Dashboard</a>
+          <span class="desc">Operations dashboard (single-file HTML).</span>
+          <span class="path">web-artefacts/stars-and-pines/stars-and-pines-dashboard.html</span>
+        </li>
+        <li class="item">
+          <a class="title" href="web-artefacts/stars-and-pines/stars-and-pines-operations-pack.zip">Stars &amp; Pines - Operations Pack (ZIP)</a>
+          <span class="desc">Install notes, nginx, firebase, checklist, recovery and flow audit notes.</span>
+          <span class="path">web-artefacts/stars-and-pines/stars-and-pines-operations-pack.zip</span>
+        </li>
+        <li class="item">
+          <a class="title" href="web-artefacts/earlier/swapnil-evolved.html" target="_blank" rel="noopener">SWAPNIL: The Architecture of a Mind - EVOLVED iteration</a>
+          <span class="desc">Earlier single-file COGNITION iteration (single-file HTML).</span>
+          <span class="path">web-artefacts/earlier/swapnil-evolved.html</span>
+        </li>
+        <li class="item">
+          <a class="title" href="web-artefacts/earlier/portfolio-earlier.html" target="_blank" rel="noopener">Portfolio - Earlier Single-File Build</a>
+          <span class="desc">Earlier one-file portfolio: LifeOS panel, portfolio game and studio mode.</span>
+          <span class="path">web-artefacts/earlier/portfolio-earlier.html</span>
+        </li>
+        <li class="item">
+          <a class="title" href="web-artefacts/earlier/bhaichara-cafe-earlier.html" target="_blank" rel="noopener">Bhai-Chara Cafe - Earlier Build</a>
+          <span class="desc">Earlier cafe ordering prototype (single-file HTML).</span>
+          <span class="path">web-artefacts/earlier/bhaichara-cafe-earlier.html</span>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>These artefacts are also linked from the live portfolio at <a href="https://swappy-ops.github.io/FinalPortfolio/">swappy-ops.github.io/FinalPortfolio</a>.</p>
+    <p>Deliberately not uploaded: chats, backups, offer letters, other students' files, library books, downloaded media, APKs, ROMs, and files not confirmed as Swapnil's work. See the <a href="https://github.com/swappy-ops/PHONEDATA#deliberately-not-uploaded">README</a> for the full list.</p>
+  </footer>
+</div>
+</body>
+</html>
