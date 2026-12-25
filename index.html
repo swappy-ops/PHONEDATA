@@ -19,6 +19,9 @@
     --gold: #d9a441;
     --sans: "Instrument Sans", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
     --mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --dur-hover: 160ms;
+    --dur-press: 120ms;
   }
   * { box-sizing: border-box; }
   html { background: var(--paper); color: var(--ink); }
@@ -80,11 +83,19 @@
     font-weight: 600;
     text-decoration: none;
     color: var(--ink);
+    transition: color var(--dur-hover) var(--ease-out);
   }
-  li.item a.title:hover, li.item a.title:focus-visible {
+  li.item a.title:focus-visible {
     color: var(--ember);
     text-decoration: underline;
     text-underline-offset: 4px;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    li.item a.title:hover {
+      color: var(--ember);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
   }
   li.item .desc { color: var(--ink-2); font-size: 15px; }
   li.item .path { font-family: var(--mono); font-size: 11px; color: var(--ink-3); word-break: break-all; }
@@ -129,8 +140,15 @@
     padding: 12px 16px;
     border-radius: 3px;
     white-space: nowrap;
+    transition: background-color var(--dur-hover) var(--ease-out), color var(--dur-hover) var(--ease-out), transform var(--dur-press) var(--ease-out);
   }
-  .featured a.open:hover, .featured a.open:focus-visible { background: var(--gold); color: var(--paper); }
+  .featured a.open:focus-visible { background: var(--gold); color: var(--paper); }
+  @media (hover: hover) and (pointer: fine) {
+    .featured a.open:hover { background: var(--gold); color: var(--paper); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .featured a.open:active { transform: scale(0.97); }
+  }
   footer {
     border-top: 1px solid var(--line);
     padding: 28px 0 56px;

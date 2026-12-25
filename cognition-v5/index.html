@@ -34,6 +34,11 @@
     --max:1240px;
     --gut:clamp(18px,4vw,48px);
     --bar:54px;
+    --ease-out:cubic-bezier(0.23,1,0.32,1);
+    --ease-in-out:cubic-bezier(0.77,0,0.175,1);
+    --dur-press:120ms;
+    --dur-hover:160ms;
+    --dur-med:220ms;
   }
   *,*::before,*::after{box-sizing:border-box}
   html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + 18px);-webkit-text-size-adjust:100%}
@@ -57,7 +62,7 @@
   .skip{
     position:fixed;left:12px;top:-60px;z-index:200;background:var(--gold);color:#0a0a0a;
     padding:10px 14px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;
-    transition:top .15s ease;
+    transition:top var(--dur-hover) var(--ease-out);
   }
   .skip:focus{top:10px}
   .wrap{width:min(var(--max),100% - (var(--gut) * 2));margin-inline:auto}
@@ -79,22 +84,23 @@
   .brand b{color:var(--gold);font-weight:700}
   .search-btn{
     margin-left:auto;display:inline-flex;align-items:center;gap:8px;background:transparent;border:1px solid var(--line-strong);
-    padding:7px 10px;cursor:pointer;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ash);white-space:nowrap;
+    padding:7px 10px;cursor:pointer;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ash);white-space:nowrap;
+    transition:border-color var(--dur-hover) var(--ease-out),color var(--dur-hover) var(--ease-out),transform var(--dur-press) var(--ease-out);
   }
-  .search-btn:hover{border-color:var(--flame);color:var(--light)}
-  .search-btn kbd{font-family:var(--mono);font-size:9px;border:1px solid var(--line-strong);padding:1px 5px;color:var(--ash)}
+  @media (hover:hover) and (pointer:fine){.search-btn:hover{border-color:var(--flame);color:var(--light)}}
+  .search-btn kbd{font-family:var(--mono);font-size:9.5px;border:1px solid var(--line-strong);padding:1px 5px;color:var(--ash)}
   .nav{min-width:0;overflow-x:auto;scrollbar-width:none}
   .nav::-webkit-scrollbar{display:none}
   .nav ul{display:flex;gap:2px;list-style:none;margin:0;padding:0;width:max-content}
   .nav a{
     display:block;padding:7px 9px;text-decoration:none;white-space:nowrap;
-    font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ash);
+    font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ash);
     border-bottom:1px solid transparent;
   }
-  .nav a:hover{color:var(--light)}
+  @media (hover:hover) and (pointer:fine){.nav a:hover{color:var(--light)}}
   .nav a.active{color:var(--flame);border-bottom-color:var(--flame)}
-  .progress{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:transparent}
-  .progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ice),var(--flame));transition:width .08s linear}
+  .progress{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:transparent;overflow:hidden}
+  .progress span{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:0 50%;background:linear-gradient(90deg,var(--ice),var(--flame))}
 
   /* hero */
   .hero{position:relative;min-height:min(880px,100svh);display:flex;align-items:center;padding:calc(var(--bar) + 44px) 0 52px;overflow:hidden;scroll-margin-top:0}
@@ -117,35 +123,36 @@
     display:inline-flex;align-items:center;gap:8px;text-decoration:none;cursor:pointer;
     padding:12px 16px;border:1px solid var(--flame);background:rgba(232,93,26,.12);color:var(--light);
     font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
-    transition:background .15s ease,border-color .15s ease;
+    transition:background var(--dur-hover) var(--ease-out),border-color var(--dur-hover) var(--ease-out),transform var(--dur-press) var(--ease-out);
   }
-  .btn:hover{background:rgba(232,93,26,.24)}
   .btn.ghost{border-color:var(--line-strong);background:transparent;color:var(--ghost)}
-  .btn.ghost:hover{border-color:var(--ice);color:var(--light)}
-  .field-hint{display:flex;flex-wrap:wrap;align-items:center;gap:7px 10px;margin:14px 0 0;max-width:580px;font-family:var(--mono);font-size:9px;letter-spacing:.09em;text-transform:uppercase;color:var(--ash);line-height:1.75}
+  @media (hover:hover) and (pointer:fine){.btn:hover{background:rgba(232,93,26,.24)}.btn.ghost:hover{border-color:var(--ice);color:var(--light)}}
+  .field-hint{display:flex;flex-wrap:wrap;align-items:center;gap:7px 10px;margin:14px 0 0;max-width:580px;font-family:var(--mono);font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--ash);line-height:1.75}
   .field-hint .fh-dot{width:6px;height:6px;border-radius:50%;background:var(--ice);box-shadow:0 0 9px rgba(110,179,212,.85);flex:0 0 auto}
   .field-actions{display:inline-flex;gap:6px;margin-left:2px}
-  .field-btn{appearance:none;background:transparent;border:1px solid var(--line);padding:4px 8px;cursor:pointer;font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--ghost)}
-  .field-btn:hover,.field-btn:focus-visible{border-color:var(--flame);color:var(--light)}
+  .field-btn{appearance:none;background:transparent;border:1px solid var(--line);padding:5px 9px;cursor:pointer;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ghost);transition:border-color var(--dur-hover) var(--ease-out),color var(--dur-hover) var(--ease-out),transform var(--dur-press) var(--ease-out)}
+  .field-btn:focus-visible{border-color:var(--flame);color:var(--light)}
+  @media (hover:hover) and (pointer:fine){.field-btn:hover{border-color:var(--flame);color:var(--light)}}
   .field-btn[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
-  .hero-meta{margin:26px 0 0;font-family:var(--mono);font-size:10.5px;line-height:1.9;letter-spacing:.1em;text-transform:uppercase;color:var(--ash)}
+  .hero-meta{margin:26px 0 0;font-family:var(--mono);font-size:11px;line-height:1.9;letter-spacing:.1em;text-transform:uppercase;color:var(--ash)}
   .hero-meta span{color:var(--smoke);margin:0 5px}
   .telemetry{
     background:rgba(8,8,14,.82);border:1px solid var(--line);padding:20px 22px 18px;
     -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
   }
-  .tele-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin:0 0 6px;font-family:var(--mono);font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--ice)}
+  .tele-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin:0 0 6px;font-family:var(--mono);font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--ice)}
   .tele-head em{font-style:normal;color:var(--gold);font-size:9.5px}
   .telemetry dl{margin:0}
   .telemetry dl div{display:flex;justify-content:space-between;gap:14px;align-items:baseline;padding:10px 0;border-top:1px solid var(--line)}
-  .telemetry dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--ash)}
+  .telemetry dt{font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--ash)}
   .telemetry dd{margin:0;font-family:var(--sans);font-weight:600;font-stretch:condensed;font-size:22px;letter-spacing:.01em;color:var(--light);text-align:right;white-space:nowrap}
-  .telemetry dd small{font-family:var(--mono);font-size:10px;font-weight:400;color:var(--ash);letter-spacing:.04em}
-  .tele-note{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line);font-family:var(--mono);font-size:9.5px;line-height:1.65;color:var(--ash)}
+  .telemetry dd small{font-family:var(--mono);font-size:10.5px;font-weight:400;color:var(--ash);letter-spacing:.04em}
+  .tele-note{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line);font-family:var(--mono);font-size:10.5px;line-height:1.65;color:var(--ash)}
 
   /* ticker */
   .ticker{overflow:hidden;background:var(--deep);border-block:1px solid var(--line);padding:11px 0}
   .ticker-track{display:flex;gap:0;width:max-content;animation:ticker 46s linear infinite}
+  .ticker.is-paused .ticker-track,.display-open .ticker-track{animation-play-state:paused}
   .ticker-track p{margin:0;padding:0 28px;white-space:nowrap;font-family:var(--mono);font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--ash)}
   .ticker-track p b{color:var(--flame);font-weight:400}
   .ticker-track p i{font-style:normal;color:var(--ice)}
@@ -155,7 +162,7 @@
   .sec{padding:clamp(56px,8vw,110px) 0;border-top:1px solid var(--line);position:relative}
   .sec-head{display:grid;grid-template-columns:96px minmax(0,1fr);gap:clamp(14px,2.6vw,34px);align-items:start;margin-bottom:clamp(28px,4vw,50px)}
   .sec-num{padding-top:8px;border-top:1px solid var(--gold);font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--gold)}
-  .sec-kicker{margin:0 0 10px;font-family:var(--mono);font-size:10.5px;letter-spacing:.17em;text-transform:uppercase;color:var(--flame)}
+  .sec-kicker{margin:0 0 10px;font-family:var(--mono);font-size:11px;letter-spacing:.17em;text-transform:uppercase;color:var(--flame)}
   .sec-title{
     margin:0;font-family:var(--sans);font-weight:700;font-stretch:condensed;text-transform:uppercase;
     font-size:clamp(44px,7.4vw,94px);line-height:.86;letter-spacing:-.015em;color:var(--light);
@@ -166,7 +173,7 @@
   .arch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
   .arch-cell{position:relative;padding:clamp(20px,2.8vw,34px);border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(10,10,18,.42)}
   .arch-cell::before{content:attr(data-n);position:absolute;right:18px;top:12px;font-family:var(--sans);font-weight:700;font-stretch:condensed;font-size:58px;line-height:1;color:rgba(255,255,255,.05)}
-  .arch-label{margin:0 0 12px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+  .arch-label{margin:0 0 12px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
   .arch h3{margin:0 0 14px;font-family:var(--sans);font-weight:600;font-stretch:condensed;text-transform:uppercase;font-size:clamp(24px,2.5vw,34px);line-height:.98;letter-spacing:.005em;color:var(--light);max-width:22ch}
   .arch p{margin:0;font-size:16px;line-height:1.72;color:var(--ghost)}
   .arch em{color:var(--light)}
@@ -179,12 +186,12 @@
   .rel-tab{
     appearance:none;background:transparent;border:0;border-bottom:1px solid var(--line);border-left:2px solid transparent;
     padding:13px 12px;display:grid;grid-template-columns:30px minmax(0,1fr);gap:2px 8px;text-align:left;cursor:pointer;
-    transition:background .15s ease,border-color .15s ease;
+    transition:background var(--dur-hover) var(--ease-out),border-color var(--dur-hover) var(--ease-out),transform var(--dur-press) var(--ease-out);
   }
-  .rel-tab:hover{background:rgba(255,255,255,.03)}
-  .rel-tab .idx{grid-row:span 2;font-family:var(--mono);font-size:10px;color:var(--gold);padding-top:2px}
+  @media (hover:hover) and (pointer:fine){.rel-tab:hover{background:rgba(255,255,255,.03)}}
+  .rel-tab .idx{grid-row:span 2;font-family:var(--mono);font-size:10.5px;color:var(--gold);padding-top:2px}
   .rel-tab .nm{font-family:var(--mono);font-size:12px;letter-spacing:.11em;text-transform:uppercase;color:var(--ghost)}
-  .rel-tab .ph{font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--ash);line-height:1.45}
+  .rel-tab .ph{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ash);line-height:1.45}
   .rel-tab[aria-selected="true"],.rel-tab.is-active{background:var(--panel-2);border-left-color:var(--flame)}
   .rel-tab[aria-selected="true"] .nm,.rel-tab.is-active .nm{color:var(--light)}
   .rel-panel{
@@ -192,52 +199,52 @@
     border:1px solid var(--line);padding:clamp(22px,3.6vw,42px);min-height:420px;display:flex;flex-direction:column;
   }
   .rel-panel[hidden]{display:none}
-  .rel-phase{margin:0 0 10px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--flame)}
+  .rel-phase{margin:0 0 10px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--flame)}
   .rel-name{margin:0;font-family:var(--sans);font-weight:700;font-stretch:condensed;text-transform:uppercase;font-size:clamp(42px,6vw,76px);line-height:.9;color:var(--light)}
   .rel-quote{margin:18px 0 22px;padding-left:18px;border-left:2px solid var(--flame);font-style:italic;font-size:clamp(18px,2vw,22px);line-height:1.45;color:var(--light);max-width:40ch}
   .rel-body p{margin:0 0 14px;font-size:16.5px;line-height:1.75;color:var(--ghost);max-width:68ch}
   .rel-body em{color:var(--light)}
   .rel-alt{margin-top:6px;padding-top:14px;border-top:1px dashed var(--line-strong)}
-  .rel-alt .alt-label{display:block;margin-bottom:6px;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ash)}
+  .rel-alt .alt-label{display:block;margin-bottom:6px;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ash)}
   .rel-alt blockquote{margin:0 0 10px;font-style:italic;color:var(--gold);font-size:16px;line-height:1.5}
   .rel-foot{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:auto;padding-top:22px}
-  .rel-count{font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--ash)}
+  .rel-count{font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--ash)}
   .rel-nav{display:flex;gap:8px}
   .step{
     appearance:none;background:transparent;border:1px solid var(--line-strong);width:42px;height:42px;cursor:pointer;
-    font-family:var(--mono);font-size:14px;color:var(--light);transition:border-color .15s ease,background .15s ease;
+    font-family:var(--mono);font-size:14px;color:var(--light);transition:border-color var(--dur-hover) var(--ease-out),background var(--dur-hover) var(--ease-out),transform var(--dur-press) var(--ease-out);
   }
-  .step:hover{border-color:var(--flame);background:rgba(232,93,26,.12)}
+  @media (hover:hover) and (pointer:fine){.step:hover{border-color:var(--flame);background:rgba(232,93,26,.12)}}
 
   /* compression archive */
   .filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;padding:0;border:0}
   .chip{
     appearance:none;background:transparent;border:1px solid var(--line);padding:9px 12px;cursor:pointer;
-    font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ash);
-    transition:border-color .15s ease,color .15s ease,background .15s ease;
+    font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ash);
+    transition:border-color var(--dur-hover) var(--ease-out),color var(--dur-hover) var(--ease-out),background var(--dur-hover) var(--ease-out),transform var(--dur-press) var(--ease-out);
   }
-  .chip:hover{border-color:var(--line-strong);color:var(--light)}
+  @media (hover:hover) and (pointer:fine){.chip:hover{border-color:var(--line-strong);color:var(--light)}}
   .chip[aria-pressed="true"]{border-color:var(--flame);color:var(--light);background:rgba(232,93,26,.12)}
   .chip b{color:var(--gold);font-weight:400;margin-left:4px}
   .poems{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
   .poem{padding:clamp(20px,2.6vw,32px);border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(10,10,18,.35);display:flex;flex-direction:column}
   .poem[hidden]{display:none}
-  .poem-top{display:flex;justify-content:space-between;gap:12px;margin:0 0 12px;font-family:var(--mono);font-size:9.5px;letter-spacing:.15em;text-transform:uppercase}
+  .poem-top{display:flex;justify-content:space-between;gap:12px;margin:0 0 12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.15em;text-transform:uppercase}
   .poem-top .n{color:var(--gold)}
   .poem-top .lang{color:var(--ice)}
   .poem h3{margin:0 0 14px;font-family:var(--sans);font-weight:700;font-stretch:condensed;text-transform:uppercase;font-size:clamp(24px,2.6vw,32px);line-height:.95;color:var(--light)}
   .poem-text{margin:0 0 18px;white-space:pre-line;font-size:16.5px;line-height:1.68;color:var(--ghost)}
-  .poem-date{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--ash)}
-  .filter-status{margin:0 0 14px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ash);min-height:1.5em}
+  .poem-date{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--ash)}
+  .filter-status{margin:0 0 14px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ash);min-height:1.5em}
 
   /* signals */
   .signals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
   .signal{display:flex;flex-direction:column;background:rgba(10,10,18,.42);border:1px solid var(--line);padding:clamp(20px,2.6vw,30px)}
-  .signal-label{margin:0 0 12px;font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--ash)}
+  .signal-label{margin:0 0 12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--ash)}
   .signal h3{margin:0 0 14px;font-family:var(--sans);font-weight:700;font-stretch:condensed;text-transform:uppercase;font-size:clamp(26px,2.8vw,36px);line-height:.95;color:var(--light)}
   .signal p{margin:0 0 18px;font-size:16px;line-height:1.72;color:var(--ghost)}
   .transcript{margin-top:auto;padding:16px 18px;border-left:2px solid var(--ice);background:rgba(5,5,9,.72);font-family:var(--mono);font-size:12px;line-height:1.75;color:var(--ghost)}
-  .transcript .who{display:block;margin:0 0 4px;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ice)}
+  .transcript .who{display:block;margin:0 0 4px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ice)}
   .transcript .who + .who,.transcript br + .who{margin-top:12px}
   .transcript p{margin:0 0 12px;font:inherit;color:inherit;line-height:inherit}
   .transcript p:last-child{margin-bottom:0}
@@ -245,7 +252,7 @@
   /* profile */
   .profile{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
   .prof-col{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(18px,2.4vw,28px);background:rgba(10,10,18,.35)}
-  .prof-title{margin:0 0 4px;font-family:var(--mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--flame);display:flex;align-items:center;gap:8px}
+  .prof-title{margin:0 0 4px;font-family:var(--mono);font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--flame);display:flex;align-items:center;gap:8px}
   .prof-title::before{content:"";width:18px;height:1px;background:currentColor;display:inline-block}
   .prof-col[data-accent="cold"] .prof-title{color:var(--ice)}
   .prof-col[data-accent="gold"] .prof-title{color:var(--gold)}
@@ -255,7 +262,7 @@
   /* voltage */
   .voltage{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(22px,4vw,56px);align-items:start}
   .pull{margin:0;padding:4px 0 0 22px;border-left:2px solid var(--flame);font-style:italic;font-size:clamp(22px,3vw,31px);line-height:1.34;color:var(--light)}
-  .pull footer{margin-top:16px;font-style:normal;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ash)}
+  .pull footer{margin-top:16px;font-style:normal;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ash)}
   .voltage-body p{margin:0 0 16px;font-size:16.5px;line-height:1.78;color:var(--ghost)}
   .voltage-body p:last-child{margin-bottom:0}
   .voltage-body em{color:var(--light)}
@@ -268,52 +275,52 @@
       repeating-radial-gradient(circle at 50% 50%,rgba(45,107,69,.16) 0 1px,transparent 1px 42px),
       radial-gradient(620px 300px at 50% 50%,rgba(45,107,69,.34),rgba(13,31,22,.5) 55%,rgba(5,5,8,.92) 100%);
   }
-  .reactor .r-label{margin:0 0 18px;font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--reactor-text)}
+  .reactor .r-label{margin:0 0 18px;font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--reactor-text)}
   .reactor blockquote{margin:0 auto;max-width:22ch;font-size:clamp(26px,4.4vw,52px);line-height:1.04;letter-spacing:-.01em;color:var(--light);font-weight:400}
   .reactor blockquote em{color:var(--reactor-text);font-style:italic}
-  .reactor .r-meta{margin:24px auto 0;max-width:74ch;font-family:var(--mono);font-size:10px;line-height:1.8;letter-spacing:.13em;text-transform:uppercase;color:var(--ghost)}
+  .reactor .r-meta{margin:24px auto 0;max-width:74ch;font-family:var(--mono);font-size:11px;line-height:1.8;letter-spacing:.13em;text-transform:uppercase;color:var(--ghost)}
   .reactor-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:24px 0 0;padding:0;list-style:none}
-  .reactor-tags li{border:1px solid rgba(143,202,159,.32);padding:7px 10px;font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--reactor-text)}
+  .reactor-tags li{border:1px solid rgba(143,202,159,.32);padding:7px 10px;font-family:var(--mono);font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--reactor-text)}
 
   /* monitor */
   .monitor-stats{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0;list-style:none}
-  .monitor-stats li{border:1px solid var(--line);padding:10px 12px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--ash);background:rgba(10,10,18,.38)}
+  .monitor-stats li{border:1px solid var(--line);padding:10px 12px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--ash);background:rgba(10,10,18,.38)}
   .monitor-stats b{color:var(--light);font-weight:400}
   .monitor{border-top:1px solid var(--line)}
   .year{display:grid;grid-template-columns:110px minmax(0,1fr);gap:clamp(10px,2vw,26px);border-bottom:1px solid var(--line);padding:18px 0}
   .year-label{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--gold);padding-top:4px}
-  .year-label small{display:block;margin-top:4px;font-size:9px;color:var(--ash);letter-spacing:.1em}
+  .year-label small{display:block;margin-top:4px;font-size:10.5px;color:var(--ash);letter-spacing:.1em}
   .entries{display:flex;flex-direction:column}
   .entry{display:grid;grid-template-columns:104px minmax(0,1fr);gap:clamp(10px,2vw,22px);padding:14px 0;border-top:1px solid var(--line)}
   .entry:first-child{border-top:0;padding-top:0}
   .entry:last-child{padding-bottom:0}
-  .entry-date{font-family:var(--mono);font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--ash);padding-top:3px}
+  .entry-date{font-family:var(--mono);font-size:11px;letter-spacing:.11em;text-transform:uppercase;color:var(--ash);padding-top:3px}
   .entry p{margin:0;white-space:pre-line;font-size:16.5px;line-height:1.7;color:var(--ghost)}
-  .monitor-note{margin:16px 0 0;font-family:var(--mono);font-size:9.5px;line-height:1.7;color:var(--ash);max-width:88ch}
+  .monitor-note{margin:16px 0 0;font-family:var(--mono);font-size:10.5px;line-height:1.7;color:var(--ash);max-width:88ch}
 
   /* systems */
   .sys-intro{margin:0 0 28px;max-width:66ch;font-size:17px;line-height:1.7;color:var(--ghost)}
   .sys-group{border-top:1px solid var(--line);padding:24px 0 30px}
   .sys-group:last-of-type{padding-bottom:6px}
   .sys-mode{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;margin:0 0 16px}
-  .sys-mode .m-idx{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--gold)}
+  .sys-mode .m-idx{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--gold)}
   .sys-mode h3{margin:0;font-family:var(--sans);font-weight:600;font-stretch:condensed;text-transform:uppercase;font-size:clamp(24px,2.7vw,34px);line-height:1;color:var(--light)}
   .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-  .card{display:flex;flex-direction:column;gap:10px;background:linear-gradient(165deg,rgba(14,14,24,.86),rgba(7,7,13,.86));border:1px solid var(--line);padding:clamp(18px,2.2vw,26px);transition:border-color .15s ease}
-  .card:hover{border-color:var(--line-strong)}
-  .card-top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-family:var(--mono);font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--ash)}
+  .card{display:flex;flex-direction:column;gap:10px;background:linear-gradient(165deg,rgba(14,14,24,.86),rgba(7,7,13,.86));border:1px solid var(--line);padding:clamp(18px,2.2vw,26px);transition:border-color var(--dur-hover) var(--ease-out)}
+  @media (hover:hover) and (pointer:fine){.card:hover{border-color:var(--line-strong)}}
+  .card-top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--ash)}
   .card-top .repo{color:var(--ice)}
   .card h4{margin:0;font-family:var(--sans);font-weight:700;font-stretch:condensed;text-transform:uppercase;font-size:clamp(22px,2.2vw,28px);line-height:1;color:var(--light)}
   .card p{margin:0;font-size:15.5px;line-height:1.68;color:var(--ghost)}
-  .card-meta{margin:0;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ash)}
+  .card-meta{margin:0;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ash)}
   .card-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
   .card-links a{
     text-decoration:none;padding:8px 10px;border:1px solid var(--line-strong);
-    font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--light);
-    transition:border-color .15s ease,color .15s ease;
+    font-family:var(--mono);font-size:11px;letter-spacing:.11em;text-transform:uppercase;color:var(--light);
+    transition:border-color var(--dur-hover) var(--ease-out),color var(--dur-hover) var(--ease-out),transform var(--dur-press) var(--ease-out);
   }
-  .card-links a:hover{border-color:var(--flame);color:var(--flame)}
-  .sys-note{margin:24px 0 0;font-family:var(--mono);font-size:9.5px;line-height:1.75;color:var(--ash);max-width:90ch}
+  @media (hover:hover) and (pointer:fine){.card-links a:hover{border-color:var(--flame);color:var(--flame)}}
+  .sys-note{margin:24px 0 0;font-family:var(--mono);font-size:10.5px;line-height:1.75;color:var(--ash);max-width:90ch}
 
   /* final */
   .final{padding:clamp(64px,9vw,120px) 0;border-top:1px solid var(--line);text-align:left}
@@ -322,15 +329,15 @@
   .final-text p strong{font-weight:400;color:var(--light)}
   .final-text em{font-style:italic;color:var(--light)}
   .final-text em.hot{color:var(--flame)}
-  .final-sig{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;margin:34px 0 0;padding-top:16px;border-top:1px solid var(--line);font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ash)}
+  .final-sig{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;margin:34px 0 0;padding-top:16px;border-top:1px solid var(--line);font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ash)}
   .lineage{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0}
-  .lineage a{text-decoration:none;padding:9px 12px;border:1px solid var(--line);font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ghost)}
-  .lineage a:hover{border-color:var(--flame);color:var(--flame)}
+  .lineage a{text-decoration:none;padding:9px 12px;border:1px solid var(--line);font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ghost);transition:border-color var(--dur-hover) var(--ease-out),color var(--dur-hover) var(--ease-out),transform var(--dur-press) var(--ease-out)}
+  @media (hover:hover) and (pointer:fine){.lineage a:hover{border-color:var(--flame);color:var(--flame)}}
   .lineage a[aria-current="page"]{border-color:var(--gold);color:var(--gold)}
-  .foot{border-top:1px solid var(--line);padding:22px 0 40px;font-family:var(--mono);font-size:9.5px;line-height:1.8;letter-spacing:.1em;text-transform:uppercase;color:var(--ash)}
+  .foot{border-top:1px solid var(--line);padding:22px 0 40px;font-family:var(--mono);font-size:10.5px;line-height:1.8;letter-spacing:.1em;text-transform:uppercase;color:var(--ash)}
   .foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
   .foot a{text-decoration-color:var(--smoke);text-underline-offset:3px}
-  .foot a:hover{color:var(--light)}
+  @media (hover:hover) and (pointer:fine){.foot a:hover{color:var(--light)}}
 
 
   /* search, anchors, atlas index, detail blocks */
@@ -338,10 +345,12 @@
   .hero-search{
     display:flex;align-items:center;gap:10px;margin:24px 0 0;max-width:540px;width:100%;
     background:rgba(8,8,14,.82);border:1px solid var(--line-strong);padding:12px 14px;cursor:pointer;text-align:left;
-    font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;color:var(--ash);
+    font-family:var(--mono);font-size:11px;letter-spacing:.07em;color:var(--ash);
+    transition:border-color var(--dur-hover) var(--ease-out),color var(--dur-hover) var(--ease-out),transform var(--dur-press) var(--ease-out);
   }
-  .hero-search:hover,.hero-search:focus-visible{border-color:var(--flame);color:var(--ghost)}
-  .hero-search .mag{color:var(--flame);letter-spacing:.14em;font-size:9.5px;text-transform:uppercase;flex:0 0 auto}
+  .hero-search:focus-visible{border-color:var(--flame);color:var(--ghost)}
+  @media (hover:hover) and (pointer:fine){.hero-search:hover{border-color:var(--flame);color:var(--ghost)}}
+  .hero-search .mag{color:var(--flame);letter-spacing:.14em;font-size:10.5px;text-transform:uppercase;flex:0 0 auto}
   .hero-search .kbd{margin-left:auto;display:flex;gap:4px;flex:0 0 auto}
   .hero-search kbd{font-family:var(--mono);font-size:9px;border:1px solid var(--line-strong);padding:1px 5px;color:var(--ash)}
 
@@ -353,73 +362,77 @@
   .search-box{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
   .search-box input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--light);font-family:var(--mono);font-size:13px;letter-spacing:.02em}
   .search-box input::placeholder{color:var(--ash)}
-  .search-box .esc{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--ash);border:1px solid var(--line);padding:4px 7px;background:transparent;cursor:pointer}
-  .search-box .esc:hover{border-color:var(--flame);color:var(--light)}
-  .search-hint{margin:0;padding:9px 16px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--ash);display:flex;flex-wrap:wrap;gap:6px 14px}
+  .search-box .esc{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ash);border:1px solid var(--line);padding:4px 7px;background:transparent;cursor:pointer}
+  @media (hover:hover) and (pointer:fine){.search-box .esc:hover{border-color:var(--flame);color:var(--light)}}
+  .search-hint{margin:0;padding:9px 16px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ash);display:flex;flex-wrap:wrap;gap:6px 14px}
   .search-hint #searchCount{margin-left:auto;color:var(--gold)}
   .search-results{list-style:none;margin:0;padding:6px;overflow-y:auto;max-height:min(550px, calc(100vh - 236px))}
   .search-results li{margin:0;padding:0}
   .search-res{display:grid;grid-template-columns:104px minmax(0,1fr);gap:3px 12px;width:100%;text-align:left;background:transparent;border:1px solid transparent;padding:9px 12px;cursor:pointer}
-  .search-res:hover,.search-res.active{background:rgba(255,255,255,.05);border-color:var(--line-strong)}
-  .search-res .sk{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);padding-top:2px}
+  .search-res.active{background:rgba(255,255,255,.05);border-color:var(--line-strong)}
+@media (hover:hover) and (pointer:fine){.search-res:hover{background:rgba(255,255,255,.05);border-color:var(--line-strong)}}
+  .search-res .sk{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);padding-top:2px}
   .search-res .st{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;color:var(--light)}
   .search-res .ss{grid-column:2;font-family:var(--serif);font-size:13.5px;line-height:1.5;color:var(--ash)}
   .search-res .ss mark{background:rgba(232,93,26,.24);color:var(--light);padding:0 1px}
   .search-empty{padding:24px 18px;margin:0;font-family:var(--mono);font-size:11px;color:var(--ash);letter-spacing:.04em;line-height:1.8}
 
   .anchor{margin-left:7px;text-decoration:none;font-family:var(--mono);font-size:11px;color:var(--smoke);vertical-align:middle;font-style:normal;font-weight:400;letter-spacing:0}
-  a.anchor:hover,a.anchor:focus-visible{color:var(--flame)}
-  .sec-num .anchor,.arch-label .anchor,.signal-label .anchor,.prof-title .anchor,.card-top .anchor,.poem-top .anchor{font-size:10px;margin-left:5px}
-  .flash{animation:flash 1.5s ease}
-  @keyframes flash{0%,35%{box-shadow:0 0 0 2px rgba(232,93,26,.55), 0 0 26px rgba(200,65,10,.25)}100%{box-shadow:0 0 0 2px transparent}}
+  a.anchor:focus-visible{color:var(--flame)}
+@media (hover:hover) and (pointer:fine){a.anchor:hover{color:var(--flame)}}
+  .sec-num .anchor,.arch-label .anchor,.signal-label .anchor,.prof-title .anchor,.card-top .anchor,.poem-top .anchor{font-size:10.5px;margin-left:5px}
+  .flash-host{position:relative}
+  .flash-ring{position:absolute;inset:-2px;z-index:2;border-radius:inherit;pointer-events:none;opacity:0;box-shadow:0 0 0 2px rgba(232,93,26,.55), 0 0 26px rgba(200,65,10,.25)}
   [id]{scroll-margin-top:calc(var(--bar) + 20px)}
 
   .atlas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
   .atlas-col{background:rgba(10,10,18,.42);border:1px solid var(--line);padding:17px 19px}
-  .atlas-col h3{margin:0 0 9px;padding-bottom:8px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--ice);display:flex;justify-content:space-between;gap:10px}
+  .atlas-col h3{margin:0 0 9px;padding-bottom:8px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--ice);display:flex;justify-content:space-between;gap:10px}
   .atlas-col h3 b{color:var(--gold);font-weight:400}
   .atlas-col ul{list-style:none;margin:0;padding:0;columns:2;column-gap:18px}
   .atlas-col li{break-inside:avoid;margin:0 0 3px}
-  .atlas-col a{display:inline-block;text-decoration:none;font-family:var(--mono);font-size:10.5px;line-height:1.75;color:var(--ghost)}
-  .atlas-col a:hover,.atlas-col a:focus-visible{color:var(--flame)}
+  .atlas-col a{display:inline-block;text-decoration:none;font-family:var(--mono);font-size:11px;line-height:1.75;color:var(--ghost)}
+  .atlas-col a:focus-visible{color:var(--flame)}
+@media (hover:hover) and (pointer:fine){.atlas-col a:hover{color:var(--flame)}}
   .atlas-col.wide{grid-column:span 2}
   .atlas-col.wide ul{columns:3}
 
   .crosslinks{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:16px 0 0;padding-top:12px;border-top:1px solid var(--line)}
-  .crosslinks .cl-label{font-family:var(--mono);font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--ash);margin-right:2px}
-  .crosslinks a{display:inline-block;text-decoration:none;border:1px solid var(--line);padding:4px 8px;font-family:var(--mono);font-size:9.5px;letter-spacing:.05em;color:var(--ghost);text-transform:uppercase}
-  .crosslinks a:hover,.crosslinks a:focus-visible{border-color:var(--flame);color:var(--flame)}
+  .crosslinks .cl-label{font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--ash);margin-right:2px}
+  .crosslinks a{display:inline-block;text-decoration:none;border:1px solid var(--line);padding:4px 8px;font-family:var(--mono);font-size:11px;letter-spacing:.05em;color:var(--ghost);text-transform:uppercase}
+  .crosslinks a:focus-visible{border-color:var(--flame);color:var(--flame)}
+@media (hover:hover) and (pointer:fine){.crosslinks a:hover{border-color:var(--flame);color:var(--flame)}}
   .meta-row{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0 0 18px;padding:11px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
   .meta-row div{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px}
-  .meta-row dt{font-family:var(--mono);font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--ash)}
-  .meta-row dd{margin:0;font-family:var(--mono);font-size:9.5px;letter-spacing:.05em;color:var(--ghost);text-transform:uppercase}
+  .meta-row dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--ash)}
+  .meta-row dd{margin:0;font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;color:var(--ghost);text-transform:uppercase}
   .meta-row dd a{color:var(--ice);text-decoration-color:var(--smoke);text-underline-offset:3px}
-  .meta-row dd a:hover{color:var(--light)}
+  @media (hover:hover) and (pointer:fine){.meta-row dd a:hover{color:var(--light)}}
 
   .specs{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;margin:2px 0 0;padding:12px 0 0;border-top:1px solid var(--line)}
-  .specs dt{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--ash);padding-top:2px}
-  .specs dd{margin:0;font-family:var(--mono);font-size:10px;line-height:1.65;letter-spacing:.02em;color:var(--ghost)}
-  .src-meta{margin:0 0 12px;font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--ash)}
-  .entry-date .entry-words{display:block;margin-top:4px;font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--smoke)}
+  .specs dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ash);padding-top:2px}
+  .specs dd{margin:0;font-family:var(--mono);font-size:11px;line-height:1.65;letter-spacing:.02em;color:var(--ghost)}
+  .src-meta{margin:0 0 12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ash)}
+  .entry-date .entry-words{display:block;margin-top:4px;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--smoke)}
   .year-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 18px}
-  .year-actions .ya-label{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ash);margin-right:4px}
+  .year-actions .ya-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ash);margin-right:4px}
   .entry[hidden], .year[hidden]{display:none}
 
   .ref-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(22px,4vw,48px);align-items:start}
   .glossary{margin:0;border-top:1px solid var(--line)}
   .glossary > div{display:grid;grid-template-columns:minmax(140px,190px) minmax(0,1fr);gap:10px 18px;padding:12px 0;border-bottom:1px solid var(--line)}
-  .glossary dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--light)}
+  .glossary dt{font-family:var(--mono);font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--light)}
   .glossary dt a{text-decoration:none}
-  .glossary dt a:hover{color:var(--flame)}
+  @media (hover:hover) and (pointer:fine){.glossary dt a:hover{color:var(--flame)}}
   .glossary dd{margin:0;font-size:15px;line-height:1.65;color:var(--ghost)}
-  .glossary dd .where{display:block;margin-top:5px;font-family:var(--mono);font-size:9px;letter-spacing:.09em;text-transform:uppercase;color:var(--ash)}
+  .glossary dd .where{display:block;margin-top:5px;font-family:var(--mono);font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--ash)}
   .glossary dd .where a{color:var(--ice);text-decoration-color:var(--smoke);text-underline-offset:3px}
   .colophon{border:1px solid var(--line);background:rgba(10,10,18,.42);padding:clamp(18px,2.4vw,26px)}
-  .colophon h3{margin:0 0 12px;font-family:var(--mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold)}
+  .colophon h3{margin:0 0 12px;font-family:var(--mono);font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold)}
   .colophon dl{margin:0}
   .colophon dl div{display:grid;grid-template-columns:112px minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid var(--line)}
-  .colophon dt{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--ash);padding-top:2px}
-  .colophon dd{margin:0;font-family:var(--mono);font-size:10px;line-height:1.7;color:var(--ghost)}
+  .colophon dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ash);padding-top:2px}
+  .colophon dd{margin:0;font-family:var(--mono);font-size:11px;line-height:1.7;color:var(--ghost)}
 
 
   /* full poem archive */
@@ -427,22 +440,22 @@
   details.poem-item[hidden]{display:none}
   details.poem-item summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:5px 14px;align-items:baseline;padding:15px 14px}
   details.poem-item summary::-webkit-details-marker{display:none}
-  details.poem-item summary:hover{background:rgba(255,255,255,.03)}
+  @media (hover:hover) and (pointer:fine){details.poem-item summary:hover{background:rgba(255,255,255,.03)}}
   details.poem-item summary:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
   .poem-list{border-top:1px solid var(--line)}
-  .poem-sum .n{font-family:var(--mono);font-size:10px;color:var(--gold);letter-spacing:.08em}
+  .poem-sum .n{font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:.08em}
   .poem-sum .p-title{font-family:var(--sans);font-weight:600;font-stretch:condensed;text-transform:uppercase;font-size:clamp(19px,2.05vw,25px);line-height:1.08;color:var(--light);letter-spacing:.01em}
-  .poem-sum .p-meta{grid-column:2;font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--ash);line-height:1.7}
+  .poem-sum .p-meta{grid-column:2;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ash);line-height:1.7}
   .poem-sum .p-meta b{color:var(--ice);font-weight:400}
-  .poem-sum .p-more{grid-row:1 / span 2;grid-column:3;align-self:center;font-family:var(--mono);font-size:9px;letter-spacing:.11em;text-transform:uppercase;color:var(--gold);border:1px solid var(--line);padding:5px 8px;white-space:nowrap}
+  .poem-sum .p-more{grid-row:1 / span 2;grid-column:3;align-self:center;font-family:var(--mono);font-size:11px;letter-spacing:.11em;text-transform:uppercase;color:var(--gold);border:1px solid var(--line);padding:5px 8px;white-space:nowrap}
   .poem-sum .p-more::before{content:"Read"}
   details.poem-item[open] .p-more{color:var(--flame);border-color:var(--flame)}
   details.poem-item[open] .p-more::before{content:"Close"}
   .poem-body{padding:4px 16px 24px 74px;max-width:1040px}
   .poem-body .poem-text{margin:4px 0 16px;font-size:17px;line-height:1.72;max-width:68ch;white-space:pre-line;color:var(--ghost)}
-  .poem-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding-top:12px;border-top:1px solid var(--line);font-family:var(--mono);font-size:9px;letter-spacing:.09em;text-transform:uppercase;color:var(--ash)}
+  .poem-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding-top:12px;border-top:1px solid var(--line);font-family:var(--mono);font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--ash)}
   .poem-foot a{color:var(--ice);text-decoration-color:var(--smoke);text-underline-offset:3px}
-  .poem-foot a:hover{color:var(--light)}
+  @media (hover:hover) and (pointer:fine){.poem-foot a:hover{color:var(--light)}}
   .poem-foot .tag{border:1px solid var(--line);padding:4px 7px;color:var(--ghost)}
   .poem-foot .src{margin-left:auto}
 
@@ -453,14 +466,15 @@
   .tl-node{position:relative;padding:0 14px}
   .tl-node:first-child{padding-left:2px}
   .tl-node a{display:flex;flex-direction:column;height:100%;text-decoration:none;padding:0 2px 8px}
-  .tl-dot{position:relative;z-index:1;width:44px;height:44px;border-radius:50%;border:1px solid var(--line-strong);background:var(--void);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:10px;color:var(--gold);margin-bottom:13px;transition:border-color .15s ease,background .15s ease}
-  .tl-node a:hover .tl-dot,.tl-node a:focus-visible .tl-dot{border-color:var(--flame);background:rgba(232,93,26,.16);color:var(--light)}
+  .tl-dot{position:relative;z-index:1;width:44px;height:44px;border-radius:50%;border:1px solid var(--line-strong);background:var(--void);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:11px;color:var(--gold);margin-bottom:13px;transition:border-color var(--dur-hover) var(--ease-out),background var(--dur-hover) var(--ease-out)}
+  .tl-node a:focus-visible .tl-dot{border-color:var(--flame);background:rgba(232,93,26,.16);color:var(--light)}
+@media (hover:hover) and (pointer:fine){.tl-node a:hover .tl-dot{border-color:var(--flame);background:rgba(232,93,26,.16);color:var(--light)}}
   .tl-name{font-family:var(--sans);font-weight:700;font-stretch:condensed;text-transform:uppercase;font-size:27px;line-height:1;color:var(--light)}
-  .tl-phase{margin:6px 0 8px;font-family:var(--mono);font-size:9px;line-height:1.5;letter-spacing:.1em;text-transform:uppercase;color:var(--flame)}
+  .tl-phase{margin:6px 0 8px;font-family:var(--mono);font-size:10.5px;line-height:1.5;letter-spacing:.1em;text-transform:uppercase;color:var(--flame)}
   .tl-quote{margin:0 0 12px;font-style:italic;font-size:14px;line-height:1.5;color:var(--ghost)}
-  .tl-open{margin-top:auto;font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--ice)}
+  .tl-open{margin-top:auto;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ice)}
   .tl-data{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(22px,3.8vw,48px);align-items:start}
-  .tl-sub{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin:0 0 16px;padding-bottom:9px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--ice)}
+  .tl-sub{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin:0 0 16px;padding-bottom:9px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--ice)}
   .tl-sub span{color:var(--gold);font-weight:400;white-space:nowrap}
   .bars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:end;height:236px;padding:0 2px}
   .bar-col{display:grid;grid-template-rows:auto 1fr auto;gap:7px;justify-items:center;height:100%}
@@ -469,17 +483,17 @@
   .bar-fill{display:block;width:100%;height:var(--h);min-height:3px;background:linear-gradient(180deg,var(--flame),rgba(200,65,10,.28));border:1px solid rgba(232,93,26,.5);border-bottom:0}
   .bar-col:nth-child(3) .bar-fill{background:linear-gradient(180deg,var(--gold),rgba(196,168,90,.22));border-color:rgba(196,168,90,.55)}
   .bar-col:nth-child(4) .bar-fill{background:linear-gradient(180deg,var(--ice),rgba(110,179,212,.2));border-color:rgba(110,179,212,.5)}
-  .bar-year{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--ash)}
-  .tl-note{margin:14px 0 0;font-family:var(--mono);font-size:9.5px;line-height:1.75;color:var(--ash)}
+  .bar-year{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--ash)}
+  .tl-note{margin:14px 0 0;font-family:var(--mono);font-size:10.5px;line-height:1.75;color:var(--ash)}
   .tl-milestones{list-style:none;margin:0 0 0 5px;padding:0 0 0 22px;border-left:1px solid var(--line)}
   .tl-milestones li{position:relative;display:grid;grid-template-columns:128px minmax(0,1fr);gap:14px;padding:0 0 18px}
   .tl-milestones li::before{content:"";position:absolute;left:-26px;top:5px;width:7px;height:7px;border-radius:50%;background:var(--flame);box-shadow:0 0 0 3px var(--void)}
   .tl-milestones li:last-child{padding-bottom:0}
-  .tl-date{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);padding-top:3px;line-height:1.6}
+  .tl-date{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);padding-top:3px;line-height:1.6}
   .tl-milestones b{display:block;margin:0 0 4px;font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:var(--light)}
   .tl-milestones p{margin:0;font-size:14.5px;line-height:1.6;color:var(--ghost)}
   .tl-milestones a{color:var(--ice);text-decoration-color:var(--smoke);text-underline-offset:3px}
-  .tl-milestones a:hover{color:var(--light)}
+  @media (hover:hover) and (pointer:fine){.tl-milestones a:hover{color:var(--light)}}
 
   body.display-open{overflow:hidden}
   .display-open .orbit-field{opacity:0}
@@ -494,32 +508,33 @@
   #displayCanvas.dragging{cursor:grabbing}
   .display-nav{position:absolute;left:0;right:0;top:0;z-index:3;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px 20px;padding:15px clamp(16px,3vw,38px) 22px;background:linear-gradient(180deg,rgba(4,4,8,.95) 0%,rgba(4,4,8,.74) 62%,transparent 100%);pointer-events:none}
   .display-nav > *{pointer-events:auto}
-  .dn-brand{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ash);white-space:nowrap}
+  .dn-brand{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ash);white-space:nowrap}
   .dn-glyph{width:9px;height:9px;border-radius:50%;background:var(--flame);box-shadow:0 0 12px rgba(232,93,26,.9),0 0 0 4px rgba(232,93,26,.14);flex:0 0 auto}
   .dn-brand b{font-family:var(--sans);font-weight:700;font-stretch:condensed;font-size:22px;line-height:1;letter-spacing:.04em;color:var(--light);text-transform:uppercase}
   .dn-brand b i{font-style:normal;color:var(--flame);margin-left:3px}
-  .dn-sub{font-size:8.5px;letter-spacing:.12em;color:var(--ash)}
+  .dn-sub{font-size:10.5px;letter-spacing:.12em;color:var(--ash)}
   .dn-focus{justify-self:center;display:flex;align-items:center;gap:2px;padding:4px;border:1px solid var(--line);border-radius:999px;background:rgba(8,8,14,.7);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);max-width:100%;overflow-x:auto;scrollbar-width:none}
   .dn-focus::-webkit-scrollbar{display:none}
-  .dn-focus button{appearance:none;border:1px solid transparent;background:transparent;border-radius:999px;padding:8px 13px;cursor:pointer;font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--ash);white-space:nowrap;transition:color .18s ease,background .18s ease,border-color .18s ease}
-  .dn-focus button span{color:var(--gold);font-size:8px;margin-left:3px}
-  .dn-focus button:hover{color:var(--light)}
+  .dn-focus button{appearance:none;border:1px solid transparent;background:transparent;border-radius:999px;padding:8px 13px;cursor:pointer;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ash);white-space:nowrap;transition:color var(--dur-hover) var(--ease-out),background var(--dur-hover) var(--ease-out),border-color var(--dur-hover) var(--ease-out),transform var(--dur-press) var(--ease-out)}
+  .dn-focus button span{color:var(--gold);font-size:10px;margin-left:3px}
+  @media (hover:hover) and (pointer:fine){.dn-focus button:hover{color:var(--light)}}
   .dn-focus button[aria-pressed="true"]{color:var(--light);background:rgba(232,93,26,.16);border-color:rgba(232,93,26,.5)}
   .dn-controls{justify-self:end;display:flex;align-items:center;gap:7px;font-family:var(--mono)}
-  .dn-controls button{appearance:none;background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 12px;cursor:pointer;font-family:var(--mono);font-size:8.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--ghost);white-space:nowrap;transition:border-color .18s ease,color .18s ease,background .18s ease}
-  .dn-controls button:hover,.dn-controls button:focus-visible{border-color:var(--flame);color:var(--light);background:rgba(232,93,26,.08)}
+  .dn-controls button{appearance:none;background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 12px;cursor:pointer;font-family:var(--mono);font-size:11px;letter-spacing:.11em;text-transform:uppercase;color:var(--ghost);white-space:nowrap;transition:border-color var(--dur-hover) var(--ease-out),color var(--dur-hover) var(--ease-out),background var(--dur-hover) var(--ease-out),transform var(--dur-press) var(--ease-out)}
+  .dn-controls button:focus-visible{border-color:var(--flame);color:var(--light);background:rgba(232,93,26,.08)}
+@media (hover:hover) and (pointer:fine){.dn-controls button:hover{border-color:var(--flame);color:var(--light);background:rgba(232,93,26,.08)}}
   .dn-controls button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
   .dn-close{border-color:var(--line-strong)}
-  .dn-close kbd{font-family:var(--mono);font-size:8px;color:var(--ash);margin-left:4px}
-  .dn-speed{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:999px;padding:6px 11px;font-size:8.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--ash)}
+  .dn-close kbd{font-family:var(--mono);font-size:9.5px;color:var(--ash);margin-left:4px}
+  .dn-speed{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:999px;padding:6px 11px;font-size:11px;letter-spacing:.11em;text-transform:uppercase;color:var(--ash)}
   .dn-speed input{-webkit-appearance:none;appearance:none;width:72px;height:2px;background:linear-gradient(90deg,var(--flame),var(--gold));border-radius:2px;cursor:pointer}
   .dn-speed input::-webkit-slider-thumb{-webkit-appearance:none;width:11px;height:11px;border-radius:50%;background:var(--light);border:1px solid var(--flame);box-shadow:0 0 8px rgba(232,93,26,.6)}
   .dn-speed input::-moz-range-thumb{width:10px;height:10px;border-radius:50%;background:var(--light);border:1px solid var(--flame)}
-  .dn-speed output{color:var(--light);font-size:8.5px;min-width:3.2em;text-align:right}
-  .display-tip{position:fixed;z-index:5;pointer-events:none;max-width:300px;padding:10px 12px;background:rgba(6,6,11,.96);border:1px solid var(--line-strong);border-left:2px solid var(--flame);font-family:var(--mono);font-size:10px;line-height:1.55;color:var(--ghost);box-shadow:0 14px 40px rgba(0,0,0,.5)}
-  .display-tip b{display:block;color:var(--gold);font-weight:400;font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
+  .dn-speed output{color:var(--light);font-size:11px;min-width:3.2em;text-align:right}
+  .display-tip{position:fixed;z-index:5;pointer-events:none;max-width:300px;padding:10px 12px;background:rgba(6,6,11,.96);border:1px solid var(--line-strong);border-left:2px solid var(--flame);font-family:var(--mono);font-size:10.5px;line-height:1.55;color:var(--ghost);box-shadow:0 14px 40px rgba(0,0,0,.5)}
+  .display-tip b{display:block;color:var(--gold);font-weight:400;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
   .display-tip span{display:block;color:var(--light);font-size:13px;letter-spacing:.01em;font-family:var(--sans);font-weight:600;font-stretch:condensed;text-transform:uppercase;line-height:1.2}
-  .display-foot{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:14px clamp(14px,2.4vw,30px) 16px;text-align:center;font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ash);background:linear-gradient(0deg,rgba(4,4,8,.94),transparent);pointer-events:none;line-height:1.9}
+  .display-foot{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:14px clamp(14px,2.4vw,30px) 16px;text-align:center;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ash);background:linear-gradient(0deg,rgba(4,4,8,.94),transparent);pointer-events:none;line-height:1.9}
   @media (max-width:1180px){
     .display-nav{grid-template-columns:1fr;justify-items:center;gap:9px;padding:12px 14px 18px}
     .dn-brand{justify-self:start}
@@ -531,24 +546,33 @@
     .display-nav{gap:7px;padding:10px 10px 14px}
     .dn-brand b{font-size:19px}
     .dn-sub{display:none}
-    .dn-controls{gap:5px}
-    .dn-controls button{padding:6px 9px;font-size:8px}
-    .dn-speed{padding:4px 8px}
+    .dn-controls{gap:3px}
+    .dn-controls button{padding:6px 5px;font-size:11px}
+    .dn-speed{padding:4px 6px}
     .dn-speed span{display:none}
     .dn-speed input{width:54px}
-    .dn-focus button{padding:6px 10px;font-size:8px}
-    .display-foot{font-size:8px;padding-bottom:10px}
+    .dn-focus{gap:0;padding:3px}
+    .dn-focus button{padding:6px 6px;font-size:11px;letter-spacing:.06em}
+    .dn-focus button span{margin-left:2px}
+    .display-foot{font-size:11px;padding-bottom:10px}
   }
 
+  @media (max-width:380px){
+    .dn-focus button{padding:6px 4px;letter-spacing:.03em}
+    .dn-focus button span{margin-left:1px}
+  }
   .bar{background:linear-gradient(180deg,rgba(7,7,12,.95),rgba(5,5,8,.84));box-shadow:inset 0 -1px rgba(255,255,255,.03)}
-  .nav a{position:relative;border-bottom-color:transparent;transition:color .18s ease,background .18s ease,border-radius .18s ease}
-  .nav a::after{content:"";position:absolute;left:9px;right:9px;bottom:2px;height:1px;background:linear-gradient(90deg,var(--flame),var(--gold));transform:scaleX(0);transform-origin:left;transition:transform .22s ease}
-  .nav a:hover::after{transform:scaleX(1)}
+  .nav a{position:relative;border-bottom-color:transparent;transition:color var(--dur-hover) var(--ease-out),background var(--dur-hover) var(--ease-out),border-radius var(--dur-hover) var(--ease-out)}
+  .nav a::after{content:"";position:absolute;left:9px;right:9px;bottom:2px;height:1px;background:linear-gradient(90deg,var(--flame),var(--gold));transform:scaleX(0);transform-origin:left;transition:transform var(--dur-med) var(--ease-out)}
+  @media (hover:hover) and (pointer:fine){.nav a:hover::after{transform:scaleX(1)}}
   .nav a.active{color:var(--light);background:rgba(232,93,26,.12);border-bottom-color:transparent;border-radius:999px}
   .nav a.active::after{transform:scaleX(1)}
   /* reveal */
-  .js .reveal{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
-  .js .reveal.in{opacity:1;transform:none}
+  .js .reveal{opacity:0;transition:opacity .2s var(--ease-out)}
+  .js .reveal.in{opacity:1}
+  @media (prefers-reduced-motion:no-preference){
+    .btn:active,.chip:active,.step:active,.field-btn:active,.search-btn:active,.hero-search:active,.rel-tab:active,.card-links a:active,.lineage a:active,.dn-focus button:active,.dn-controls button:active{transform:scale(.97)}
+  }
 
   /* responsive */
   @media (max-width:980px){
@@ -587,8 +611,8 @@
   }
   @media (max-width:420px){
     .hero h1{font-size:clamp(54px,17vw,84px)}
-    .nav a{padding:7px 7px;font-size:9.5px}
-    .ticker-track p{font-size:9.5px;padding:0 18px}
+    .nav a{padding:7px 7px;font-size:11px}
+    .ticker-track p{font-size:10.5px;padding:0 18px}
     .telemetry{padding:16px}
     .rel-quote{padding-left:14px}
   }
@@ -737,7 +761,7 @@
       </header>
 
       <div class="atlas">
-        <div class="atlas-col reveal">
+        <div class="atlas-col">
           <h3>People <b>8</b></h3>
           <ul>
             <li><a href="#panel-muskan">Muskan</a></li>
@@ -750,7 +774,7 @@
             <li><a href="#panel-toxic-ananya">Toxic Ananya</a></li>
           </ul>
         </div>
-        <div class="atlas-col wide reveal">
+        <div class="atlas-col wide">
           <h3>Poems <b>30 full texts</b></h3>
           <ul>
             <li><a href="#poem-01">Kagaz</a></li>
@@ -785,7 +809,7 @@
             <li><a href="#poem-30">I — VII (a poem in seven parts)</a></li>
           </ul>
         </div>
-        <div class="atlas-col reveal">
+        <div class="atlas-col">
           <h3>Signals <b>4</b></h3>
           <ul>
             <li><a href="#s-midnight">Philosophy at Midnight</a></li>
@@ -794,7 +818,7 @@
             <li><a href="#s-journal">The Journal as System</a></li>
           </ul>
         </div>
-        <div class="atlas-col reveal">
+        <div class="atlas-col">
           <h3>State monitor <b>8</b></h3>
           <ul>
             <li><a href="#log-aug-2023">Aug 2023</a></li>
@@ -807,7 +831,7 @@
             <li><a href="#log-may-2026">May 2026</a></li>
           </ul>
         </div>
-        <div class="atlas-col reveal">
+        <div class="atlas-col">
           <h3>Concepts <b>11</b></h3>
           <ul>
             <li><a href="#g-architecture">Cognitive architecture</a></li>
@@ -823,7 +847,7 @@
             <li><a href="#g-monitor">Running state monitor</a></li>
           </ul>
         </div>
-        <div class="atlas-col reveal">
+        <div class="atlas-col">
           <h3>Systems <b>9</b></h3>
           <ul>
             <li><a href="#r-semantic">Semantic Observatory</a></li>
@@ -837,7 +861,7 @@
             <li><a href="#r-nid">NID Portfolio Observatory</a></li>
           </ul>
         </div>
-        <div class="atlas-col wide reveal">
+        <div class="atlas-col wide">
           <h3>Sections <b>13</b></h3>
           <ul>
             <li><a href="#index">Index</a></li>
@@ -872,25 +896,25 @@
       </header>
 
       <div class="arch">
-        <article class="arch-cell reveal" id="mode-01" data-n="01" data-find data-kind="Mode" data-title="Recursive cognition under live conditions">
+        <article class="arch-cell" id="mode-01" data-n="01" data-find data-kind="Mode" data-title="Recursive cognition under live conditions">
           <p class="arch-label">Primary Mode <a class="anchor" href="#mode-01" aria-label="Link to Primary Mode">#</a></p>
           <h3>RECURSIVE COGNITION<br>UNDER LIVE CONDITIONS</h3>
           <p>Not thinking about interaction. Thinking <em>through</em> interaction itself. When the room is alive, the system fires. When it's dead, the system suffocates. High associative bandwidth &mdash; ideas cross-link faster than language can follow. Every conversation is a live lab.</p>
           <div class="crosslinks"><span class="cl-label">Find it in</span><a href="#panel-abhiram">Abhiram</a><a href="#panel-niharika">Niharika</a><a href="#s-midnight">Signal: Philosophy at Midnight</a><a href="#r-semantic">Semantic Observatory</a><a href="#r-projskep">ProjSkep</a></div>
         </article>
-        <article class="arch-cell reveal" id="mode-02" data-n="02" data-find data-kind="Mode" data-title="Symbolic compression">
+        <article class="arch-cell" id="mode-02" data-n="02" data-find data-kind="Mode" data-title="Symbolic compression">
           <p class="arch-label">Secondary Mode <a class="anchor" href="#mode-02" aria-label="Link to Secondary Mode">#</a></p>
           <h3>SYMBOLIC<br>COMPRESSION</h3>
           <p>Poems aren't decoration. They're compression algorithms. 238+ journal entries. 26 poems. Three languages &mdash; English, Hindi, Urdu &mdash; often in the same sentence. What can't be said in prose gets collapsed into image. Language as architecture, not expression.</p>
           <div class="crosslinks"><span class="cl-label">Find it in</span><a href="#archive">Compression Archive</a><a href="#panel-muskan">Muskan</a><a href="#s-journal">Signal: The Journal as System</a><a href="#r-mywork">The Working System</a><a href="#r-case-studies">Case Studies</a></div>
         </article>
-        <article class="arch-cell reveal" id="mode-03" data-n="03" data-find data-kind="Mode" data-title="Systems-thinking by default">
+        <article class="arch-cell" id="mode-03" data-n="03" data-find data-kind="Mode" data-title="Systems-thinking by default">
           <p class="arch-label">Operating System <a class="anchor" href="#mode-03" aria-label="Link to Operating System">#</a></p>
           <h3>SYSTEMS-THINKING<br>BY DEFAULT</h3>
           <p>Club as discourse system. Relationships as cognitive discovery events. Music as frequency analysis. Bodies as environments. Everything is a system that can be mapped, modelled, intervened in &mdash; or deliberately left alone. Observation without intervention is itself a design decision.</p>
           <div class="crosslinks"><span class="cl-label">Find it in</span><a href="#profile">Profile</a><a href="#panel-mehek">Mehek</a><a href="#r-s-p">Stars &amp; Pines V2</a><a href="#r-amity">Amity WorkGraph</a></div>
         </article>
-        <article class="arch-cell reveal" id="mode-04" data-n="04" data-find data-kind="Mode" data-title="Meaning extraction engine">
+        <article class="arch-cell" id="mode-04" data-n="04" data-find data-kind="Mode" data-title="Meaning extraction engine">
           <p class="arch-label">Environmental Dependency <a class="anchor" href="#mode-04" aria-label="Link to Environmental Dependency">#</a></p>
           <h3>MEANING<br>EXTRACTION ENGINE</h3>
           <p>Needs conceptual emergence. Needs symbolic movement. Needs emotionally and intellectually alive interaction. Without it: underutilisation, irritability, internal retreat. Not laziness &mdash; a reactor with no fuel source. The Niharika phase revealed that stability doesn't suppress this. It amplifies it.</p>
@@ -912,7 +936,7 @@
         </div>
       </header>
 
-      <div class="rel is-pending reveal">
+      <div class="rel is-pending">
         <div class="rel-tabs" role="tablist" aria-label="Relational map" aria-orientation="vertical" id="relTabs">
           <button class="rel-tab" type="button" data-rel="muskan" id="tab-muskan" aria-controls="panel-muskan">
             <span class="idx">01</span><span class="nm">Muskan</span><span class="ph">The rave &mdash; inflection point zero</span>
@@ -1133,7 +1157,7 @@
         </div>
       </header>
 
-      <div class="tl-phases reveal" aria-label="Relational phases in order">
+      <div class="tl-phases" aria-label="Relational phases in order">
         <ol class="tl-nodes">
           <li class="tl-node"><a href="#panel-muskan"><span class="tl-dot">01</span><span class="tl-name">Muskan</span><span class="tl-phase">The rave &middot; inflection point zero</span><span class="tl-quote">"Cognitive states can merge into one experiential field"</span><span class="tl-open">Open entry &rarr;</span></a></li>
           <li class="tl-node"><a href="#panel-khushi"><span class="tl-dot">02</span><span class="tl-name">Khushi</span><span class="tl-phase">Persistence phase</span><span class="tl-quote">"States can persist across absence"</span><span class="tl-open">Open entry &rarr;</span></a></li>
@@ -1145,7 +1169,7 @@
       </div>
 
       <div class="tl-data">
-        <div class="tl-chart reveal">
+        <div class="tl-chart">
           <h3 class="tl-sub">JOURNAL ENTRIES BY YEAR <span>237 dated rows</span></h3>
           <div class="bars" role="img" aria-label="Bar chart of journal entries by year: 2023 has 3, 2024 has 10, 2025 has 161, 2026 has 63.">
             <div class="bar-col"><span class="bar-val">3</span><div class="bar-track"><span class="bar-fill" style="--h:1.9%"></span></div><span class="bar-year">2023</span></div>
@@ -1156,7 +1180,7 @@
           <p class="tl-note">Bar heights are proportional to the 2025 peak of 161 entries. Counted from the journal export (entries.csv, 27 Aug 2023 to 12 May 2026). Of the 237 entries, 4 carry images.</p>
         </div>
 
-        <ol class="tl-milestones reveal">
+        <ol class="tl-milestones">
           <li><span class="tl-date">27 Aug 2023</span><div><b>Journal export begins</b><p>First of the 237 dated rows; 3 entries fall in 2023. <a href="#monitor">See the state monitor &rarr;</a></p></div></li>
           <li><span class="tl-date">18 Apr 2025</span><div><b>Earliest collected poems</b><p><a href="#poem-01">Kagaz</a> (Apr 2025) and <a href="#poem-02">scurrying for memories</a> (18 April 2025).</p></div></li>
           <li><span class="tl-date">4 &ndash; 30 Jun 2025</span><div><b>The June compression</b><p>14 poems dated June 2025, from Guneet and Perseus on 4 June to Afsanay, Rukega, Timbuktoo, Warrior in a Garden and Epilogue on 30 June. <a href="#archive">Open the archive &rarr;</a></p></div></li>
@@ -1183,7 +1207,7 @@
         </div>
       </header>
 
-      <ul class="monitor-stats reveal" aria-label="Poetry counts">
+      <ul class="monitor-stats" aria-label="Poetry counts">
         <li><b>30</b> poem texts</li>
         <li><b>1,207</b> lines</li>
         <li><b>5,556</b> words</li>
@@ -1193,7 +1217,7 @@
         <li><b>1</b> multilingual</li>
       </ul>
 
-      <div class="filters reveal" role="group" aria-label="Filter poems by language">
+      <div class="filters" role="group" aria-label="Filter poems by language">
         <button class="chip" type="button" data-filter="all" aria-pressed="true">All<b>30</b></button>
         <button class="chip" type="button" data-filter="english" aria-pressed="false">English<b>14</b></button>
         <button class="chip" type="button" data-filter="hindi" aria-pressed="false">Hindi<b>16</b></button>
@@ -1205,7 +1229,7 @@
       <p class="filter-status" id="filterStatus" aria-live="polite">Showing 30 of 30 poems</p>
 
       <div class="poem-list" id="poems">
-        <details class="poem-item reveal" id="poem-01" data-lang="english" data-find data-kind="Poem" data-title="Kagaz" data-year="2025">
+        <details class="poem-item" id="poem-01" data-lang="english" data-find data-kind="Poem" data-title="Kagaz" data-year="2025">
           <summary class="poem-sum">
             <span class="n">01</span>
             <span class="p-title">Kagaz</span>
@@ -1224,7 +1248,7 @@ in borrowed light</p>
             </div>
           </div>
         </details>
-        <details class="poem-item reveal" id="poem-02" data-lang="english" data-find data-kind="Poem" data-title="[Untitled — scurrying for memories]" data-year="2025">
+        <details class="poem-item" id="poem-02" data-lang="english" data-find data-kind="Poem" data-title="[Untitled — scurrying for memories]" data-year="2025">
           <summary class="poem-sum">
             <span class="n">02</span>
             <span class="p-title">[Untitled — scurrying for memories]</span>
@@ -1255,7 +1279,7 @@ Have I even dared to show the progress I've made to put my name on the plate?</p
             </div>
           </div>
         </details>
-        <details class="poem-item reveal" id="poem-03" data-lang="english" data-find data-kind="Poem" data-title="(A Child)" data-year="2025">
+        <details class="poem-item" id="poem-03" data-lang="english" data-find data-kind="Poem" data-title="(A Child)" data-year="2025">
           <summary class="poem-sum">
             <span class="n">03</span>
             <span class="p-title">(A Child)</span>
@@ -1315,7 +1339,7 @@ alone.</p>
             </div>
           </div>
         </details>
-        <details class="poem-item reveal" id="poem-04" data-lang="english" data-find data-kind="Poem" data-title="Guneet" data-year="2025">
+        <details class="poem-item" id="poem-04" data-lang="english" data-find data-kind="Poem" data-title="Guneet" data-year="2025">
           <summary class="poem-sum">
             <span class="n">04</span>
             <span class="p-title">Guneet</span>
@@ -1371,7 +1395,7 @@ it was 10th again.</p>
             </div>
           </div>
         </details>
-        <details class="poem-item reveal" id="poem-05" data-lang="english" data-find data-kind="Poem" data-title="Perseus" data-year="2025">
+        <details class="poem-item" id="poem-05" data-lang="english" data-find data-kind="Poem" data-title="Perseus" data-year="2025">
           <summary class="poem-sum">
             <span class="n">05</span>
             <span class="p-title">Perseus</span>
@@ -1452,7 +1476,7 @@ And we feast together.</p>
             </div>
           </div>
         </details>
-        <details class="poem-item reveal" id="poem-06" data-lang="hindi" data-find data-kind="Poem" data-title="Chidiya Ghar" data-year="2025">
+        <details class="poem-item" id="poem-06" data-lang="hindi" data-find data-kind="Poem" data-title="Chidiya Ghar" data-year="2025">
           <summary class="poem-sum">
             <span class="n">06</span>
             <span class="p-title">Chidiya Ghar</span>
@@ -1509,7 +1533,7 @@ ye aatma ab kisi se nahi daregi.</p>
             </div>
           </div>
         </details>
-        <details class="poem-item reveal" id="poem-07" data-lang="hindi" data-find data-kind="Poem" data-title="Neev" data-year="2025">
+        <details class="poem-item" id="poem-07" data-lang="hindi" data-find data-kind="Poem" data-title="Neev" data-year="2025">
           <summary class="poem-sum">
             <span class="n">07</span>
             <span class="p-title">Neev</span>
@@ -1537,7 +1561,7 @@ ab iski neev jagi hai.</p>
             </div>
           </div>
         </details>
-        <details class="poem-item reveal" id="poem-08" data-lang="hindi urdu" data-find data-kind="Poem" data-title="Raat Akeli Nahi Hoti" data-year="2025">
+        <details class="poem-item" id="poem-08" data-lang="hindi urdu" data-find data-kind="Poem" data-title="Raat Akeli Nahi Hoti" data-year="2025">
           <summary class="poem-sum">
             <span class="n">08</span>
             <span class="p-title">Raat Akeli Nahi Hoti</span>
@@ -1582,7 +1606,7 @@ hakeekat mei badal sakti hai.</p>
             </div>
           </div>
         </details>
-        <details class="poem-item reveal" id="poem-09" data-lang="hindi urdu" data-find data-kind="Poem" data-title="Jalti Kalam" data-year="2025">
+        <details class="poem-item" id="poem-09" data-lang="hindi urdu" data-find data-kind="Poem" data-title="Jalti Kalam" data-year="2025">
           <summary class="poem-sum">
             <span class="n">09</span>
             <span class="p-title">Jalti Kalam</span>
@@ -1659,7 +1683,7 @@ iske vipreet duniya jalane ko taiyaar hai.</p>
             </div>
           </div>
         </details>
-        <details class="poem-item reveal" id="poem-10" data-lang="hindi urdu" data-find data-kind="Poem" data-title="Faisla" data-year="2025">
+        <details class="poem-item" id="poem-10" data-lang="hindi urdu" data-find data-kind="Poem" data-title="Faisla" data-year="2025">
           <summary class="poem-sum">
             <span class="n">10</span>
             <span class="p-title">Faisla</span>
@@ -1696,7 +1720,7 @@ nahi toh kahi tumhaara phaisla na hojaae.</p>
             </div>
           </div>
         </details>
-        <details class="poem-item reveal" id="poem-11" data-lang="hindi urdu" data-find data-kind="Poem" data-title="Janam" data-year="2025">
+        <details class="poem-item" id="poem-11" data-lang="hindi urdu" data-find data-kind="Poem" data-title="Janam" data-year="2025">
           <summary class="poem-sum">
             <span class="n">11</span>
             <span class="p-title">Janam</span>
@@ -1752,7 +1776,7 @@ tumhaari zindagi hai.</p>
             </div>
           </div>
         </details>
-        <details class="poem-item reveal" id="poem-12" data-lang="hindi urdu" data-find data-kind="Poem" data-title="Maut ka Mela" data-year="2025">
+        <details class="poem-item" id="poem-12" data-lang="hindi urdu" data-find data-kind="Poem" data-title="Maut ka Mela" data-year="2025">
           <summary class="poem-sum">
             <span class="n">12</span>
             <span class="p-title">Maut ka Mela</span>
@@ -1816,7 +1840,7 @@ aajao bachho maut ka mela laga hai.</p>
             </div>
           </div>
         </details>
-        <details class="poem-item reveal" id="poem-13" data-lang="hindi urdu" data-find data-kind="Poem" data-title="Afsanay" data-year="2025">
+        <details class="poem-item" id="poem-13" data-lang="hindi urdu" data-find data-kind="Poem" data-title="Afsanay" data-year="2025">
           <summary class="poem-sum">
             <span class="n">13</span>
             <span class="p-title">Afsanay</span>
@@ -1862,7 +1886,7 @@ aur na hi iraada.</p>
             </div>
           </div>
         </details>
-        <details class="poem-item reveal" id="poem-14" data-lang="hindi urdu" data-find data-kind="Poem" data-title="Rukega" data-year="2025">
+        <details class="poem-item" id="poem-14" data-lang="hindi urdu" data-find data-kind="Poem" data-title="Rukega" data-year="2025">
           <summary class="poem-sum">
             <span class="n">14</span>
             <span class="p-title">Rukega</span>
@@ -1926,7 +1950,7 @@ karega karega karega kuch bhi nahi</p>
             </div>
           </div>
         </details>
-        <details class="poem-item reveal" id="poem-15" data-lang="hindi urdu" data-find data-kind="Poem" data-title="Timbuktoo" data-year="2025">
+        <details class="poem-item" id="poem-15" data-lang="hindi urdu" data-find data-kind="Poem" data-title="Timbuktoo" data-year="2025">
           <summary class="poem-sum">
             <span class="n">15</span>
             <span class="p-title">Timbuktoo</span>
@@ -1988,7 +2012,7 @@ kya le jaaega tu</p>
             </div>
           </div>
         </details>
-        <details class="poem-item reveal" id="poem-16" data-lang="english" data-find data-kind="Poem" data-title="Warrior in a Garden" data-year="2025">
+        <details class="poem-item" id="poem-16" data-lang="english" data-find data-kind="Poem" data-title="Warrior in a Garden" data-year="2025">
           <summary class="poem-sum">
             <span class="n">16</span>
             <span class="p-title">Warrior in a Garden</span>
@@ -2067,7 +2091,7 @@ of those who are not even alive.</p>
             </div>
           </div>
         </details>
-        <details class="poem-item reveal" id="poem-17" data-lang="hindi urdu" data-find data-kind="Poem" data-title="Epilogue" data-year="2025">
+        <details class="poem-item" id="poem-17" data-lang="hindi urdu" data-find data-kind="Poem" data-title="Epilogue" data-year="2025">
           <summary class="poem-sum">
             <span class="n">17</span>
             <span class="p-title">Epilogue</span>
@@ -2095,7 +2119,7 @@ issi kamre ke pankhe pei tu</p>
             </div>
           </div>
         </details>
-        <details class="poem-item reveal" id="poem-18" data-lang="hindi urdu" data-find data-kind="Poem" data-title="Khidki" data-year="2025">
+        <details class="poem-item" id="poem-18" data-lang="hindi urdu" data-find data-kind="Poem" data-title="Khidki" data-year="2025">
           <summary class="poem-sum">
             <span class="n">18</span>
             <span class="p-title">Khidki</span>
@@ -2210,7 +2234,7 @@ jab tak ghadi majboor nahi hoti.</p>
             </div>
           </div>
         </details>
-        <details class="poem-item reveal" id="poem-19" data-lang="hindi urdu" data-find data-kind="Poem" data-title="[Untitled — bekhayali]" data-year="2025">
+        <details class="poem-item" id="poem-19" data-lang="hindi urdu" data-find data-kind="Poem" data-title="[Untitled — bekhayali]" data-year="2025">
           <summary class="poem-sum">
             <span class="n">19</span>
             <span class="p-title">[Untitled — bekhayali]</span>
@@ -2226,7 +2250,7 @@ jab tak ghadi majboor nahi hoti.</p>
             </div>
           </div>
         </details>
-        <details class="poem-item reveal" id="poem-20" data-lang="hindi urdu" data-find data-kind="Poem" data-title="[Untitled — mechanical kaam]" data-year="2025">
+        <details class="poem-item" id="poem-20" data-lang="hindi urdu" data-find data-kind="Poem" data-title="[Untitled — mechanical kaam]" data-year="2025">
           <summary class="poem-sum">
             <span class="n">20</span>
             <span class="p-title">[Untitled — mechanical kaam]</span>
@@ -2242,7 +2266,7 @@ jab tak ghadi majboor nahi hoti.</p>
             </div>
           </div>
         </details>
-        <details class="poem-item reveal" id="poem-21" data-lang="english" data-find data-kind="Poem" data-title="[Untitled — loneliness at night]" data-year="2025">
+        <details class="poem-item" id="poem-21" data-lang="english" data-find data-kind="Poem" data-title="[Untitled — loneliness at night]" data-year="2025">
           <summary class="poem-sum">
             <span class="n">21</span>
             <span class="p-title">[Untitled — loneliness at night]</span>
@@ -2295,7 +2319,7 @@ sitting this one out, wish I'd lied</p>
             </div>
           </div>
         </details>
-        <details class="poem-item reveal" id="poem-22" data-lang="english" data-find data-kind="Poem" data-title="[Untitled — on the mountain of sins]" data-year="2025">
+        <details class="poem-item" id="poem-22" data-lang="english" data-find data-kind="Poem" data-title="[Untitled — on the mountain of sins]" data-year="2025">
           <summary class="poem-sum">
             <span class="n">22</span>
             <span class="p-title">[Untitled — on the mountain of sins]</span>
@@ -2369,7 +2393,7 @@ for if i can't be with them, what good is left.
             </div>
           </div>
         </details>
-        <details class="poem-item reveal" id="poem-23" data-lang="english" data-find data-kind="Poem" data-title="[Untitled — I cannot cry]" data-year="2025">
+        <details class="poem-item" id="poem-23" data-lang="english" data-find data-kind="Poem" data-title="[Untitled — I cannot cry]" data-year="2025">
           <summary class="poem-sum">
             <span class="n">23</span>
             <span class="p-title">[Untitled — I cannot cry]</span>
@@ -2423,7 +2447,7 @@ these questions plague me while my assignments await me.</p>
             </div>
           </div>
         </details>
-        <details class="poem-item reveal" id="poem-24" data-lang="english" data-find data-kind="Poem" data-title="The Pond of Sorrows" data-year="2025">
+        <details class="poem-item" id="poem-24" data-lang="english" data-find data-kind="Poem" data-title="The Pond of Sorrows" data-year="2025">
           <summary class="poem-sum">
             <span class="n">24</span>
             <span class="p-title">The Pond of Sorrows</span>
@@ -2455,7 +2479,7 @@ and boy do they bark.</p>
             </div>
           </div>
         </details>
-        <details class="poem-item reveal" id="poem-25" data-lang="english hindi" data-find data-kind="Poem" data-title="Fallacy of Belief in a System" data-year="2026">
+        <details class="poem-item" id="poem-25" data-lang="english hindi" data-find data-kind="Poem" data-title="Fallacy of Belief in a System" data-year="2026">
           <summary class="poem-sum">
             <span class="n">25</span>
             <span class="p-title">Fallacy of Belief in a System</span>
@@ -2476,7 +2500,7 @@ Using the tools of the ones they oppose</p>
             </div>
           </div>
         </details>
-        <details class="poem-item reveal" id="poem-26" data-lang="english" data-find data-kind="Poem" data-title="The Observer Poem" data-year="2026">
+        <details class="poem-item" id="poem-26" data-lang="english" data-find data-kind="Poem" data-title="The Observer Poem" data-year="2026">
           <summary class="poem-sum">
             <span class="n">26</span>
             <span class="p-title">The Observer Poem</span>
@@ -2502,7 +2526,7 @@ observing and existing.</p>
             </div>
           </div>
         </details>
-        <details class="poem-item reveal" id="poem-27" data-lang="multilingual" data-find data-kind="Poem" data-title="Dawn / Fire Series" data-year="2026">
+        <details class="poem-item" id="poem-27" data-lang="multilingual" data-find data-kind="Poem" data-title="Dawn / Fire Series" data-year="2026">
           <summary class="poem-sum">
             <span class="n">27</span>
             <span class="p-title">Dawn / Fire Series</span>
@@ -2524,7 +2548,7 @@ we decide the value of beauty</p>
             </div>
           </div>
         </details>
-        <details class="poem-item reveal" id="poem-28" data-lang="english" data-find data-kind="Poem" data-title="The Observer, The Nation, The Laws" data-year="2026">
+        <details class="poem-item" id="poem-28" data-lang="english" data-find data-kind="Poem" data-title="The Observer, The Nation, The Laws" data-year="2026">
           <summary class="poem-sum">
             <span class="n">28</span>
             <span class="p-title">The Observer, The Nation, The Laws</span>
@@ -2588,7 +2612,7 @@ As we approach the sudden end.</p>
             </div>
           </div>
         </details>
-        <details class="poem-item reveal" id="poem-29" data-lang="hindi urdu" data-find data-kind="Poem" data-title="Maut ka Mela (stage text)" data-year="2026">
+        <details class="poem-item" id="poem-29" data-lang="hindi urdu" data-find data-kind="Poem" data-title="Maut ka Mela (stage text)" data-year="2026">
           <summary class="poem-sum">
             <span class="n">29</span>
             <span class="p-title">Maut ka Mela (stage text)</span>
@@ -2684,7 +2708,7 @@ kya aaj zindagi ki hi jeet hui hai?</p>
             </div>
           </div>
         </details>
-        <details class="poem-item reveal" id="poem-30" data-lang="english" data-find data-kind="Poem" data-title="I — VII (a poem in seven parts)" data-year="9999">
+        <details class="poem-item" id="poem-30" data-lang="english" data-find data-kind="Poem" data-title="I — VII (a poem in seven parts)" data-year="9999">
           <summary class="poem-sum">
             <span class="n">30</span>
             <span class="p-title">I — VII (a poem in seven parts)</span>
@@ -2880,7 +2904,7 @@ one first has to trust.</p>
       </header>
 
       <div class="signals">
-        <article class="signal reveal" id="s-midnight" data-find data-kind="Signal" data-title="Philosophy at Midnight">
+        <article class="signal" id="s-midnight" data-find data-kind="Signal" data-title="Philosophy at Midnight">
           <p class="signal-label">From: Niharika Chat / Apr 2026 <a class="anchor" href="#s-midnight" aria-label="Link to Philosophy at Midnight">#</a></p>
           <h3>PHILOSOPHY AT MIDNIGHT</h3>
           <p>The night before an exam. 11:46pm. Neither of them studied. Instead: a live seminar on group theory, belonging, weakness, and whether loneliness can be survived. The exam was still taken. The conversation was more important.</p>
@@ -2891,7 +2915,7 @@ one first has to trust.</p>
           <div class="crosslinks"><span class="cl-label">Related</span><a href="#panel-niharika">Niharika</a><a href="#mode-01">Mode: Recursive cognition</a><a href="#r-semantic">Semantic Observatory</a></div>
         </article>
 
-        <article class="signal reveal" id="s-tension" data-find data-kind="Signal" data-title="The Tension Architecture">
+        <article class="signal" id="s-tension" data-find data-kind="Signal" data-title="The Tension Architecture">
           <p class="signal-label">From: Abhiram Chat / Mar 2026 <a class="anchor" href="#s-tension" aria-label="Link to The Tension Architecture">#</a></p>
           <h3>THE TENSION ARCHITECTURE</h3>
           <p>Event coordination as a stress test. The IIT Delhi Designpreneurship workshop &mdash; email drafts, permission chains, Sreekant's unreliability, money owed. The chats show Swapnil's precise, systems-thinking pressure alongside Abhiram's body-first, reactive mode. Two mirrored architectures. Inverted load-bearing structures.</p>
@@ -2901,7 +2925,7 @@ one first has to trust.</p>
           <div class="crosslinks"><span class="cl-label">Related</span><a href="#panel-abhiram">Abhiram</a><a href="#mode-01">Mode: Recursive cognition</a><a href="#r-case-studies">Case Studies</a></div>
         </article>
 
-        <article class="signal reveal" id="s-pause" data-find data-kind="Signal" data-title="The Pause That Spoke">
+        <article class="signal" id="s-pause" data-find data-kind="Signal" data-title="The Pause That Spoke">
           <p class="signal-label">From: Rishika Chat / Feb 2026 <a class="anchor" href="#s-pause" aria-label="Link to The Pause That Spoke">#</a></p>
           <h3>THE PAUSE THAT SPOKE</h3>
           <p>"Let's pause abhi ke liye? That way I won't be constantly feeling neglected and you won't have to deal with guilt." March 7th, 8:13am. The cleanest articulation of what undefined relational systems do &mdash; they destabilise. But also: Rishika laughing at 4am about Nissin noodles, planning a bong as a birthday gift, emergency wards, IBS, karaoke. The warmth was real. The framing was undefined.</p>
@@ -2911,7 +2935,7 @@ one first has to trust.</p>
           <div class="crosslinks"><span class="cl-label">Related</span><a href="#panel-rishika">Rishika</a><a href="#g-relational">Concept: Relational map</a></div>
         </article>
 
-        <article class="signal reveal" id="s-journal" data-find data-kind="Signal" data-title="The Journal as System">
+        <article class="signal" id="s-journal" data-find data-kind="Signal" data-title="The Journal as System">
           <p class="signal-label">From: entries.csv / Multiple Dates <a class="anchor" href="#s-journal" aria-label="Link to The Journal as System">#</a></p>
           <h3>THE JOURNAL AS SYSTEM</h3>
           <p>238 entries spanning August 2023 to May 2026. Dreams, spirals, hypomanic episodes documented clinically, poetry erupting mid-prose, 4am confessions, coercion guilt, rave recaps, gym logs, debt tracking. Not a diary. A running cognitive state monitor. The writing knows when the writer is fractured.</p>
@@ -2938,7 +2962,7 @@ one first has to trust.</p>
       </header>
 
       <div class="profile">
-        <div class="prof-col reveal" id="profile-activate" data-find data-kind="Profile" data-title="Inputs that activate">
+        <div class="prof-col" id="profile-activate" data-find data-kind="Profile" data-title="Inputs that activate">
           <p class="prof-title">INPUTS THAT ACTIVATE <a class="anchor" href="#profile-activate" aria-label="Link to Inputs that activate">#</a></p>
           <ul>
             <li>Intellectually alive conversation with real stakes</li>
@@ -2951,7 +2975,7 @@ one first has to trust.</p>
             <li>HPMC at night with the right people</li>
           </ul>
         </div>
-        <div class="prof-col reveal" id="profile-destabilise" data-accent="cold" data-find data-kind="Profile" data-title="What destabilises">
+        <div class="prof-col" id="profile-destabilise" data-accent="cold" data-find data-kind="Profile" data-title="What destabilises">
           <p class="prof-title">WHAT DESTABILISES <a class="anchor" href="#profile-destabilise" aria-label="Link to What destabilises">#</a></p>
           <ul>
             <li>Semantic inconsistency &mdash; people saying one thing, meaning another</li>
@@ -2964,7 +2988,7 @@ one first has to trust.</p>
             <li>Dependence mythology &mdash; the "chosen catalyst" illusion</li>
           </ul>
         </div>
-        <div class="prof-col reveal" id="profile-coords" data-accent="gold" data-find data-kind="Profile" data-title="Technical coordinates">
+        <div class="prof-col" id="profile-coords" data-accent="gold" data-find data-kind="Profile" data-title="Technical coordinates">
           <p class="prof-title">TECHNICAL COORDINATES <a class="anchor" href="#profile-coords" aria-label="Link to Technical coordinates">#</a></p>
           <ul>
             <li>B.Des UX/UI &mdash; Amity University Noida</li>
@@ -2993,7 +3017,7 @@ one first has to trust.</p>
         </div>
       </header>
 
-      <div class="voltage reveal">
+      <div class="voltage">
         <blockquote class="pull">
           &ldquo;Swappy toh nashe mein zyaada sahi lagein hai&rdquo;
           <footer>&mdash; because the sober baseline already appears highly activated externally. Substances dampen the outward signal, not the internal one.</footer>
@@ -3005,7 +3029,7 @@ one first has to trust.</p>
         </div>
       </div>
 
-      <div class="reactor reveal" id="reactor-band" aria-labelledby="t-reactor-band">
+      <div class="reactor" id="reactor-band" aria-labelledby="t-reactor-band">
         <p class="r-label" id="t-reactor-band">CURRENT STATE &mdash; MAY 2026</p>
         <blockquote>Earlier, the mind resembled <em>a wandering fire.</em><br>Now it increasingly resembles<br><em>a reactor learning how to build a city around itself.</em></blockquote>
         <p class="r-meta">TRANSITION: IGNITION &rarr; INFRASTRUCTURE &mdash; SUSTAINED COGNITION WITHOUT FRAGMENTATION</p>
@@ -3031,7 +3055,7 @@ one first has to trust.</p>
         </div>
       </header>
 
-      <ul class="monitor-stats reveal" aria-label="Journal telemetry">
+      <ul class="monitor-stats" aria-label="Journal telemetry">
         <li><b>237</b> dated entries</li>
         <li><b>57,957</b> words</li>
         <li><b>27 Aug 2023</b> to <b>12 May 2026</b></li>
@@ -3048,7 +3072,7 @@ one first has to trust.</p>
       </div>
 
       <div class="monitor">
-        <div class="year reveal" data-year="2023">
+        <div class="year" data-year="2023">
           <div class="year-label">2023<small>3 in export &middot; 1 quoted</small></div>
           <div class="entries">
             <div class="entry" id="log-aug-2023" data-find data-kind="Journal entry" data-title="Aug 2023 journal fragment">
@@ -3057,7 +3081,7 @@ one first has to trust.</p>
             </div>
           </div>
         </div>
-        <div class="year reveal" data-year="2025">
+        <div class="year" data-year="2025">
           <div class="year-label">2025<small>161 in export &middot; 4 quoted</small></div>
           <div class="entries">
             <div class="entry" id="log-jan-2025" data-find data-kind="Journal entry" data-title="Jan 2025 journal fragment">
@@ -3087,7 +3111,7 @@ remained like tenant squatting"</p>
             </div>
           </div>
         </div>
-        <div class="year reveal" data-year="2026">
+        <div class="year" data-year="2026">
           <div class="year-label">2026<small>63 in export &middot; 3 quoted</small></div>
           <div class="entries">
             <div class="entry" id="log-feb-2026" data-find data-kind="Journal entry" data-title="Feb 2026 journal fragment">
@@ -3126,10 +3150,10 @@ else has been taken"</p>
         </div>
       </header>
 
-      <p class="sys-intro reveal">The repositories cover semantic search and traversal, memory and telemetry, operations, a campus marketplace, and the case studies that document how they were built.</p>
+      <p class="sys-intro">The repositories cover semantic search and traversal, memory and telemetry, operations, a campus marketplace, and the case studies that document how they were built.</p>
 
       <div class="systems">
-        <div class="sys-group reveal">
+        <div class="sys-group">
           <div class="sys-mode"><span class="m-idx">01</span><h3>Recursive cognition under live conditions</h3></div>
           <div class="cards">
             <article class="card" id="r-semantic" data-find data-kind="Repository" data-title="Semantic Observatory">
@@ -3163,7 +3187,7 @@ else has been taken"</p>
           </div>
         </div>
 
-        <div class="sys-group reveal">
+        <div class="sys-group">
           <div class="sys-mode"><span class="m-idx">02</span><h3>Symbolic compression</h3></div>
           <div class="cards">
             <article class="card" id="r-mywork" data-find data-kind="Repository" data-title="The Working System">
@@ -3197,7 +3221,7 @@ else has been taken"</p>
           </div>
         </div>
 
-        <div class="sys-group reveal">
+        <div class="sys-group">
           <div class="sys-mode"><span class="m-idx">03</span><h3>Systems-thinking by default</h3></div>
           <div class="cards">
             <article class="card" id="r-s-p" data-find data-kind="Repository" data-title="Stars & Pines V2">
@@ -3230,7 +3254,7 @@ else has been taken"</p>
           </div>
         </div>
 
-        <div class="sys-group reveal">
+        <div class="sys-group">
           <div class="sys-mode"><span class="m-idx">04</span><h3>Meaning extraction engine</h3></div>
           <div class="cards">
             <article class="card" id="r-baton" data-find data-kind="Repository" data-title="Baton">
@@ -3296,7 +3320,7 @@ else has been taken"</p>
       </header>
 
       <div class="ref-grid">
-        <div class="reveal">
+        <div class="">
           <p class="sec-kicker">TERMS</p>
           <dl class="glossary">
           <div id="g-architecture" data-find data-kind="Concept" data-title="Cognitive architecture">
@@ -3346,7 +3370,7 @@ else has been taken"</p>
           </dl>
         </div>
 
-        <aside class="colophon reveal" id="build" data-find data-kind="Build" data-title="About this build (colophon)" aria-label="About this build">
+        <aside class="colophon" id="build" data-find data-kind="Build" data-title="About this build (colophon)" aria-label="About this build">
           <h3>ABOUT THIS BUILD <a class="anchor" href="#build" aria-label="Link to About this build" style="color:var(--ash)">#</a></h3>
           <dl>
             <div><dt>Version</dt><dd>COGNITION v5</dd></div>
@@ -3368,7 +3392,7 @@ else has been taken"</p>
   <!-- FINAL -->
   <section class="final" id="final" aria-labelledby="t-final">
     <div class="wrap">
-      <div class="final-text reveal">
+      <div class="final-text">
         <h2 class="sec-title" id="t-final" style="margin-bottom:26px">FINAL<br>STATE</h2>
         <p>
           The evolution is not emotional growth.<br>
@@ -3453,7 +3477,7 @@ else has been taken"</p>
     var h = document.documentElement;
     var max = h.scrollHeight - h.clientHeight;
     var p = max > 0 ? (window.scrollY / max) * 100 : 0;
-    if (progress) progress.style.width = p.toFixed(2) + '%';
+    if (progress) progress.style.transform = 'scaleX(' + (p / 100).toFixed(4) + ')';
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
@@ -3470,6 +3494,15 @@ else has been taken"</p>
       });
     }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
     revealEls.forEach(function(el){ revealIO.observe(el); });
+  }
+
+  /* ---------- ticker pause ---------- */
+  var tickerEl = document.querySelector('.ticker');
+  if (tickerEl && 'IntersectionObserver' in window) {
+    var tickerIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ tickerEl.classList.toggle('is-paused', !e.isIntersecting); });
+    }, { threshold: 0 });
+    tickerIO.observe(tickerEl);
   }
 
   /* ---------- nav active section ---------- */
@@ -3877,10 +3910,10 @@ else has been taken"</p>
       var DISP_SANS = 'Bahnschrift, "DIN Alternate", "Arial Narrow", sans-serif';
       var dispRaf = null, dispLast = 0, dispTime = 0;
       var dispPaused = false, dispLabelsOn = true;
-      var dispRot = 0, dispRotVel = 0, dispTilt = 0, dispZoom = 1, dispSpeedMul = 1;
+      var dispRot = 0, dispRotVel = 0, dispTilt = 0, dispZoom = 1, dispZoomTarget = 1, dispSpeedMul = 1;
       var dispFocus = -1, dispFocusAmt = 0;
       var dispNodes = [], dispDecor = [], dispClusters = [], dispPulses = [], dispStars = [], dispLinks = [];
-      var dispHover = null, dispLastFocus = null;
+      var dispHover = null, dispTitleHover = -1, dispLastFocus = null;
       var dispPointer = { x: -9999, y: -9999, active: false, down: false, moved: false, lastX: 0, lastY: 0 };
 
       function dispRnd(seed){
@@ -4019,9 +4052,9 @@ else has been taken"</p>
         });
       }
       function dispStepClusters(dt){
-        var ease = reduce ? 1 : 1 - Math.pow(0.0015, dt / 650);
+        var ease = reduce ? 1 : 1 - Math.pow(0.0015, dt / 450);
         var fTarget = dispFocus >= 0 ? 1 : 0;
-        dispFocusAmt += (fTarget - dispFocusAmt) * (reduce ? 1 : 1 - Math.pow(0.0015, dt / 520));
+        dispFocusAmt += (fTarget - dispFocusAmt) * (reduce ? 1 : 1 - Math.pow(0.0015, dt / 450));
         if (Math.abs(fTarget - dispFocusAmt) < 0.002) dispFocusAmt = fTarget;
         for (var ci = 0; ci < dispClusters.length; ci++) {
           var cl = dispClusters[ci];
@@ -4120,7 +4153,7 @@ else has been taken"</p>
         });
         dctx.restore();
       }
-      function dispDrawClusterTitle(cl, c, t){
+      function dispDrawClusterTitle(cl, c, t, ci){
         var small = dispIsSmall();
         var titleSize = small ? 16 : 25;
         var subSize = small ? 8.5 : 9.5;
@@ -4143,15 +4176,16 @@ else has been taken"</p>
         dctx.textAlign = 'left'; dctx.textBaseline = 'middle';
         dctx.font = '700 ' + titleSize + 'px ' + DISP_SANS;
         if (dctx.letterSpacing !== undefined) dctx.letterSpacing = (small ? '1.2px' : '2.2px');
-        dctx.fillStyle = 'rgba(240,235,227,0.94)';
+        var hot = dispTitleHover === ci;
+        dctx.fillStyle = hot ? 'rgba(255,252,247,1)' : 'rgba(240,235,227,0.94)';
         dctx.fillText(cl.label, left, y);
         dctx.font = '600 ' + subSize + 'px ' + DISP_MONO;
         if (dctx.letterSpacing !== undefined) dctx.letterSpacing = '1px';
         dctx.fillStyle = 'rgba(' + cl.palette + ',1)';
         dctx.fillText(sub, left + nw + gap, y + 1);
         if (dctx.letterSpacing !== undefined) dctx.letterSpacing = '0px';
-        dctx.strokeStyle = 'rgba(' + cl.palette + ',0.55)';
-        dctx.lineWidth = 1;
+        dctx.strokeStyle = 'rgba(' + cl.palette + ',' + (hot ? '0.95' : '0.55') + ')';
+        dctx.lineWidth = hot ? 1.5 : 1;
         dctx.beginPath(); dctx.moveTo(left, y + titleSize * 0.62 + 3); dctx.lineTo(left + Math.min(46, total), y + titleSize * 0.62 + 3); dctx.stroke();
         dctx.restore();
         cl.titleBox = { x: left - 8, y: y - titleSize * 0.7, w: total + 16, h: titleSize * 1.4 + 8 };
@@ -4239,7 +4273,7 @@ else has been taken"</p>
 
           dctx.save();
           dctx.globalAlpha = vis;
-          dispDrawClusterTitle(cl, c, t);
+          dispDrawClusterTitle(cl, c, t, ci);
           dctx.restore();
 
           var drawNodes = [];
@@ -4422,7 +4456,7 @@ else has been taken"</p>
         return list;
       }
       function resetDisplay(){
-        dispRot = 0; dispRotVel = 0; dispTilt = 0; dispZoom = 1; dispTime = 0; dispPulses = []; dispHover = null;
+        dispRot = 0; dispRotVel = 0; dispTilt = 0; dispZoom = 1; dispZoomTarget = 1; dispTime = 0; dispPulses = []; dispHover = null; dispTitleHover = -1;
         dispPaused = reduce; dispSpeedMul = 1; dispLabelsOn = true; dispFocus = -1;
         if (dispSpeed) dispSpeed.value = '100';
         if (dispLabelsBtn) dispLabelsBtn.setAttribute('aria-pressed', 'true');
@@ -4443,12 +4477,18 @@ else has been taken"</p>
           if (Math.abs(dispRotVel) < 0.00008) dispRotVel = 0;
         }
         dispStepClusters(dt);
+        if (reduce) { dispZoom = dispZoomTarget; }
+        else {
+          dispZoom += (dispZoomTarget - dispZoom) * (1 - Math.pow(0.001, dt / 180));
+          if (Math.abs(dispZoomTarget - dispZoom) < 0.0005) dispZoom = dispZoomTarget;
+        }
         if (dispPointer.active) {
           dispHover = dispFindHover(dispPointer.x, dispPointer.y);
+          dispTitleHover = dispHover ? -1 : dispFindTitle(dispPointer.x, dispPointer.y);
           dispUpdateTip();
-          dispCanvas.style.cursor = dispHover ? 'pointer' : (dispPointer.down ? 'grabbing' : (dispFindTitle(dispPointer.x, dispPointer.y) >= 0 ? 'pointer' : 'grab'));
-        } else if (dispHover) {
-          dispHover = null; dispUpdateTip();
+          dispCanvas.style.cursor = dispHover ? 'pointer' : (dispPointer.down ? 'grabbing' : (dispTitleHover >= 0 ? 'pointer' : 'grab'));
+        } else if (dispHover || dispTitleHover >= 0) {
+          dispHover = null; dispTitleHover = -1; dispUpdateTip();
         }
         dispDraw(dispTime, dt, now);
         dispRaf = requestAnimationFrame(dispLoop);
@@ -4461,8 +4501,8 @@ else has been taken"</p>
         disp.hidden = false;
         document.body.classList.add('display-open');
         dispPaused = reduce;
-        dispTime = 0; dispRot = 0; dispRotVel = 0; dispTilt = 0; dispZoom = 1; dispSpeedMul = 1;
-        dispPulses = []; dispHover = null; dispLabelsOn = true;
+        dispTime = 0; dispRot = 0; dispRotVel = 0; dispTilt = 0; dispZoom = 1; dispZoomTarget = 1; dispSpeedMul = 1;
+        dispPulses = []; dispHover = null; dispTitleHover = -1; dispLabelsOn = true;
         dispFocus = -1; dispFocusAmt = 0; updateFocusButtons();
         dispPointer.active = false; dispPointer.down = false; dispPointer.moved = false;
         if (dispSpeed) dispSpeed.value = '100';
@@ -4482,7 +4522,7 @@ else has been taken"</p>
         disp.hidden = true;
         document.body.classList.remove('display-open');
         if (dispTip) dispTip.hidden = true;
-        dispPointer.active = false; dispPointer.down = false;
+        dispPointer.active = false; dispPointer.down = false; dispHover = null; dispTitleHover = -1;
         if (dispLastFocus && dispLastFocus.focus) { try { dispLastFocus.focus(); } catch (e) {} }
         if (!fieldPaused) startField();
       }
@@ -4538,10 +4578,11 @@ else has been taken"</p>
           }
         }
       });
-      dispCanvas.addEventListener('pointerleave', function(){ dispPointer.active = false; dispHover = null; dispUpdateTip(); });
+      dispCanvas.addEventListener('pointerleave', function(){ dispPointer.active = false; dispHover = null; dispTitleHover = -1; dispUpdateTip(); });
       dispCanvas.addEventListener('wheel', function(e){
         e.preventDefault();
-        dispZoom = Math.max(0.55, Math.min(1.9, dispZoom * (e.deltaY < 0 ? 1.08 : 0.93)));
+        dispZoomTarget = Math.max(0.55, Math.min(1.9, dispZoomTarget * (e.deltaY < 0 ? 1.08 : 0.93)));
+        if (reduce) dispZoom = dispZoomTarget;
       }, { passive: false });
       window.addEventListener('resize', function(){ if (dispOpen) dispResize(); });
       document.addEventListener('keydown', function(e){
@@ -4589,6 +4630,37 @@ else has been taken"</p>
     var r = el.closest('.reveal'); if (r) r.classList.add('in');
     if (el.classList && el.classList.contains('reveal')) el.classList.add('in');
   }
+  var FLASH_MS = 900;
+  function flashTarget(el){
+    if (el.__flashAnim) { try { el.__flashAnim.cancel(); } catch (e) {} el.__flashAnim = null; }
+    if (el.__flashRing && el.__flashRing.parentNode) el.__flashRing.parentNode.removeChild(el.__flashRing);
+    if (el.__flashTimer) { window.clearTimeout(el.__flashTimer); el.__flashTimer = null; }
+    if (getComputedStyle(el).position === 'static') el.classList.add('flash-host');
+    var ring = document.createElement('span');
+    ring.className = 'flash-ring';
+    ring.setAttribute('aria-hidden', 'true');
+    el.appendChild(ring);
+    el.__flashRing = ring;
+    var anim = null;
+    var cleanup = function(){
+      if (ring.parentNode) ring.parentNode.removeChild(ring);
+      if (el.__flashRing === ring) el.__flashRing = null;
+      if (anim && el.__flashAnim === anim) el.__flashAnim = null;
+    };
+    if (reduce || !ring.animate) {
+      ring.style.opacity = '1';
+      el.__flashTimer = window.setTimeout(cleanup, FLASH_MS);
+    } else {
+      anim = ring.animate([
+        { opacity: 0, offset: 0 },
+        { opacity: 1, offset: 0.14 },
+        { opacity: 0, offset: 1 }
+      ], { duration: FLASH_MS, easing: 'cubic-bezier(0.23,1,0.32,1)' });
+      el.__flashAnim = anim;
+      anim.onfinish = cleanup;
+      anim.oncancel = cleanup;
+    }
+  }
   function openTarget(id, opts){
     if (!id) return false;
     var el = document.getElementById(id);
@@ -4606,12 +4678,12 @@ else has been taken"</p>
       try { history.replaceState(null, '', '#' + id); } catch (e) { try { location.hash = id; } catch (e2) {} }
     }
     if (!opts || opts.scroll !== false) {
-      if (el.scrollIntoView) el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      if (el.scrollIntoView) {
+        try { el.scrollIntoView({ behavior: 'instant', block: 'start' }); }
+        catch (e) { el.scrollIntoView({ behavior: 'auto', block: 'start' }); }
+      }
     }
-    el.classList.remove('flash');
-    void el.offsetWidth;
-    el.classList.add('flash');
-    window.setTimeout(function(){ el.classList.remove('flash'); }, 1700);
+    flashTarget(el);
     return true;
   }
   window.__cognitionOpen = openTarget;
