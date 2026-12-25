@@ -414,6 +414,66 @@
   .colophon dt{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--ash);padding-top:2px}
   .colophon dd{margin:0;font-family:var(--mono);font-size:10px;line-height:1.7;color:var(--ghost)}
 
+
+  /* full poem archive */
+  details.poem-item{display:block;border-bottom:1px solid var(--line);background:rgba(10,10,18,.32)}
+  details.poem-item[hidden]{display:none}
+  details.poem-item summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:5px 14px;align-items:baseline;padding:15px 14px}
+  details.poem-item summary::-webkit-details-marker{display:none}
+  details.poem-item summary:hover{background:rgba(255,255,255,.03)}
+  details.poem-item summary:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+  .poem-list{border-top:1px solid var(--line)}
+  .poem-sum .n{font-family:var(--mono);font-size:10px;color:var(--gold);letter-spacing:.08em}
+  .poem-sum .p-title{font-family:var(--sans);font-weight:600;font-stretch:condensed;text-transform:uppercase;font-size:clamp(19px,2.05vw,25px);line-height:1.08;color:var(--light);letter-spacing:.01em}
+  .poem-sum .p-meta{grid-column:2;font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--ash);line-height:1.7}
+  .poem-sum .p-meta b{color:var(--ice);font-weight:400}
+  .poem-sum .p-more{grid-row:1 / span 2;grid-column:3;align-self:center;font-family:var(--mono);font-size:9px;letter-spacing:.11em;text-transform:uppercase;color:var(--gold);border:1px solid var(--line);padding:5px 8px;white-space:nowrap}
+  .poem-sum .p-more::before{content:"Read"}
+  details.poem-item[open] .p-more{color:var(--flame);border-color:var(--flame)}
+  details.poem-item[open] .p-more::before{content:"Close"}
+  .poem-body{padding:4px 16px 24px 74px;max-width:1040px}
+  .poem-body .poem-text{margin:4px 0 16px;font-size:17px;line-height:1.72;max-width:68ch;white-space:pre-line;color:var(--ghost)}
+  .poem-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding-top:12px;border-top:1px solid var(--line);font-family:var(--mono);font-size:9px;letter-spacing:.09em;text-transform:uppercase;color:var(--ash)}
+  .poem-foot a{color:var(--ice);text-decoration-color:var(--smoke);text-underline-offset:3px}
+  .poem-foot a:hover{color:var(--light)}
+  .poem-foot .tag{border:1px solid var(--line);padding:4px 7px;color:var(--ghost)}
+  .poem-foot .src{margin-left:auto}
+
+  /* visual timeline */
+  .tl-phases{margin:0 0 clamp(30px,4.4vw,48px);overflow-x:auto;padding-bottom:8px;scrollbar-width:thin}
+  .tl-nodes{list-style:none;margin:0;padding:0 0 6px;display:grid;grid-template-columns:repeat(6,minmax(176px,1fr));position:relative;min-width:1020px}
+  .tl-nodes::before{content:"";position:absolute;left:0;right:0;top:21px;height:1px;background:linear-gradient(90deg,var(--flame),var(--gold) 36%,var(--ice) 66%,var(--reactor-glow));opacity:.75}
+  .tl-node{position:relative;padding:0 14px}
+  .tl-node:first-child{padding-left:2px}
+  .tl-node a{display:flex;flex-direction:column;height:100%;text-decoration:none;padding:0 2px 8px}
+  .tl-dot{position:relative;z-index:1;width:44px;height:44px;border-radius:50%;border:1px solid var(--line-strong);background:var(--void);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:10px;color:var(--gold);margin-bottom:13px;transition:border-color .15s ease,background .15s ease}
+  .tl-node a:hover .tl-dot,.tl-node a:focus-visible .tl-dot{border-color:var(--flame);background:rgba(232,93,26,.16);color:var(--light)}
+  .tl-name{font-family:var(--sans);font-weight:700;font-stretch:condensed;text-transform:uppercase;font-size:27px;line-height:1;color:var(--light)}
+  .tl-phase{margin:6px 0 8px;font-family:var(--mono);font-size:9px;line-height:1.5;letter-spacing:.1em;text-transform:uppercase;color:var(--flame)}
+  .tl-quote{margin:0 0 12px;font-style:italic;font-size:14px;line-height:1.5;color:var(--ghost)}
+  .tl-open{margin-top:auto;font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--ice)}
+  .tl-data{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(22px,3.8vw,48px);align-items:start}
+  .tl-sub{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin:0 0 16px;padding-bottom:9px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--ice)}
+  .tl-sub span{color:var(--gold);font-weight:400;white-space:nowrap}
+  .bars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:end;height:236px;padding:0 2px}
+  .bar-col{display:grid;grid-template-rows:auto 1fr auto;gap:7px;justify-items:center;height:100%}
+  .bar-val{font-family:var(--sans);font-weight:700;font-stretch:condensed;font-size:24px;color:var(--light);line-height:1}
+  .bar-track{width:100%;max-width:64px;height:100%;display:flex;align-items:flex-end;border-bottom:1px solid var(--line)}
+  .bar-fill{display:block;width:100%;height:var(--h);min-height:3px;background:linear-gradient(180deg,var(--flame),rgba(200,65,10,.28));border:1px solid rgba(232,93,26,.5);border-bottom:0}
+  .bar-col:nth-child(3) .bar-fill{background:linear-gradient(180deg,var(--gold),rgba(196,168,90,.22));border-color:rgba(196,168,90,.55)}
+  .bar-col:nth-child(4) .bar-fill{background:linear-gradient(180deg,var(--ice),rgba(110,179,212,.2));border-color:rgba(110,179,212,.5)}
+  .bar-year{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--ash)}
+  .tl-note{margin:14px 0 0;font-family:var(--mono);font-size:9.5px;line-height:1.75;color:var(--ash)}
+  .tl-milestones{list-style:none;margin:0 0 0 5px;padding:0 0 0 22px;border-left:1px solid var(--line)}
+  .tl-milestones li{position:relative;display:grid;grid-template-columns:128px minmax(0,1fr);gap:14px;padding:0 0 18px}
+  .tl-milestones li::before{content:"";position:absolute;left:-26px;top:5px;width:7px;height:7px;border-radius:50%;background:var(--flame);box-shadow:0 0 0 3px var(--void)}
+  .tl-milestones li:last-child{padding-bottom:0}
+  .tl-date{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);padding-top:3px;line-height:1.6}
+  .tl-milestones b{display:block;margin:0 0 4px;font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:var(--light)}
+  .tl-milestones p{margin:0;font-size:14.5px;line-height:1.6;color:var(--ghost)}
+  .tl-milestones a{color:var(--ice);text-decoration-color:var(--smoke);text-underline-offset:3px}
+  .tl-milestones a:hover{color:var(--light)}
+
   /* reveal */
   .js .reveal{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
   .js .reveal.in{opacity:1;transform:none}
@@ -485,6 +545,23 @@
     .glossary > div{grid-template-columns:1fr;gap:4px}
     .colophon dl div{grid-template-columns:92px 1fr}
   }
+  @media (max-width:980px){
+    .tl-data{grid-template-columns:1fr}
+    .poem-body{padding-left:60px}
+  }
+  @media (max-width:760px){
+    .tl-nodes{min-width:0;grid-template-columns:1fr;gap:22px;padding-bottom:0}
+    .tl-nodes::before{left:21px;right:auto;top:0;bottom:0;width:1px;height:auto;background:linear-gradient(180deg,var(--flame),var(--gold) 36%,var(--ice) 66%,var(--reactor-glow))}
+    .tl-node,.tl-node:first-child{padding:0}
+    .tl-node a{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:14px;align-items:start}
+    .tl-dot{grid-row:1 / span 5;margin-bottom:0}
+    .tl-name{grid-column:2}
+    .tl-phase,.tl-quote,.tl-open{grid-column:2}
+    .tl-milestones li{grid-template-columns:1fr;gap:4px}
+    .poem-sum{grid-template-columns:32px minmax(0,1fr) auto;gap:4px 10px;padding:13px 8px}
+    .poem-body{padding:2px 10px 20px 50px}
+    .poem-foot .src{margin-left:0}
+  }
   @media print{
     .bar,.ticker,.skip,#reactor,.rel-nav,.filters,.progress{display:none !important}
     body{background:#fff;color:#111}
@@ -506,6 +583,7 @@
       <li><a href="#index">Index</a></li>
       <li><a href="#architecture">Architecture</a></li>
       <li><a href="#relations">Relations</a></li>
+      <li><a href="#timeline">Timeline</a></li>
       <li><a href="#archive">Archive</a></li>
       <li><a href="#signals">Signals</a></li>
       <li><a href="#profile">Profile</a></li>
@@ -549,7 +627,7 @@
           <div><dt>Words logged</dt><dd>57,957</dd></div>
           <div><dt>Span</dt><dd>2023 <small>to</small> 2026</dd></div>
           <div><dt>Peak year</dt><dd>2025 <small>161 entries</small></dd></div>
-          <div><dt>Poems shown</dt><dd>6 <small>selected</small></dd></div>
+          <div><dt>Poem texts</dt><dd>30 <small>full</small></dd></div>
           <div><dt>Public systems</dt><dd>9 <small>repositories</small></dd></div>
         </dl>
         <p class="tele-note">Counted from the archive journal export (237 dated rows, 27 Aug 2023 to 12 May 2026) and the public repositories linked below. The percentages in earlier builds were a presentational device.</p>
@@ -572,7 +650,7 @@
         <div>
           <p class="sec-kicker">ATLAS INDEX</p>
           <h2 class="sec-title" id="t-index">FIND<br>ANYTHING</h2>
-          <p class="sec-lede">Every entry in v5 with a direct link. Press / or Ctrl+K to search the full text of people, poems, signals, journal fragments, systems and concepts, or jump straight from the groups below.</p>
+          <p class="sec-lede">Every entry in v5 with a direct link: 30 full poems, 8 people, 4 signals, 8 journal fragments, 9 systems, 11 concepts, a visual timeline and the build notes. Press / or Ctrl+K to search the full text, or jump straight from the groups below.</p>
         </div>
       </header>
 
@@ -590,15 +668,39 @@
             <li><a href="#panel-toxic-ananya">Toxic Ananya</a></li>
           </ul>
         </div>
-        <div class="atlas-col reveal">
-          <h3>Poems <b>6</b></h3>
+        <div class="atlas-col wide reveal">
+          <h3>Poems <b>30 full texts</b></h3>
           <ul>
-            <li><a href="#poem-01">Fallacy of Belief in a System</a></li>
-            <li><a href="#poem-02">Afsanay</a></li>
-            <li><a href="#poem-03">Warrior in a Garden</a></li>
-            <li><a href="#poem-04">Kagaz</a></li>
-            <li><a href="#poem-05">The Observer Poem</a></li>
-            <li><a href="#poem-06">Dawn / Fire Series</a></li>
+            <li><a href="#poem-01">Kagaz</a></li>
+            <li><a href="#poem-02">[Untitled — scurrying for memories]</a></li>
+            <li><a href="#poem-03">(A Child)</a></li>
+            <li><a href="#poem-04">Guneet</a></li>
+            <li><a href="#poem-05">Perseus</a></li>
+            <li><a href="#poem-06">Chidiya Ghar</a></li>
+            <li><a href="#poem-07">Neev</a></li>
+            <li><a href="#poem-08">Raat Akeli Nahi Hoti</a></li>
+            <li><a href="#poem-09">Jalti Kalam</a></li>
+            <li><a href="#poem-10">Faisla</a></li>
+            <li><a href="#poem-11">Janam</a></li>
+            <li><a href="#poem-12">Maut ka Mela</a></li>
+            <li><a href="#poem-13">Afsanay</a></li>
+            <li><a href="#poem-14">Rukega</a></li>
+            <li><a href="#poem-15">Timbuktoo</a></li>
+            <li><a href="#poem-16">Warrior in a Garden</a></li>
+            <li><a href="#poem-17">Epilogue</a></li>
+            <li><a href="#poem-18">Khidki</a></li>
+            <li><a href="#poem-19">[Untitled — bekhayali]</a></li>
+            <li><a href="#poem-20">[Untitled — mechanical kaam]</a></li>
+            <li><a href="#poem-21">[Untitled — loneliness at night]</a></li>
+            <li><a href="#poem-22">[Untitled — on the mountain of sins]</a></li>
+            <li><a href="#poem-23">[Untitled — I cannot cry]</a></li>
+            <li><a href="#poem-24">The Pond of Sorrows</a></li>
+            <li><a href="#poem-25">Fallacy of Belief in a System</a></li>
+            <li><a href="#poem-26">The Observer Poem</a></li>
+            <li><a href="#poem-27">Dawn / Fire Series</a></li>
+            <li><a href="#poem-28">The Observer, The Nation, The Laws</a></li>
+            <li><a href="#poem-29">Maut ka Mela (stage text)</a></li>
+            <li><a href="#poem-30">I — VII (a poem in seven parts)</a></li>
           </ul>
         </div>
         <div class="atlas-col reveal">
@@ -624,20 +726,6 @@
           </ul>
         </div>
         <div class="atlas-col reveal">
-          <h3>Systems <b>9</b></h3>
-          <ul>
-            <li><a href="#r-semantic">Semantic Observatory</a></li>
-            <li><a href="#r-projskep">ProjSkep</a></li>
-            <li><a href="#r-mywork">The Working System</a></li>
-            <li><a href="#r-case-studies">Case Studies</a></li>
-            <li><a href="#r-s-p">Stars &amp; Pines V2</a></li>
-            <li><a href="#r-amity">Amity WorkGraph</a></li>
-            <li><a href="#r-baton">Baton</a></li>
-            <li><a href="#r-lifeos">LifeOS WebUI</a></li>
-            <li><a href="#r-nid">NID Portfolio Observatory</a></li>
-          </ul>
-        </div>
-        <div class="atlas-col reveal">
           <h3>Concepts <b>11</b></h3>
           <ul>
             <li><a href="#g-architecture">Cognitive architecture</a></li>
@@ -653,19 +741,34 @@
             <li><a href="#g-monitor">Running state monitor</a></li>
           </ul>
         </div>
+        <div class="atlas-col reveal">
+          <h3>Systems <b>9</b></h3>
+          <ul>
+            <li><a href="#r-semantic">Semantic Observatory</a></li>
+            <li><a href="#r-projskep">ProjSkep</a></li>
+            <li><a href="#r-mywork">The Working System</a></li>
+            <li><a href="#r-case-studies">Case Studies</a></li>
+            <li><a href="#r-s-p">Stars &amp; Pines V2</a></li>
+            <li><a href="#r-amity">Amity WorkGraph</a></li>
+            <li><a href="#r-baton">Baton</a></li>
+            <li><a href="#r-lifeos">LifeOS WebUI</a></li>
+            <li><a href="#r-nid">NID Portfolio Observatory</a></li>
+          </ul>
+        </div>
         <div class="atlas-col wide reveal">
-          <h3>Sections <b>12</b></h3>
+          <h3>Sections <b>13</b></h3>
           <ul>
             <li><a href="#index">Find anything</a></li>
             <li><a href="#architecture">01 Architecture</a></li>
             <li><a href="#relations">02 Relations</a></li>
-            <li><a href="#archive">03 Compression archive</a></li>
-            <li><a href="#signals">04 Signals</a></li>
-            <li><a href="#profile">05 Profile</a></li>
-            <li><a href="#voltage">06 Voltage theory</a></li>
-            <li><a href="#monitor">07 State monitor</a></li>
-            <li><a href="#systems">08 Systems</a></li>
-            <li><a href="#reference">09 Reference</a></li>
+            <li><a href="#timeline">03 Timeline</a></li>
+            <li><a href="#archive">04 Compression archive</a></li>
+            <li><a href="#signals">05 Signals</a></li>
+            <li><a href="#profile">06 Profile</a></li>
+            <li><a href="#voltage">07 Voltage theory</a></li>
+            <li><a href="#monitor">08 State monitor</a></li>
+            <li><a href="#systems">09 Systems</a></li>
+            <li><a href="#reference">10 Reference</a></li>
             <li><a href="#final">Final state</a></li>
             <li><a href="#top">Top</a></li>
           </ul>
@@ -936,89 +1039,1370 @@
     </div>
   </section>
 
-  <!-- 03 COMPRESSION ARCHIVE -->
-  <section class="sec" id="archive" aria-labelledby="t-archive">
+  <!-- 03 TIMELINE -->
+  <section class="sec" id="timeline" aria-labelledby="t-timeline">
     <div class="wrap">
       <header class="sec-head reveal">
-        <div class="sec-num">03 / COMPRESSION</div>
+        <div class="sec-num">03 / TIMELINE</div>
         <div>
-          <p class="sec-kicker">SELECTED CORPUS &middot; 238 ENTRIES</p>
-          <h2 class="sec-title" id="t-archive">THE COMPRESSION<br>ARCHIVE</h2>
-          <p class="sec-lede">Six selected poems from the corpus, in English, Hindi, Urdu and their overlaps. Filter by language to see which packets share a tongue.</p>
+          <p class="sec-kicker">PHASES &amp; DATES &middot; TWO TRACKS</p>
+          <h2 class="sec-title" id="t-timeline">THE<br>TIMELINE</h2>
+          <p class="sec-lede">First the relational phases in the order the document records them; then the dated record behind the corpus. Each phase node opens its full entry in Relations. The dated track uses only dates found in the journal export, poems and repositories.</p>
         </div>
       </header>
 
-      <div class="filters reveal" role="group" aria-label="Filter poems by language">
-        <button class="chip" type="button" data-filter="all" aria-pressed="true">All<b>6</b></button>
-        <button class="chip" type="button" data-filter="english" aria-pressed="false">English<b>3</b></button>
-        <button class="chip" type="button" data-filter="hindi" aria-pressed="false">Hindi<b>3</b></button>
-        <button class="chip" type="button" data-filter="urdu" aria-pressed="false">Urdu<b>1</b></button>
-        <button class="chip" type="button" data-filter="multilingual" aria-pressed="false">Multilingual<b>1</b></button>
+      <div class="tl-phases reveal" aria-label="Relational phases in order">
+        <ol class="tl-nodes">
+          <li class="tl-node"><a href="#panel-muskan"><span class="tl-dot">01</span><span class="tl-name">Muskan</span><span class="tl-phase">The rave &middot; inflection point zero</span><span class="tl-quote">"Cognitive states can merge into one experiential field"</span><span class="tl-open">Open entry &rarr;</span></a></li>
+          <li class="tl-node"><a href="#panel-khushi"><span class="tl-dot">02</span><span class="tl-name">Khushi</span><span class="tl-phase">Persistence phase</span><span class="tl-quote">"States can persist across absence"</span><span class="tl-open">Open entry &rarr;</span></a></li>
+          <li class="tl-node"><a href="#panel-mehek"><span class="tl-dot">03</span><span class="tl-name">Mehek</span><span class="tl-phase">Interoperability phase</span><span class="tl-quote">"States can communicate without collapsing"</span><span class="tl-open">Open entry &rarr;</span></a></li>
+          <li class="tl-node"><a href="#panel-rishika"><span class="tl-dot">04</span><span class="tl-name">Rishika</span><span class="tl-phase">Live thinking phase + fracture</span><span class="tl-quote">"Unfinished cognition can be shared safely &mdash; until the framing breaks"</span><span class="tl-open">Open entry &rarr;</span></a></li>
+          <li class="tl-node"><a href="#panel-abhiram"><span class="tl-dot">05</span><span class="tl-name">Abhiram</span><span class="tl-phase">Co-generative cognition phase</span><span class="tl-quote">"Recursive cognitive escalation is possible with humans, not just AI"</span><span class="tl-open">Open entry &rarr;</span></a></li>
+          <li class="tl-node"><a href="#panel-niharika"><span class="tl-dot">06</span><span class="tl-name">Niharika</span><span class="tl-phase">Stable infrastructure phase &middot; present</span><span class="tl-quote">"Escalation and stability can coexist"</span><span class="tl-open">Open entry &rarr;</span></a></li>
+        </ol>
       </div>
-      <p class="filter-status" id="filterStatus" aria-live="polite">Showing 6 of 6 poems</p>
 
-      <div class="poems" id="poems">
-        <article class="poem reveal" id="poem-01" data-lang="english hindi" data-find data-kind="Poem" data-title="Fallacy of Belief in a System">
-          <div class="poem-top"><span class="n">01 <a class="anchor" href="#poem-01" aria-label="Link to poem 01">#</a></span><span class="lang">ENGLISH / HINDI</span></div>
-          <h3>FALLACY OF BELIEF IN A SYSTEM</h3>
-          <p class="poem-text">So deeply entrenched lies patriarchy
-The participants and the victims
-Both realise the gravity
-But are conspiratorious at most
-They lie and cheat
-Using the tools of the ones they oppose</p>
-          <p class="src-meta">6 lines &middot; 31 words</p>
-          <p class="poem-date">APR 2026 &mdash; PSYTRANCE ARRANGEMENT IN PROGRESS</p>
-        </article>
+      <div class="tl-data">
+        <div class="tl-chart reveal">
+          <h3 class="tl-sub">JOURNAL ENTRIES BY YEAR <span>237 dated rows</span></h3>
+          <div class="bars" role="img" aria-label="Bar chart of journal entries by year: 2023 has 3, 2024 has 10, 2025 has 161, 2026 has 63.">
+            <div class="bar-col"><span class="bar-val">3</span><div class="bar-track"><span class="bar-fill" style="--h:1.9%"></span></div><span class="bar-year">2023</span></div>
+            <div class="bar-col"><span class="bar-val">10</span><div class="bar-track"><span class="bar-fill" style="--h:6.2%"></span></div><span class="bar-year">2024</span></div>
+            <div class="bar-col"><span class="bar-val">161</span><div class="bar-track"><span class="bar-fill" style="--h:100%"></span></div><span class="bar-year">2025</span></div>
+            <div class="bar-col"><span class="bar-val">63</span><div class="bar-track"><span class="bar-fill" style="--h:39.1%"></span></div><span class="bar-year">2026</span></div>
+          </div>
+          <p class="tl-note">Bar heights are proportional to the 2025 peak of 161 entries. Counted from the journal export (entries.csv, 27 Aug 2023 to 12 May 2026). Of the 237 entries, 4 carry images.</p>
+        </div>
 
-        <article class="poem reveal" id="poem-02" data-lang="hindi urdu" data-find data-kind="Poem" data-title="Afsanay">
-          <div class="poem-top"><span class="n">02 <a class="anchor" href="#poem-02" aria-label="Link to poem 02">#</a></span><span class="lang">HINDI / URDU</span></div>
-          <h3>AFSANAY</h3>
-          <p class="poem-text">baitha hai tu iss jahan mei
+        <ol class="tl-milestones reveal">
+          <li><span class="tl-date">27 Aug 2023</span><div><b>Journal export begins</b><p>First of the 237 dated rows; 3 entries fall in 2023. <a href="#monitor">See the state monitor &rarr;</a></p></div></li>
+          <li><span class="tl-date">18 Apr 2025</span><div><b>Earliest collected poems</b><p><a href="#poem-01">Kagaz</a> (Apr 2025) and <a href="#poem-02">scurrying for memories</a> (18 April 2025).</p></div></li>
+          <li><span class="tl-date">4 &ndash; 30 Jun 2025</span><div><b>The June compression</b><p>14 poems dated June 2025, from Guneet and Perseus on 4 June to Afsanay, Rukega, Timbuktoo, Warrior in a Garden and Epilogue on 30 June. <a href="#archive">Open the archive &rarr;</a></p></div></li>
+          <li><span class="tl-date">11 Jul 2025</span><div><b>Khidki</b><p>The longest poem in the collection: 100 lines and 552 words. <a href="#poem-18">Read Khidki &rarr;</a></p></div></li>
+          <li><span class="tl-date">18 &ndash; 25 Oct 2025</span><div><b>The October cluster</b><p>Four poems: loneliness at night (18 Oct), on the mountain of sins, I cannot cry and The Pond of Sorrows (25 Oct). <a href="#poem-21">Start with 21 &rarr;</a></p></div></li>
+          <li><span class="tl-date">23 Feb &ndash; 7 Mar 2026</span><div><b>The tension and the pause</b><p>The brand architecture message is dated 23 Feb 2026 and the pause message 7 March, 8:13am. <a href="#s-tension">Tension</a> &middot; <a href="#s-pause">Pause</a></p></div></li>
+          <li><span class="tl-date">Apr 2026</span><div><b>Fallacy of Belief in a System</b><p>Six lines, noted in the archive as a psytrance arrangement in progress. <a href="#poem-25">Read it &rarr;</a></p></div></li>
+          <li><span class="tl-date">May 2026</span><div><b>Observer poem, Dawn / Fire, document compiled</b><p>The Observer Poem and Dawn / Fire Series; the document is compiled on 12 May 2026. <a href="#poem-26">Observer poem &rarr;</a> &middot; <a href="#final">Final state &rarr;</a></p></div></li>
+          <li><span class="tl-date">25 Dec 2026</span><div><b>COGNITION v5</b><p>Built from the journal export, the poem corpus and nine public repositories; hosted in PHONEDATA. <a href="#build">Build notes &rarr;</a></p></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 COMPRESSION ARCHIVE -->
+  <section class="sec" id="archive" aria-labelledby="t-archive">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <div class="sec-num">04 / COMPRESSION</div>
+        <div>
+          <p class="sec-kicker">FULL CORPUS &middot; 30 POEM TEXTS</p>
+          <h2 class="sec-title" id="t-archive">THE COMPRESSION<br>ARCHIVE</h2>
+          <p class="sec-lede">The complete poetry archive found in the phone dump and repositories: 23 poems from Collected Poems, 4 later single-file poems, an expanded stage text, a dataset poem and the seven-part I &mdash; VII. All 30 texts are here in full, filterable by language and searchable word for word. Open a card to read it, or expand all.</p>
+        </div>
+      </header>
+
+      <ul class="monitor-stats reveal" aria-label="Poetry counts">
+        <li><b>30</b> poem texts</li>
+        <li><b>1,207</b> lines</li>
+        <li><b>5,556</b> words</li>
+        <li><b>14</b> match English</li>
+        <li><b>16</b> match Hindi</li>
+        <li><b>13</b> match Urdu</li>
+        <li><b>1</b> multilingual</li>
+      </ul>
+
+      <div class="filters reveal" role="group" aria-label="Filter poems by language">
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">All<b>30</b></button>
+        <button class="chip" type="button" data-filter="english" aria-pressed="false">English<b>14</b></button>
+        <button class="chip" type="button" data-filter="hindi" aria-pressed="false">Hindi<b>16</b></button>
+        <button class="chip" type="button" data-filter="urdu" aria-pressed="false">Urdu<b>13</b></button>
+        <button class="chip" type="button" data-filter="multilingual" aria-pressed="false">Multilingual<b>1</b></button>
+        <button class="chip" type="button" data-poem-toggle="open" aria-pressed="false">Expand all</button>
+        <button class="chip" type="button" data-poem-toggle="close" aria-pressed="false">Collapse all</button>
+      </div>
+      <p class="filter-status" id="filterStatus" aria-live="polite">Showing 30 of 30 poems</p>
+
+      <div class="poem-list" id="poems">
+        <details class="poem-item reveal" id="poem-01" data-lang="english" data-find data-kind="Poem" data-title="Kagaz" data-year="2025">
+          <summary class="poem-sum">
+            <span class="n">01</span>
+            <span class="p-title">Kagaz</span>
+            <span class="p-meta"><b>ENGLISH</b> &middot; 4 lines &middot; 15 words &middot; Apr 2025 &middot; EVOLVED HTML source</span>
+            <span class="p-more" aria-hidden="true"></span>
+          </summary>
+          <div class="poem-body">
+            <p class="poem-text">The paper remembers
+what the hand refuses to claim
+what was written
+in borrowed light</p>
+            <div class="poem-foot">
+              <a href="#poem-01" aria-label="Link to Kagaz">#poem-01</a>
+              <span class="tag">EVOLVED HTML source</span>
+              <span class="src">4 lines &middot; 15 words &middot; Apr 2025</span>
+            </div>
+          </div>
+        </details>
+        <details class="poem-item reveal" id="poem-02" data-lang="english" data-find data-kind="Poem" data-title="[Untitled — scurrying for memories]" data-year="2025">
+          <summary class="poem-sum">
+            <span class="n">02</span>
+            <span class="p-title">[Untitled — scurrying for memories]</span>
+            <span class="p-meta"><b>ENGLISH</b> &middot; 16 lines &middot; 137 words &middot; 18 April 2025 &middot; Collected Poems</span>
+            <span class="p-more" aria-hidden="true"></span>
+          </summary>
+          <div class="poem-body">
+            <p class="poem-text">While scurrying to get dressed, I search for...
+While scurrying for my things, I watch myself and see myself also scurrying for memories
+and scurrying for past experiences to bring up too.
+
+While scurrying for things to wear, I find myself scurrying for experiences,
+for memories, for past experiences.
+To show I've been through the thorns of life as anyone else who's ever done or ever lived.
+But I ask myself in that race,
+have I ever even defeated a dragon?
+
+awaaz chup nahi hui
+kal ke liye jo toh apna raasta bana raha hai uske upar log aaj gaadi chala rahe hai.
+
+Have I ever even dared to show my face?
+Have I even dared to show my name?
+Have I even dared to show the progress I've made to put my name on the plate?</p>
+            <div class="poem-foot">
+              <a href="#poem-02" aria-label="Link to [Untitled — scurrying for memories]">#poem-02</a>
+              <span class="tag">Collected Poems</span>
+              <span class="src">16 lines &middot; 137 words &middot; 18 April 2025</span>
+            </div>
+          </div>
+        </details>
+        <details class="poem-item reveal" id="poem-03" data-lang="english" data-find data-kind="Poem" data-title="(A Child)" data-year="2025">
+          <summary class="poem-sum">
+            <span class="n">03</span>
+            <span class="p-title">(A Child)</span>
+            <span class="p-meta"><b>ENGLISH</b> &middot; 45 lines &middot; 182 words &middot; 24 April 2025 &middot; Collected Poems</span>
+            <span class="p-more" aria-hidden="true"></span>
+          </summary>
+          <div class="poem-body">
+            <p class="poem-text">with wonder in his eyes,
+a child sees the world,
+doesn't see the dirt
+that they talk about
+doesn't see the gunfire
+hailing on the soldier
+in a far away land
+doesn't see the wife
+who cries in solitude
+doesn't see the girl
+who dreads the ptm,
+
+with anger in his eyes,
+the teen sees the world,
+he sees the richness
+in the poor's heart
+and the misery
+in the hearts of the rich
+he sees the man who died
+for his country
+and the widow who cried
+for her husband
+he sees the child who enlisted
+for her father
+he sees the struggle
+but also the spirit
+
+with dread in his eyes,
+the young adult sees the world,
+he sees the man who sold his country
+the daughter who renounced her name,
+the wife who stood up to the world,
+but clutched her noose,
+alone
+in the empty house.
+
+with hope in his eyes,
+the man sees the world,
+his wife never cries
+alone
+his daughter's never afraid of their
+home
+but forever haunts him
+the ghosts of those left
+alone.</p>
+            <div class="poem-foot">
+              <a href="#poem-03" aria-label="Link to (A Child)">#poem-03</a>
+              <span class="tag">Collected Poems</span>
+              <span class="src">45 lines &middot; 182 words &middot; 24 April 2025</span>
+            </div>
+          </div>
+        </details>
+        <details class="poem-item reveal" id="poem-04" data-lang="english" data-find data-kind="Poem" data-title="Guneet" data-year="2025">
+          <summary class="poem-sum">
+            <span class="n">04</span>
+            <span class="p-title">Guneet</span>
+            <span class="p-meta"><b>ENGLISH</b> &middot; 41 lines &middot; 212 words &middot; 4 June 2025 &middot; Collected Poems</span>
+            <span class="p-more" aria-hidden="true"></span>
+          </summary>
+          <div class="poem-body">
+            <p class="poem-text">I met a friend
+we knew each other eons ago.
+where I was a rascal
+and she a rebel
+
+a time when school was the battleground
+and we the soldiers
+were grouped up and put in a war
+which we neither understood
+nor were ever equipped to grapple with
+where none of us stood a chance
+without the utter and absolute,
+competent and competitive
+support of a village.
+we were each other's families
+we tried to understand each other
+when no one bothered to
+
+we understood that not everyone lived
+like princes nor did they live like paupers
+most lived in between
+we discovered they didn't love in between
+they didn't cry in between
+the princes, the paupers and all in between felt
+and cried the same
+then why I ask
+must we be so differentiated
+that all are treated differently
+the paupers scolded for the most valid problems
+the princes rewarded for the most mundane
+achievements
+the life in between is full of struggle and thankless
+
+when I met my friend after years
+we saw each other and felt the same
+we were still inbetweeners
+i felt that I had lived lifetimes and generations
+she felt the same
+but each of us still
+understood each other like
+it was 10th again.</p>
+            <div class="poem-foot">
+              <a href="#poem-04" aria-label="Link to Guneet">#poem-04</a>
+              <span class="tag">Collected Poems</span>
+              <span class="src">41 lines &middot; 212 words &middot; 4 June 2025</span>
+            </div>
+          </div>
+        </details>
+        <details class="poem-item reveal" id="poem-05" data-lang="english" data-find data-kind="Poem" data-title="Perseus" data-year="2025">
+          <summary class="poem-sum">
+            <span class="n">05</span>
+            <span class="p-title">Perseus</span>
+            <span class="p-meta"><b>ENGLISH</b> &middot; 66 lines &middot; 355 words &middot; 4 June 2025 &middot; Collected Poems</span>
+            <span class="p-more" aria-hidden="true"></span>
+          </summary>
+          <div class="poem-body">
+            <p class="poem-text">I'm a terrible person,
+I say to her
+I have let people destroy their lives,
+I say to her
+I have stood by while violence erupts,
+I say to her
+I have stood by while I myself crumble
+I have sat down when all someone wanted was someone to stand by them,
+I say to her
+
+I have repeatedly let down the people who love me,
+I say to her
+Even the people whose love was conditional
+i asked for conditions
+i asked for directions from the directionless
+i asked for ultimatums from the undecided
+i asked for more from everyone than they could ever hope to give,
+because I truly don't deserve the love they try to bestow upon me.
+because I am undeserving of the pedestal they put me upon.
+
+She thinks I'm rationalising
+situations that were out of my hand
+she thinks I'm analyzing
+situations that were out of my perception.
+
+Little does she know,
+even at my current state
+I'm yet to show my worst face.
+
+The name she knows me by
+is an insult on the life I've lived.
+The place I hold in her heart
+is a mirage of the life I long to live.
+
+I am here
+I have sipped tea with Hades,
+fooled the fates and
+ran away from the norns themselves.
+
+Yet she sees me as
+Perseus, reincarnate.
+for she is,
+Andromeda, Reimagined.
+
+She might as well be Andromeda,
+but she will not be sacrificed.
+
+She will not be a victim of my past
+She will only be a receiver of my present and future best.
+She will roam the labyrinth without fear
+she will not lose what is dear
+she will not fret for her rear
+For She is why Atlas holds up the sky
+SHE is why Nyx reigns in tartarus
+
+Her heart booms at 432 hz
+Her song soothes at 528 hz.
+
+She is nature.
+beautiful in essence
+destructive when provoked.
+She doesn't need to be protected
+but be presented with the promise
+of a world where I stand behind her
+While she slays her dragons, I slay mine
+And we feast together.</p>
+            <div class="poem-foot">
+              <a href="#poem-05" aria-label="Link to Perseus">#poem-05</a>
+              <span class="tag">Collected Poems</span>
+              <span class="src">66 lines &middot; 355 words &middot; 4 June 2025</span>
+            </div>
+          </div>
+        </details>
+        <details class="poem-item reveal" id="poem-06" data-lang="hindi" data-find data-kind="Poem" data-title="Chidiya Ghar" data-year="2025">
+          <summary class="poem-sum">
+            <span class="n">06</span>
+            <span class="p-title">Chidiya Ghar</span>
+            <span class="p-meta"><b>HINDI</b> &middot; 42 lines &middot; 185 words &middot; 9 June 2025 &middot; Collected Poems</span>
+            <span class="p-more" aria-hidden="true"></span>
+          </summary>
+          <div class="poem-body">
+            <p class="poem-text">bahar se jhaankenge toh
+ye ghar aam lagta hai
+
+pinjare se nikalti gurraat sunenge toh
+ye ghar zoo lagta hai
+gurraat ko parkenge toh
+woh maddat ki maang sochenge
+maddat karenge toh
+gaali bhi khaaenge
+agar isse pyaar denge
+toh haath mei maafi paayenge.
+
+bahar se jhaankenge
+toh ye ghar aam lagega
+
+iss ghar ke andar ek laash sadd rahi thi
+uthaane ki koshish Kari toh
+sareaam zaleel kardenge
+agar laash ko zinda maana toh
+uski kartootein tumhe chauka dengi
+uske harkatein tumhaara sir pher dengi
+tumhaari soch badal dengi
+
+bahar se jhaankoge toh
+ye makaan aam lagega.
+
+phir achanak ek din
+ghar se na gureaahat
+na hi laash ka naamu nishaan mila
+uss din uss ghar ka vikaas hua
+dikkat maansik nahi shaaririk thi
+woh laash nahi, tadapti jaan thi
+
+bahar se jhaankoge toh
+ghar mei chai pilaaenge
+
+tadapti aatma ab kartooto se nahi uske kaam se parichit hogi
+kisi dard se nahi, apni shakti se nahaegi
+ye kaam kharab nahi khatam karegi
+jo chota samajhte the unko bhi gale lagaegi
+jo saath rahe unko bhagwan banaegi
+ye aatma ab kisi se nahi daregi.</p>
+            <div class="poem-foot">
+              <a href="#poem-06" aria-label="Link to Chidiya Ghar">#poem-06</a>
+              <span class="tag">Collected Poems</span>
+              <span class="src">42 lines &middot; 185 words &middot; 9 June 2025</span>
+            </div>
+          </div>
+        </details>
+        <details class="poem-item reveal" id="poem-07" data-lang="hindi" data-find data-kind="Poem" data-title="Neev" data-year="2025">
+          <summary class="poem-sum">
+            <span class="n">07</span>
+            <span class="p-title">Neev</span>
+            <span class="p-meta"><b>HINDI</b> &middot; 13 lines &middot; 44 words &middot; 10 June 2025 &middot; Collected Poems</span>
+            <span class="p-more" aria-hidden="true"></span>
+          </summary>
+          <div class="poem-body">
+            <p class="poem-text">aavishkar kayi hue
+iska vishraam nahi ruka
+
+puraskaar kayi diye gaye
+inka vishradh ka pardafaasht na hua
+
+pareshaaniya bohot hui
+iski peeth nahi seedhi hui
+
+darr ke dabdabe ne isko nahi khap khapaya
+iski galti nahi
+iski sthithi thi
+ab iski neev jagi hai.</p>
+            <div class="poem-foot">
+              <a href="#poem-07" aria-label="Link to Neev">#poem-07</a>
+              <span class="tag">Collected Poems</span>
+              <span class="src">13 lines &middot; 44 words &middot; 10 June 2025</span>
+            </div>
+          </div>
+        </details>
+        <details class="poem-item reveal" id="poem-08" data-lang="hindi urdu" data-find data-kind="Poem" data-title="Raat Akeli Nahi Hoti" data-year="2025">
+          <summary class="poem-sum">
+            <span class="n">08</span>
+            <span class="p-title">Raat Akeli Nahi Hoti</span>
+            <span class="p-meta"><b>HINDI / URDU</b> &middot; 30 lines &middot; 144 words &middot; 10 June 2025 &middot; Collected Poems</span>
+            <span class="p-more" aria-hidden="true"></span>
+          </summary>
+          <div class="poem-body">
+            <p class="poem-text">raat akeli nahi hoti
+uska saaya jakkad leta hai
+tumhaare utsah ko thama deta hai
+lekin
+apne saath ek ghamand zaroor laata hai
+sachai ki sichai hosakti hai
+jhooth ka sach bhi ban sakta hai
+lekin duniya rukti nahi hai
+agle din fir raat chali jaati hai
+
+yaha qaabil hona
+yaha kaabu mei hona
+ek apne aap mei toofan laata hai
+
+mahino ka kaam ho
+ya saalo ko vishraam
+dono baraabar hain raat ke saamne
+
+chhat dekhte dekhte, raat soch badal deti hai
+chalta pankha thama deti hai
+rooh kapa sakti hai
+saazishein palti hai iske saath
+qurbaan kardiye hai isne kitno ke imaan
+hila diye hain isne kitno ke bistar
+gira diya hai kitno ko
+ujala bhasm kara hai kitno ka
+raat akeli nahi hoti
+uska saaya tumhe jakkad leta hai
+tumhaari soch usko kavach bana sakti hai
+hakeekat mei badal sakti hai.</p>
+            <div class="poem-foot">
+              <a href="#poem-08" aria-label="Link to Raat Akeli Nahi Hoti">#poem-08</a>
+              <span class="tag">Collected Poems</span>
+              <span class="src">30 lines &middot; 144 words &middot; 10 June 2025</span>
+            </div>
+          </div>
+        </details>
+        <details class="poem-item reveal" id="poem-09" data-lang="hindi urdu" data-find data-kind="Poem" data-title="Jalti Kalam" data-year="2025">
+          <summary class="poem-sum">
+            <span class="n">09</span>
+            <span class="p-title">Jalti Kalam</span>
+            <span class="p-meta"><b>HINDI / URDU</b> &middot; 62 lines &middot; 287 words &middot; 10 June 2025 &middot; Collected Poems</span>
+            <span class="p-more" aria-hidden="true"></span>
+          </summary>
+          <div class="poem-body">
+            <p class="poem-text">jalti kalam mere kagaz ko hi na jala de
+iske vipreet duniya jalane ko taiyaar hai.
+
+saalo se jo bujh rakhi thi
+iski siyaahi tak phek di thi
+
+arso se iske dost bas alas aur motapa the
+ghabrahat ne isko aisa dabocha tha
+apne chungul mei chupa diya tha
+na hi dhoop pade
+na hi raat inko bachaye
+na kal ka khauf
+na aaj romaanch
+bas pichdo ki paechida baatein
+
+jalti kalam mere kagaz ko hi na jala de
+iske vipreet duniya jalane ko taiyaar hai.
+
+darr ko apna ke apna dost banaliya tha
+maine haar na maanna apna laksh bana diya tha
+kahi door gir na jaau
+isliye apni palang ka sahara mol liya tha
+
+parantu iska aadha parivantan mere parivaar ki dein hai
+mere andar saasein nahi jitni unki umeedein thi
+unka sapna hi mere poore hona tha
+na unne haar maani, na mujhe maan ne di
+unke sapne poore karna mere bas mei nahi tha
+
+lekin ujli hai ek kiran
+aaya hai naya savera
+chunotiya nahi sirf avasar dikhte hai
+afsar na ban saka lekin adarshvaadi zaroor bangaya.
+
+jalti kalam mere kagaz ko hi na jala de
+iske vipreet duniya jalane ko taiyaar hai.
+
+ek darr khushiyo pe saaya laaya hai
+
+umeed aur asha ke saath
+ek dardnaak sach bhi laaya hai
+
+chunotiya ek nahi hai anaek
+na rukne waali hain aage se
+na hi aasan hone waali hain
+
+isne kara nahi hai kabhi
+kya ye fir laet jaaega
+kya ye fir haar jaaega
+
+HAAN
+goonjti hai ek awaaz
+haarega ye,
+girega ye,
+kuchal bhi jaaega,
+aansu bhi tapkaaega,
+lekin ghabraake
+baakiyo ko tak sambhaalega
+ye nahi rukega.
+
+jalti kalam mere kagaz ko hi na jala de
+iske vipreet duniya jalane ko taiyaar hai.</p>
+            <div class="poem-foot">
+              <a href="#poem-09" aria-label="Link to Jalti Kalam">#poem-09</a>
+              <span class="tag">Collected Poems</span>
+              <span class="src">62 lines &middot; 287 words &middot; 10 June 2025</span>
+            </div>
+          </div>
+        </details>
+        <details class="poem-item reveal" id="poem-10" data-lang="hindi urdu" data-find data-kind="Poem" data-title="Faisla" data-year="2025">
+          <summary class="poem-sum">
+            <span class="n">10</span>
+            <span class="p-title">Faisla</span>
+            <span class="p-meta"><b>HINDI / URDU</b> &middot; 22 lines &middot; 132 words &middot; 20 June 2025 &middot; Collected Poems</span>
+            <span class="p-more" aria-hidden="true"></span>
+          </summary>
+          <div class="poem-body">
+            <p class="poem-text">dum ghot ke rakhta hai
+jisko lena chahiye woh mayoos hai
+jiska lena hai wo chintit hai
+jiska hissa nahi woh sabse mukhar hai
+
+tumhaara baal bhi baka nahi hoga
+lekin taqdeer badal jaaegi
+aisi hawaein nikalti hai iss titli se
+ki duniya ke doosre kone mei bhavandar le aaye
+
+lekin jitni kathor cheez hai ye
+utni hi shaanti aur shwabhimaan bhi hai
+isko kabu se lo
+toh tumhaara loota hua imaan waapis mil sakta hai
+dooba hua paisa kama sakte ho
+bichhadhe hue parivaar ko paa sakte ho
+lekin khabardar dost!
+1000 sahi phaiso se ek 1 galat phaisle ka tarazu hota hai
+ek kharab faisle ko sahi karte arso nikal jaaenge mitra
+tum agla faisla sahi lo
+jo gaya usko beeta hua samjho
+nahi toh kahi tumhaara phaisla na hojaae.</p>
+            <div class="poem-foot">
+              <a href="#poem-10" aria-label="Link to Faisla">#poem-10</a>
+              <span class="tag">Collected Poems</span>
+              <span class="src">22 lines &middot; 132 words &middot; 20 June 2025</span>
+            </div>
+          </div>
+        </details>
+        <details class="poem-item reveal" id="poem-11" data-lang="hindi urdu" data-find data-kind="Poem" data-title="Janam" data-year="2025">
+          <summary class="poem-sum">
+            <span class="n">11</span>
+            <span class="p-title">Janam</span>
+            <span class="p-meta"><b>HINDI / URDU</b> &middot; 41 lines &middot; 188 words &middot; 20 June 2025 &middot; Collected Poems</span>
+            <span class="p-more" aria-hidden="true"></span>
+          </summary>
+          <div class="poem-body">
+            <p class="poem-text">tum paida toh doosro ki marzi se hote ho
+kya karna hai woh bhi unki hi marzi hoti hai
+subah uthne ki shakti toh hoti hai nahi
+na kahi jaane ke paise
+toh chao se laeto
+pakwaan ke naam pe chips thooso
+hasso khelo aur sojao
+kaha tum pareshaaniya uthaaoge
+woh toh andar dabb jaaengi
+fir waapsi hogi mansikta se
+kuch saalo baad
+
+aaj jo tumne pehla shabd bola hai
+ab nahi rukega ye bhaashad
+tumne 2 bole hai
+saamne waale 1000 bulaane ki koshish karenge
+tumse poocha jaaega
+inn shabdo ka matlab
+inki gehrai
+jawaab mei kuch nahi hoga
+kyuki shabd the churai
+
+kal tum apne pehle kadam chaloge
+tez chale toh footballer
+gir gaye toh padhai
+ye sab hai poorv nirdhaarit
+tum niyati badhh ho
+
+tumhaare
+chalne bolne girne rone
+se jitne faisle liye jaate hai
+tumhe nahi pata
+
+tumhaari nautankiya kitni ladai rokti hai
+tumhaare chutkule kitne gam bhulaate hai
+tumhaari naadaniya kitne rog sahi karte
+tumhe koi andaaza nahi tumhaari jagah kya hai
+banayi tumhari jagah bohot hai
+lekin kaunsi sachh hogi woh tumhaare upar aashrit hai.
+football ho ya padhai
+tumhaari zindagi hai.</p>
+            <div class="poem-foot">
+              <a href="#poem-11" aria-label="Link to Janam">#poem-11</a>
+              <span class="tag">Collected Poems</span>
+              <span class="src">41 lines &middot; 188 words &middot; 20 June 2025</span>
+            </div>
+          </div>
+        </details>
+        <details class="poem-item reveal" id="poem-12" data-lang="hindi urdu" data-find data-kind="Poem" data-title="Maut ka Mela" data-year="2025">
+          <summary class="poem-sum">
+            <span class="n">12</span>
+            <span class="p-title">Maut ka Mela</span>
+            <span class="p-meta"><b>HINDI / URDU</b> &middot; 49 lines &middot; 175 words &middot; 23 June 2025 &middot; Collected Poems</span>
+            <span class="p-more" aria-hidden="true"></span>
+          </summary>
+          <div class="poem-body">
+            <p class="poem-text">aajao aajao maut ka mela laga hai
+na budhaape ka ilaaj
+na umar ka lihaaj
+mela mei sab hai ek
+lekin rehna bachke dosto
+mele mei gaye logo
+ke
+baare mei zyaada sochoge
+toh khud bhi mil jaaoge.
+
+aajao bachho maut ka mela laga hai
+
+yaha baithi ek maa, bete ki raah mein
+ek vidwa, var ke
+ek paapi, maafi ke
+ek baap, parivar ke
+
+apno ko bulaana chahke nahi
+bularahe
+
+afsos, jhashna, udaasi,
+prerna, utsaah
+sab dekhne ko milega
+parantu laut ke nahi jaa paaoge
+
+aajao bachho maut ka mela laga hai
+
+na nashe ki tootan hai
+na khaane ki bhookh
+gareeb ka paet
+khaali nahi
+ameer ki jeb
+bhari nahi
+
+lekin tab bhi khauf tanaav ka mahol hai
+aayojan shuru ho raha
+
+aapas mei aatma baat karti hain
+rangmanch pe utsaah
+se pradarshan
+karti hain
+lekin khatam toh khauf se hi hota hai
+koi aankhein shaanti se band karte
+koi cheekte hue.
+
+iss mela mei ghus toh jaaoge dost
+lekin nikalne ki bheekh maangte reh jaaoge.
+
+aajao bachho maut ka mela laga hai.</p>
+            <div class="poem-foot">
+              <a href="#poem-12" aria-label="Link to Maut ka Mela">#poem-12</a>
+              <span class="tag">Collected Poems</span>
+              <span class="src">49 lines &middot; 175 words &middot; 23 June 2025</span>
+            </div>
+          </div>
+        </details>
+        <details class="poem-item reveal" id="poem-13" data-lang="hindi urdu" data-find data-kind="Poem" data-title="Afsanay" data-year="2025">
+          <summary class="poem-sum">
+            <span class="n">13</span>
+            <span class="p-title">Afsanay</span>
+            <span class="p-meta"><b>HINDI / URDU</b> &middot; 31 lines &middot; 112 words &middot; 30 June 2025 &middot; Collected Poems</span>
+            <span class="p-more" aria-hidden="true"></span>
+          </summary>
+          <div class="poem-body">
+            <p class="poem-text">baitha hai tu iss jahan mei
 na koi tere paas hai
 tere paas mei baitha ek khaas hai
 ussi se karta baat hai
 tu
 
-afsanay hi likhta hai tu
+duniya ne poocha tha
+socha tha
+ki kaisa hota
+lekin tu toh bas girta hi
+chala gaya
+
+aksar iss raste pe jaata hai tu
+aksar iss raat ko kosta hai tu
+tere paas hai
+bas ajnabio ka hi
+sahara
+
+afsanay hi
+likhta hai tu
 tere haath mei bas kalam ka hi
-inaam hai</p>
-          <p class="src-meta">9 lines &middot; 38 words</p>
-          <p class="poem-date">JUN 2025 &mdash; FIRST COMPILED</p>
-        </article>
+inaam hai
 
-        <article class="poem reveal" id="poem-03" data-lang="english" data-find data-kind="Poem" data-title="Warrior in a Garden">
-          <div class="poem-top"><span class="n">03 <a class="anchor" href="#poem-03" aria-label="Link to poem 03">#</a></span><span class="lang">ENGLISH</span></div>
-          <h3>WARRIOR IN A GARDEN</h3>
-          <p class="poem-text">Jun 2025
-The warrior who came
-to tend a garden
-found only ash
-where flowers grew
+tere Raaz hai
+tere khaas hi
+teri umeed mei
+koi baat nahi
 
-The garden remembered
-what the warrior
-would not let himself grieve</p>
-          <p class="src-meta">9 lines &middot; 27 words</p>
-          <p class="poem-date">JUN 2025 &mdash; WRITTEN IN ALTERED STATE</p>
-        </article>
+baitha hai tu iss raat mei, khatam hogayi teri aas hai
+jaana kaha hai na pata, na laksha hai
+aur na hi iraada.</p>
+            <div class="poem-foot">
+              <a href="#poem-13" aria-label="Link to Afsanay">#poem-13</a>
+              <span class="tag">Collected Poems</span>
+              <span class="src">31 lines &middot; 112 words &middot; 30 June 2025</span>
+            </div>
+          </div>
+        </details>
+        <details class="poem-item reveal" id="poem-14" data-lang="hindi urdu" data-find data-kind="Poem" data-title="Rukega" data-year="2025">
+          <summary class="poem-sum">
+            <span class="n">14</span>
+            <span class="p-title">Rukega</span>
+            <span class="p-meta"><b>HINDI / URDU</b> &middot; 49 lines &middot; 186 words &middot; 30 June 2025 &middot; Collected Poems</span>
+            <span class="p-more" aria-hidden="true"></span>
+          </summary>
+          <div class="poem-body">
+            <p class="poem-text">kasht mei kho diya laksh hai
+teri kashti mei ched hai
+teri kharabro mei ek rog bhi hai
+tere kamre mei koi shauk nahi
+teri fauj mei koi fauji nahi
+teri kom mei na koi baat nahi
+teri baat mei koi jaan nai
 
-        <article class="poem reveal" id="poem-04" data-lang="hindi" data-find data-kind="Poem" data-title="Kagaz">
-          <div class="poem-top"><span class="n">04 <a class="anchor" href="#poem-04" aria-label="Link to poem 04">#</a></span><span class="lang">HINDI</span></div>
-          <h3>KAGAZ</h3>
-          <p class="poem-text">Apr 2025
-The paper remembers
-what the hand refuses to claim
-what was written
-in borrowed light</p>
-          <p class="src-meta">5 lines &middot; 17 words</p>
-          <p class="poem-date">APR 2025</p>
-        </article>
+tere paas koi khaas nahi
+tere kaam mei wo baat nahi
+tere kaan mei koi gaan nahi
+tere baaton mei lihaaj nahi
 
-        <article class="poem reveal" id="poem-05" data-lang="english" data-find data-kind="Poem" data-title="The Observer Poem">
-          <div class="poem-top"><span class="n">05 <a class="anchor" href="#poem-05" aria-label="Link to poem 05">#</a></span><span class="lang">ENGLISH</span></div>
-          <h3>THE OBSERVER POEM</h3>
-          <p class="poem-text">i see everything
+aaya hai kaha se tu
+jaaega hai kaha pe tu
+poochega nahi koi tujhe
+karega nai tu kuch
+banega nakaam tu
+
+karle baat tu, tan mei thaanle
+awaaz bharle kaan mei
+na karne dega na karega
+tu toh poora chodu hai
+
+na awaaz hai
+na awaam hai
+tera kaan mei na jaan hai
+
+karega nahi karega karega nahi
+tu toh ladega nahi
+
+poochega
+karega nahi tu kuch
+kutega kutega kutega
+raat mei tu
+kutega kutega kutega
+roega fir raat mei tu
+
+khada hai tu
+saamne
+tere pe kuch kaam nahi
+tere pe ilzaam kai
+tere pe kuch kaaj nahi
+tera kuch naam nahi
+
+rukega rukega rukega tu
+rukega rukega rukega tu
+karega karega karega nahi
+karega karega karega kuch bhi nahi</p>
+            <div class="poem-foot">
+              <a href="#poem-14" aria-label="Link to Rukega">#poem-14</a>
+              <span class="tag">Collected Poems</span>
+              <span class="src">49 lines &middot; 186 words &middot; 30 June 2025</span>
+            </div>
+          </div>
+        </details>
+        <details class="poem-item reveal" id="poem-15" data-lang="hindi urdu" data-find data-kind="Poem" data-title="Timbuktoo" data-year="2025">
+          <summary class="poem-sum">
+            <span class="n">15</span>
+            <span class="p-title">Timbuktoo</span>
+            <span class="p-meta"><b>HINDI / URDU</b> &middot; 47 lines &middot; 163 words &middot; 30 June 2025 &middot; Collected Poems</span>
+            <span class="p-more" aria-hidden="true"></span>
+          </summary>
+          <div class="poem-body">
+            <p class="poem-text">timbuktoo
+kaha se aaya tu
+kya le jaaega tu
+
+khaane mei khaaega roti
+nahi milegi teri jyoti
+kya rokegi teri goli
+jab jalri aag paet mei
+paet mei bhi nahi utni aag
+tune dekhein hain daag
+fir bhi karta rehta dhang dhang dhang dhang dhang
+
+na hai tere pe kaam
+na rakhe tere pe inaam
+tune bas baand li hai gaanth
+na karega kabhi tu kaam
+na karega kabhi tu kaam
+ab baitha bhin bhinaake
+gid gidaake maanga hai kaam
+na ilaaj
+na hilaaf sasuri
+
+timbuktoo
+kaha se aaya tu
+kya le jaaega tu
+
+nahi tere haath mei jhaag
+na jeb mei Paisa, na gale mei haar
+na kare kamaal
+kharaab kare bas kaam
+
+batasha hi regaya tere paas
+phir bhi upvaas
+khaaega kaise
+jab lagi hai aag
+tere paet mei
+
+ye le goli, isko khaale
+par ye aag, rokega nahi
+tera kaam, rukega kaise
+milega kaisa inaam
+jab araam mei baithega rahega
+TU
+
+timbuktoo
+kaha se aaya tu
+kya le jaaega tu</p>
+            <div class="poem-foot">
+              <a href="#poem-15" aria-label="Link to Timbuktoo">#poem-15</a>
+              <span class="tag">Collected Poems</span>
+              <span class="src">47 lines &middot; 163 words &middot; 30 June 2025</span>
+            </div>
+          </div>
+        </details>
+        <details class="poem-item reveal" id="poem-16" data-lang="english" data-find data-kind="Poem" data-title="Warrior in a Garden" data-year="2025">
+          <summary class="poem-sum">
+            <span class="n">16</span>
+            <span class="p-title">Warrior in a Garden</span>
+            <span class="p-meta"><b>ENGLISH</b> &middot; 64 lines &middot; 289 words &middot; 30 June 2025 &middot; Collected Poems</span>
+            <span class="p-more" aria-hidden="true"></span>
+          </summary>
+          <div class="poem-body">
+            <p class="poem-text">i don't know how to
+live without fires to put out
+without storms to wither through
+every day I am faced with the
+possibility of a world where
+a warrior
+stands
+with no enemy
+left to disembowel
+or desecrate
+
+i have been a warrior in a garden
+a messenger of declaration
+a victim
+a witness
+a patron
+a criminal
+an actor waiting for the curtain to fall
+
+never thought what i wanted
+would be the last thing I needed,
+couldn't fathom that
+every need satisfied makes
+every want to be glorified
+
+I've been waiting for peace so long
+that it doesn't even feel right.
+
+every one writes about
+the bravado
+the sacrifice
+the destruction
+the carnage
+the sewage of the enemy
+but what they fail to articulate
+is the metastasis of the actions
+that stays in the times that come after
+it ends
+it lays in wait
+in the days that come
+and those nights that don't leave
+
+I stood up to every challenge without so much as a bow
+but the nights make me fall
+they make me crawl and
+scrawl out these words like
+a cry for a brawl
+or a need for a crown
+atop a mountain of
+bones
+the man who lent his strength
+now stays in preparation for the
+next war
+
+i ask myself
+is the need for relevance in a war
+the only thing I can give?
+is picking up a sword
+the only way I can contribute
+to the world in its wake
+for it's not the time to pick up a sword but the time to pickup a pen and write whats inside
+and to not be sustained
+by the pain nor the cries
+of those who are not even alive.</p>
+            <div class="poem-foot">
+              <a href="#poem-16" aria-label="Link to Warrior in a Garden">#poem-16</a>
+              <span class="tag">Collected Poems</span>
+              <span class="src">64 lines &middot; 289 words &middot; 30 June 2025</span>
+            </div>
+          </div>
+        </details>
+        <details class="poem-item reveal" id="poem-17" data-lang="hindi urdu" data-find data-kind="Poem" data-title="Epilogue" data-year="2025">
+          <summary class="poem-sum">
+            <span class="n">17</span>
+            <span class="p-title">Epilogue</span>
+            <span class="p-meta"><b>HINDI / URDU</b> &middot; 13 lines &middot; 67 words &middot; 30 June 2025 &middot; Collected Poems</span>
+            <span class="p-more" aria-hidden="true"></span>
+          </summary>
+          <div class="poem-body">
+            <p class="poem-text">iss raat se karli dosti hai tune
+saare raaz tune isko bata diye
+kaha jaaega ab tu bhaagke
+jab iss raat ka saaya tere se uth jaaega.
+
+tere band kamre mei koi darwaaza nahi
+bas taale hai
+tere laksh mei koi iraade nahi
+bas jaale hain.
+ab tod unn zanjeero ko
+jinse bandha hai tune khud ko
+nahi toh chadh jaaega
+issi kamre ke pankhe pei tu</p>
+            <div class="poem-foot">
+              <a href="#poem-17" aria-label="Link to Epilogue">#poem-17</a>
+              <span class="tag">Collected Poems</span>
+              <span class="src">13 lines &middot; 67 words &middot; 30 June 2025</span>
+            </div>
+          </div>
+        </details>
+        <details class="poem-item reveal" id="poem-18" data-lang="hindi urdu" data-find data-kind="Poem" data-title="Khidki" data-year="2025">
+          <summary class="poem-sum">
+            <span class="n">18</span>
+            <span class="p-title">Khidki</span>
+            <span class="p-meta"><b>HINDI / URDU</b> &middot; 100 lines &middot; 552 words &middot; 11 July 2025 &middot; Collected Poems</span>
+            <span class="p-more" aria-hidden="true"></span>
+          </summary>
+          <div class="poem-body">
+            <p class="poem-text">aksar mai apne kamre mei rehta hu
+bahar ke andhkar aur jhooth se pak ke
+apni jalte bulb ki roshni ko sooraj maan leta hu
+na sone ka samay
+na uthne ka utsaah
+sirf iss khidki ko dekh apna vakt zaaya karta hu
+
+aksar mai iss khidki se bahar jhaankta hu
+tinky ab school nahi college jaati hai
+usko chodhne ke liye uski maa nahi aati
+kahi door chali gayi hai uski maa ghar ki muskan lekar
+pehle roz uski hassi bus ko shuru
+aur din ko khatam karti thi
+mohalle ke jhadge ho ya jashn
+uthghatan ho ya visarjan
+uski hassi aur sharaaton ke saath chalte the
+ek chiddan bhi hoti thi sabko
+lekin uske karnaamein dekh apne kisse zaroor sunaate the log
+
+aksar mai iss khidki se bahar jhaankta hu
+suresh ka bada ladka krish ab engineer bangaya hai
+mehnat aur lagan se kange ki kisai kar karke
+ab america mei kapde dho raha hai
+baap bete ab garv se kapde dhote hai
+ek zaroorat se toh doosra peshe se
+ek apne bete ki kamyabi dekhke
+aur ek apne pita ki muskurahat
+ke lie
+
+aksar mai iss khidki se bahar jhaankta hu
+ambulance ka aana saptahik
+aur padosi ka darr? saamuhik
+aksar bharri raat mei
+samaan girne,
+tez kadamo ke,
+darwaaze khulne ki,
+awaaz goonjti hai
+woh goonj sirf ambulance ke siren se shaant hoti hai
+
+aksar mai khidki se bahar dekhta hu
+zindagi banti, savarti, sambhalti aur kharab hoti
+dekhta hu
+pareshaan hogaya hu
+dard pareshani aur udaas dekh dekhke
+bahar jaane par mujhe ek haseen baat samjhi
+tinky ki nautankiya ab akbaar mei chappti hai
+woh udaasi se nahi garv se zindagi jeeti hai
+lecture dene usko saat samundar paar bulaate hai
+jaha krish utsukta se apni premika ke shabdo pe sabse pehle uthke taali bajaata hai
+dard bina sukh ke aur zindagi bina kathinaiyo ke nahi hoti
+apne jeevan mei badhao se jhukke nahi
+unke saath zinda rehna asli kala hai
+aur uss kala ke sabse achhe kalaakar woh hai jo kalam uthaale.
+
+Jab bhi kisi apni taqdeer pe afsos hue
+aur apne kiye karaye pe ho pareshani
+toh andar se sun
+woh awaaz kya kehti hai
+
+ek kagaz ki aehimiyat
+woh karigar teh karta hai
+jo kalam uthaale
+tu kyun bistar pe laete
+haar maan raha hai
+tera kagaz abhi kora hai
+
+apne kaagaz ki aehimiyat
+tu teh karta hai.
+
+kyu tu apni taqdeer ko rassi se tol raha hai
+uss rassi ka parednam tune samjha nahi
+
+doosro ke bharre kagaz ko dekh
+kyu hoti hai jalan?
+uske peeche ka sangharsh tune dekha nahi
+uske peeche ki baemani tune kari nahi
+
+jab tere kore kagaz ko bharne ki shakti tere paas hai,
+toh kyu hoti hai jalan?
+uss bhare kagaz se tu jal raha hai
+jo uss insaan ka khud bhi nahi
+uske apno ka hai
+
+uska kaam uska apna nahi
+uska haq uska khud ka nahi
+uska rabb bhi uska apna nahi
+
+tere haath mei teri taqdeer hai
+tere haath mei tera kalam hai
+
+kyu tu abhi bhi baith apni ungliya tatol raha hai?
+
+apni dawat khoon se bharrke
+doosre ki siyahi se kyu sharmata hai
+tune sangharsh se dawat bhari hai
+uski bhrasht siyahi se aankh churaata hai?
+
+apne kagaz ki aehimiyat
+tu tab tak teh karta hai
+jab tak ghadi majboor nahi hoti.</p>
+            <div class="poem-foot">
+              <a href="#poem-18" aria-label="Link to Khidki">#poem-18</a>
+              <span class="tag">Collected Poems</span>
+              <span class="src">100 lines &middot; 552 words &middot; 11 July 2025</span>
+            </div>
+          </div>
+        </details>
+        <details class="poem-item reveal" id="poem-19" data-lang="hindi urdu" data-find data-kind="Poem" data-title="[Untitled — bekhayali]" data-year="2025">
+          <summary class="poem-sum">
+            <span class="n">19</span>
+            <span class="p-title">[Untitled — bekhayali]</span>
+            <span class="p-meta"><b>HINDI / URDU</b> &middot; 1 line &middot; 13 words &middot; 13 August 2025 &middot; Collected Poems</span>
+            <span class="p-more" aria-hidden="true"></span>
+          </summary>
+          <div class="poem-body">
+            <p class="poem-text">bekhayali mei apna ghar banaliya hai kyuki khayal toh saare uske naam hogaye</p>
+            <div class="poem-foot">
+              <a href="#poem-19" aria-label="Link to [Untitled — bekhayali]">#poem-19</a>
+              <span class="tag">Collected Poems</span>
+              <span class="src">1 line &middot; 13 words &middot; 13 August 2025</span>
+            </div>
+          </div>
+        </details>
+        <details class="poem-item reveal" id="poem-20" data-lang="hindi urdu" data-find data-kind="Poem" data-title="[Untitled — mechanical kaam]" data-year="2025">
+          <summary class="poem-sum">
+            <span class="n">20</span>
+            <span class="p-title">[Untitled — mechanical kaam]</span>
+            <span class="p-meta"><b>HINDI / URDU</b> &middot; 1 line &middot; 8 words &middot; 19 September 2025 &middot; Collected Poems</span>
+            <span class="p-more" aria-hidden="true"></span>
+          </summary>
+          <div class="poem-body">
+            <p class="poem-text">mechanical kaamo ki izzat cheen li machino ne</p>
+            <div class="poem-foot">
+              <a href="#poem-20" aria-label="Link to [Untitled — mechanical kaam]">#poem-20</a>
+              <span class="tag">Collected Poems</span>
+              <span class="src">1 line &middot; 8 words &middot; 19 September 2025</span>
+            </div>
+          </div>
+        </details>
+        <details class="poem-item reveal" id="poem-21" data-lang="english" data-find data-kind="Poem" data-title="[Untitled — loneliness at night]" data-year="2025">
+          <summary class="poem-sum">
+            <span class="n">21</span>
+            <span class="p-title">[Untitled — loneliness at night]</span>
+            <span class="p-meta"><b>ENGLISH</b> &middot; 38 lines &middot; 135 words &middot; 18 October 2025 &middot; Collected Poems</span>
+            <span class="p-more" aria-hidden="true"></span>
+          </summary>
+          <div class="poem-body">
+            <p class="poem-text">I feel awashed with loneliness sometimes,
+the second guessing leaving interactions,
+the regret over denying an invitation,
+night questions
+it asks questions and
+reframes your preference,
+repairing your severances
+is best done when
+all souls lie
+unconscious
+I feel disgusted
+and discomforted
+by the horrible way
+I've begun to live my life
+
+the despicable acts
+which start my day
+and the sins with which
+dusk collapses into night
+
+i lie on my back
+tired from
+meeting people
+with college in the bg
+
+was hoping for a staredown
+with destiny
+but ended up in a marathon
+exhausted.
+
+exhausted, i rise from sleep
+redacted, stays my speech
+sedated, remains my beat
+
+all the days that pass me by
+came up to match that fly
+didn't know you'd make me cry
+sitting this one out, wish I'd lied</p>
+            <div class="poem-foot">
+              <a href="#poem-21" aria-label="Link to [Untitled — loneliness at night]">#poem-21</a>
+              <span class="tag">Collected Poems</span>
+              <span class="src">38 lines &middot; 135 words &middot; 18 October 2025</span>
+            </div>
+          </div>
+        </details>
+        <details class="poem-item reveal" id="poem-22" data-lang="english" data-find data-kind="Poem" data-title="[Untitled — on the mountain of sins]" data-year="2025">
+          <summary class="poem-sum">
+            <span class="n">22</span>
+            <span class="p-title">[Untitled — on the mountain of sins]</span>
+            <span class="p-meta"><b>ENGLISH</b> &middot; 59 lines &middot; 354 words &middot; 25 October 2025 &middot; Collected Poems</span>
+            <span class="p-more" aria-hidden="true"></span>
+          </summary>
+          <div class="poem-body">
+            <p class="poem-text">i lie on a web of lies,
+dissolved in drugs,
+i reach for my pen
+to give a voice
+to the innumerable thoughts
+a ray of despair
+shines on my notes,
+everytime I open it
+I feel the grip of reality
+i sit atop my mountain of sins
+searching for a companion
+of sorts
+one who has suffered
+one who still smiles
+one who realises
+that life is suffering
+but optimism in face of
+sisyphusian tragedies
+is the way.
+one who realises
+despair is an emotion
+as real as laughter
+and holds the same power.
+
+despair and loneliness
+are brothers at war.
+they see no one and protect each other.
+the happiest of times
+can arise from the saddest of horrors
+the man who smiles at his own destruction
+and still is kind to a stray dog
+still remembers the horrors of the night before,
+still rejoices in the reunion of his vices
+cracks his neck in preparation for a long night
+he destroys a chair in frustration
+but would sooner destroy his home
+before harming another without reason
+
+self destruction is a problem until it's yours
+the sweet release of your slow poison feels like the closest you've felt to joy
+the hedonistic drive is one that none other can compare to.
+the destruction of your perception of self destruction is a thing of beauty
+of course i can live
+but why choose to live when destruction is so sweet
+i lie on a web of lies
+i feast on my last victim—hope
+and get ready for the dessert of my self esteem
+i talk about death as an allegory
+for destruction
+what is life if you take away all ability
+what is life when you take away your agency
+what is life when destruction runs awry
+i sit with my vices like one greets old friends
+for that is the only friend left that is yet to betray
+for their betrayal is one that came with their arrival
+it is not a shock but somewhat welcoming
+for if i can't be with them, what good is left.
+
+(I'm not suicidal just dramatic)</p>
+            <div class="poem-foot">
+              <a href="#poem-22" aria-label="Link to [Untitled — on the mountain of sins]">#poem-22</a>
+              <span class="tag">Collected Poems</span>
+              <span class="src">59 lines &middot; 354 words &middot; 25 October 2025</span>
+            </div>
+          </div>
+        </details>
+        <details class="poem-item reveal" id="poem-23" data-lang="english" data-find data-kind="Poem" data-title="[Untitled — I cannot cry]" data-year="2025">
+          <summary class="poem-sum">
+            <span class="n">23</span>
+            <span class="p-title">[Untitled — I cannot cry]</span>
+            <span class="p-meta"><b>ENGLISH</b> &middot; 39 lines &middot; 221 words &middot; 25 October 2025 &middot; Collected Poems</span>
+            <span class="p-more" aria-hidden="true"></span>
+          </summary>
+          <div class="poem-body">
+            <p class="poem-text">I cannot cry
+a previous character i crafted
+looked down upon it
+calling it a tool for manipulation
+proclaiming it's use in winning
+accompanied with astounding proof
+so it buried it
+not out of destruction but preservation
+in its ethical duty
+it's a welcome change
+but a switch that cannot be overturned
+at this point I ask,
+why can't I cry alone?
+why can't i sit in my despair
+with no one around
+to be manipulated
+or played with.
+
+why can't I sit in my car
+without remembering the prison it used to be
+why can't I sleep in my bed
+without remembering the years of neglect
+why can I see my contemporaries
+and not be filled with rage at my treatment
+why can't I just stop
+why can't I stop and live
+my life is waiting
+the world has not stopped moving
+there is beauty to be seen
+there is beauty to be heard
+there is beauty to be felt
+
+for I can't see an end
+and I can't remember my beginning
+so how am I sure i even here?
+is this poem the only way to prove my existence?
+does the coffee I just drank not exist because it is finished?
+does love not exist because the relationship is over?
+these questions plague me while my assignments await me.</p>
+            <div class="poem-foot">
+              <a href="#poem-23" aria-label="Link to [Untitled — I cannot cry]">#poem-23</a>
+              <span class="tag">Collected Poems</span>
+              <span class="src">39 lines &middot; 221 words &middot; 25 October 2025</span>
+            </div>
+          </div>
+        </details>
+        <details class="poem-item reveal" id="poem-24" data-lang="english" data-find data-kind="Poem" data-title="The Pond of Sorrows" data-year="2025">
+          <summary class="poem-sum">
+            <span class="n">24</span>
+            <span class="p-title">The Pond of Sorrows</span>
+            <span class="p-meta"><b>ENGLISH</b> &middot; 17 lines &middot; 117 words &middot; 25 October 2025 &middot; Collected Poems</span>
+            <span class="p-more" aria-hidden="true"></span>
+          </summary>
+          <div class="poem-body">
+            <p class="poem-text">my pond of sorrows awaits my arrival
+the frogs of my destruction croak,
+the birds of my despair chirp
+the rabbits of my vices scuttle around.
+this used to be an ocean,
+for an observer they marvel at the sheer size of it,
+they don't know the buckets of hope it has taken to shrink it.
+i sit down and think,
+i sit down and think,
+i sit down in the pond of sorrows
+dissolving myself of worldly issues,
+I can't sit still
+I can't lie on my bed
+I can't see beyond the past
+the pond of sorrows has taken another victim,
+the dogs of hope turn into mongrels of pity
+and boy do they bark.</p>
+            <div class="poem-foot">
+              <a href="#poem-24" aria-label="Link to The Pond of Sorrows">#poem-24</a>
+              <span class="tag">Collected Poems</span>
+              <span class="src">17 lines &middot; 117 words &middot; 25 October 2025</span>
+            </div>
+          </div>
+        </details>
+        <details class="poem-item reveal" id="poem-25" data-lang="english hindi" data-find data-kind="Poem" data-title="Fallacy of Belief in a System" data-year="2026">
+          <summary class="poem-sum">
+            <span class="n">25</span>
+            <span class="p-title">Fallacy of Belief in a System</span>
+            <span class="p-meta"><b>ENGLISH / HINDI</b> &middot; 6 lines &middot; 31 words &middot; Apr 2026 &middot; EVOLVED HTML source</span>
+            <span class="p-more" aria-hidden="true"></span>
+          </summary>
+          <div class="poem-body">
+            <p class="poem-text">So deeply entrenched lies patriarchy
+The participants and the victims
+Both realise the gravity
+But are conspiratorious at most
+They lie and cheat
+Using the tools of the ones they oppose</p>
+            <div class="poem-foot">
+              <a href="#poem-25" aria-label="Link to Fallacy of Belief in a System">#poem-25</a>
+              <span class="tag">EVOLVED HTML source</span>
+              <span class="src">6 lines &middot; 31 words &middot; Apr 2026</span>
+            </div>
+          </div>
+        </details>
+        <details class="poem-item reveal" id="poem-26" data-lang="english" data-find data-kind="Poem" data-title="The Observer Poem" data-year="2026">
+          <summary class="poem-sum">
+            <span class="n">26</span>
+            <span class="p-title">The Observer Poem</span>
+            <span class="p-meta"><b>ENGLISH</b> &middot; 11 lines &middot; 43 words &middot; May 2026 &middot; EVOLVED HTML source</span>
+            <span class="p-more" aria-hidden="true"></span>
+          </summary>
+          <div class="poem-body">
+            <p class="poem-text">i see everything
 i intervene rarely
 because intervening,
 is an act which destroys the
@@ -1029,32 +2413,383 @@ these are not the problems of the observer.
 the silent observer observes all,
 resolves arrears, uses independently,
 observing and existing.</p>
-          <p class="src-meta">11 lines &middot; 43 words</p>
-          <p class="poem-date">MAY 2026 &mdash; SENT TO NIHARIKA AT 9:26AM</p>
-        </article>
-
-        <article class="poem reveal" id="poem-06" data-lang="multilingual" data-find data-kind="Poem" data-title="Dawn / Fire Series">
-          <div class="poem-top"><span class="n">06 <a class="anchor" href="#poem-06" aria-label="Link to poem 06">#</a></span><span class="lang">MULTILINGUAL</span></div>
-          <h3>DAWN / FIRE SERIES</h3>
-          <p class="poem-text">"dawn extinguishes the moon,
+            <div class="poem-foot">
+              <a href="#poem-26" aria-label="Link to The Observer Poem">#poem-26</a>
+              <span class="tag">EVOLVED HTML source</span>
+              <span class="src">11 lines &middot; 43 words &middot; May 2026</span>
+            </div>
+          </div>
+        </details>
+        <details class="poem-item reveal" id="poem-27" data-lang="multilingual" data-find data-kind="Poem" data-title="Dawn / Fire Series" data-year="2026">
+          <summary class="poem-sum">
+            <span class="n">27</span>
+            <span class="p-title">Dawn / Fire Series</span>
+            <span class="p-meta"><b>MULTILINGUAL</b> &middot; 7 lines &middot; 39 words &middot; May 2026 &middot; EVOLVED HTML source</span>
+            <span class="p-more" aria-hidden="true"></span>
+          </summary>
+          <div class="poem-body">
+            <p class="poem-text">"dawn extinguishes the moon,
 the life-giving fire burns the effigy,
 the bubble bursts when a child touches it."
 there is no guarantee of beauty
 creating something beautiful,
-but humans are simple creatures &mdash;
+but humans are simple creatures —
 we decide the value of beauty</p>
-          <p class="src-meta">7 lines &middot; 39 words</p>
-          <p class="poem-date">MAY 2026 &mdash; RECENT SERIES</p>
-        </article>
+            <div class="poem-foot">
+              <a href="#poem-27" aria-label="Link to Dawn / Fire Series">#poem-27</a>
+              <span class="tag">EVOLVED HTML source</span>
+              <span class="src">7 lines &middot; 39 words &middot; May 2026</span>
+            </div>
+          </div>
+        </details>
+        <details class="poem-item reveal" id="poem-28" data-lang="english" data-find data-kind="Poem" data-title="The Observer, The Nation, The Laws" data-year="2026">
+          <summary class="poem-sum">
+            <span class="n">28</span>
+            <span class="p-title">The Observer, The Nation, The Laws</span>
+            <span class="p-meta"><b>ENGLISH</b> &middot; 49 lines &middot; 235 words &middot; 2026 &middot; Semantic Observatory dataset</span>
+            <span class="p-more" aria-hidden="true"></span>
+          </summary>
+          <div class="poem-body">
+            <p class="poem-text">[THE OBSERVER]
+Sit and eat, stand and clean.
+Cook for slaves, and stay unseen.
+Make no noise, make no sound.
+Keep your head directed to the ground.
+Do what you're told, do what's right.
+Or they will make sure you suffer tonight.
+
+[THE NATION]
+The men in uniforms stand tall and proud,
+Their voices carry, sharp and loud.
+But beneath the stars, in the quiet night,
+A mother weeps, out of sight.
+
+[THE LAWS]
+The book of rules is thick and cold,
+Written by men, both powerful and old.
+We follow the lines, we walk the path,
+Afraid to incur the righteous wrath.
+
+[THE DIVINE]
+When probability collapses into form,
+And the chaos gathers in the storm.
+The micro becomes the macro,
+And the gods emerge from below.
+
+[THE LABORER]
+A shift ends, a shift begins.
+We carry the weight of invisible sins.
+The hands are calloused, the back is bent,
+Until the final hour is spent.
+
+[THE SYSTEM]
+Macro organisations govern the small,
+Building a cage, an invisible wall.
+A moral boundary we dare not cross,
+Lest we become the ultimate loss.
+
+[THE MIND]
+The associative cognition spins,
+A web of thoughts where life begins.
+In the semantic field, we drift and dream,
+Caught forever in the silent stream.
+
+[THE PARADOX]
+A divine impossibility takes root,
+The tree of logic bears no fruit.
+Objective reality begins to bend,
+As we approach the sudden end.</p>
+            <div class="poem-foot">
+              <a href="#poem-28" aria-label="Link to The Observer, The Nation, The Laws">#poem-28</a>
+              <span class="tag">Semantic Observatory dataset</span>
+              <span class="src">49 lines &middot; 235 words &middot; 2026</span>
+            </div>
+          </div>
+        </details>
+        <details class="poem-item reveal" id="poem-29" data-lang="hindi urdu" data-find data-kind="Poem" data-title="Maut ka Mela (stage text)" data-year="2026">
+          <summary class="poem-sum">
+            <span class="n">29</span>
+            <span class="p-title">Maut ka Mela (stage text)</span>
+            <span class="p-meta"><b>HINDI / URDU</b> &middot; 81 lines &middot; 241 words &middot; 2026 &middot; jashn-e-mrityu</span>
+            <span class="p-more" aria-hidden="true"></span>
+          </summary>
+          <div class="poem-body">
+            <p class="poem-text">maut ka mela
+band hoke,
+ikhtala hogaya hai.
+
+Maidaan pe ab,
+mrityu ko sankoch
+aur zindagi ko santushti
+puraskaar mei mili hai.
+
+ikaagrit, mai apna dhyaan karta hu.
+sochta, mai aaj ka schedule hu.
+maut ke mele se
+zindagi ka rangmanch
+chheen liya gaya hai.
+
+aakarshit, naya event karta hai.
+aaj maidan mein
+sammelan hai.
+aaj mela apna kaaryakram
+sampradaanit karta hai.
+
+aajao aajao
+zindagi ki jeet hui hai.
+
+
+maut ki chunauti,
+ab baandhti nahi hai insaniyat ko.
+
+achanak arthi ka
+bhayanak bhaav
+chhuppi chetavni nahi,
+dhaaredaar dhokha nahi,
+ess elaaj ka faaidemand
+ghaav hai.
+
+Ik ijaazat,
+Jabardast jokhim,
+Kalpanaik kathputliya,
+Laashein Maine Nahi
+Option Qyu Reh Sakti.
+
+Tab Ulti,
+Vyakti-vyaktiya War,
+Xahir Yun Zehar
+talaashti hai.
+
+Agar zindagi aur maut,
+dono,
+ek doosre ke opening acts hai,
+toh uske aage kya hai?
+uske aage kaha jaaenge?
+kya uske aage soch daiyra bhi chun paaegi?
+
+na prashna
+na uttar
+na jeevan
+na naash
+na andhkaar
+aur na hi ugta savera,
+ye sab hai hi kal ka jhamela.
+
+mai baitha hu aaj,
+aur pichli baar,
+dono mei stag.
+
+ek roshni ki kiran ka intezaar kar,
+jeeti hui zindagi ke cfl ko
+sooraj maanlena,
+kab jaanleva ban lega.
+
+Tab na hi samay
+ki zaroorat,
+aur na hi gaermojoodgi.
+
+
+Par kamal ka rangmanch hai,
+zindagi aur maut ki jugalbandi
+jeevan aur vinaash ka judna,
+vikaas aur maut ka shaamil hona
+aaj ke kaaryakram mei likha hai,
+kya aaj zindagi ki hi jeet hui hai?</p>
+            <div class="poem-foot">
+              <a href="#poem-29" aria-label="Link to Maut ka Mela (stage text)">#poem-29</a>
+              <span class="tag">jashn-e-mrityu</span>
+              <span class="src">81 lines &middot; 241 words &middot; 2026</span>
+            </div>
+          </div>
+        </details>
+        <details class="poem-item reveal" id="poem-30" data-lang="english" data-find data-kind="Poem" data-title="I — VII (a poem in seven parts)" data-year="9999">
+          <summary class="poem-sum">
+            <span class="n">30</span>
+            <span class="p-title">I — VII (a poem in seven parts)</span>
+            <span class="p-meta"><b>ENGLISH</b> &middot; 163 lines &middot; 694 words &middot; Undated &middot; poem-site-final-3.html</span>
+            <span class="p-more" aria-hidden="true"></span>
+          </summary>
+          <div class="poem-body">
+            <p class="poem-text">[I]
+the reason for my displeasure towards suicide
+is not a denial for the effect of mental health
+nor is it a belief in its cowardice,
+though some are cowards —
+to label all as such would be dumb,
+
+one that is in a prison of itself
+constructed by words of passerbys
+but the shackles hold truer than the words of the ones around
+not one day passes that one destroys and constructs
+the feeling stays,
+it takes that yearning,
+one that eats perception
+to truly take away the control over
+Death herself
+
+the one tailored to each person
+one that defines a life, sometimes
+one that destroys a family, other times
+
+i sit and ask,
+is taking control over this event truly human?
+what normalises our lives?
+how we die?
+
+[II]
+for dreams to die in peace?
+that morbid fantasy encapsulates the world
+but destroying this chrysalis
+is looked down upon
+because of stigma?
+
+that truly details the disgust for the regressive times we live in,
+regressive not relative to its existence
+but to the potential it holds.
+
+death is declared taboo
+and participation requires special situations,
+if done legally —
+otherwise there is no other market more diverse
+shops with something for everyone can truly only
+exist for death and sex.
+
+daily destruction of morality
+presented as news and bits
+the ethics of the world
+and the morality of self
+lies decaying,
+just like the victims.
+
+[IV]
+Evil
+it is a word of contempt
+of deranged obsession
+of crazed regression
+and assimilation of the
+foundation of human emotion.
+
+Evil
+it stays a compliment
+for the victors of capitalism
+for whom the olympians idolise
+for whom the world looks up to
+these deranged lizards sit and stroll
+while their victims
+weep and bawl.
+
+[V]
+a few brave soldiers
+are what's left of the world
+the challengers of change
+change for the worse
+change that decimates
+and degrades
+
+they lie around the battleground
+they sleep with the nuance they used to keep
+their ideas lay in rooms and meetings
+but without the touch of the artist
+they stay without the credibility they used to keep
+
+they stay under the ground
+under the palace and have since only
+been used for carelessness, justification.
+
+the victors of capitalism devour their victims
+not as literal but far more brutal
+they describe a price that's suicide.
+
+they desecrate the property
+elevate the economy
+and cry aloud about the change in the times
+and crimes on climb
+distracted by discounts on valentine's
+
+a coincidence of profit
+
+a belief in change is all one has
+change for the better
+change that elevates
+and upgrades.
+
+but that change is ultimately
+scrutinized
+by the puppets of the ones
+who hold the strings
+on top of having the means
+they have the teams to completely
+eradicate and then stylize
+the revolution that should hang them
+
+they make that their next victim
+and that lies decorated
+on the very battleground
+for change.
+
+[VI]
+melody on top of drums
+feelings on top of situations
+risk on top of romanticization
+and the destruction of a problem
+
+this is the thinking which raises
+but carries the capacity to raze
+there is not one problem
+that sufficiently describes
+the burning boat we steer ourselves with
+
+I've been a willing participant
+in breaking bread with the victors
+the lizards who desecrate my very place
+
+i have sat, strewn about and collapsed
+in exhaustion at the willingness
+to capitalise on each opportunity
+irrespective of the consequence
+except ones on profit
+sometimes not even self.
+
+no longer am I a willing participant
+i dispel the tools and minimize my participation
+but realise with indignance
+i am a victor of capitalism
+i have and will feed the machine,
+the ultimate conqueror of hope.
+
+i am a human grown in filth
+and that filth is my comfort
+and I lay with this choice
+but that choice doesn't lay with me
+as i get distracted
+by the very bells which put me in thought.
+
+[VII]
+i come back and realise
+personal understanding
+and supporting the victims
+on personality
+is all I can do
+
+for to know how to trust
+one first has to trust.</p>
+            <div class="poem-foot">
+              <a href="#poem-30" aria-label="Link to I — VII (a poem in seven parts)">#poem-30</a>
+              <span class="tag">poem-site-final-3.html</span>
+              <span class="src">163 lines &middot; 694 words &middot; Undated</span>
+            </div>
+          </div>
+        </details>
       </div>
+      <p class="monitor-note">Sources: Collected Poems (poems.md) holds 23 titled poems, 14 of them dated June 2025; its footer cites 26. Four later poems come from EVOLVED HTML source notes (Kagaz, Fallacy of Belief in a System, The Observer Poem, Dawn / Fire Series). Maut ka Mela (stage text) comes from the jashn-e-mrityu README; The Observer, The Nation, The Laws is the eight-section dataset poem from Semantic Observatory; I &mdash; VII is from poem-site-final-3.html. Language tags overlap, so a Hindi / Urdu poem matches both filters. Markdown emphasis was converted to plain text and the eye symbol dropped from the A Child title.</p>
     </div>
   </section>
 
-  <!-- 04 SIGNALS -->
+  <!-- 05 SIGNALS -->
   <section class="sec" id="signals" aria-labelledby="t-signals">
     <div class="wrap">
       <header class="sec-head reveal">
-        <div class="sec-num">04 / SIGNALS</div>
+        <div class="sec-num">05 / SIGNALS</div>
         <div>
           <p class="sec-kicker">RAW SIGNAL EXTRACTION</p>
           <h2 class="sec-title" id="t-signals">WHAT THE<br>CHATS REVEAL</h2>
@@ -1108,11 +2843,11 @@ we decide the value of beauty</p>
     </div>
   </section>
 
-  <!-- 05 PROFILE -->
+  <!-- 06 PROFILE -->
   <section class="sec" id="profile" aria-labelledby="t-profile">
     <div class="wrap">
       <header class="sec-head reveal">
-        <div class="sec-num">05 / SPECIFICATION</div>
+        <div class="sec-num">06 / SPECIFICATION</div>
         <div>
           <p class="sec-kicker">SYSTEM SPECIFICATIONS</p>
           <h2 class="sec-title" id="t-profile">THE<br>PROFILE</h2>
@@ -1164,11 +2899,11 @@ we decide the value of beauty</p>
     </div>
   </section>
 
-  <!-- 06 VOLTAGE -->
+  <!-- 07 VOLTAGE -->
   <section class="sec" id="voltage" aria-labelledby="t-voltage">
     <div class="wrap">
       <header class="sec-head reveal">
-        <div class="sec-num">06 / REGULATION</div>
+        <div class="sec-num">07 / REGULATION</div>
         <div>
           <p class="sec-kicker">REGULATION SYSTEMS</p>
           <h2 class="sec-title" id="t-voltage">THE VOLTAGE<br>THEORY</h2>
@@ -1202,11 +2937,11 @@ we decide the value of beauty</p>
     </div>
   </section>
 
-  <!-- 07 STATE MONITOR -->
+  <!-- 08 STATE MONITOR -->
   <section class="sec" id="monitor" aria-labelledby="t-monitor">
     <div class="wrap">
       <header class="sec-head reveal">
-        <div class="sec-num">07 / MONITOR</div>
+        <div class="sec-num">08 / MONITOR</div>
         <div>
           <p class="sec-kicker">ENTRY FRAGMENTS &mdash; 2023&mdash;2026</p>
           <h2 class="sec-title" id="t-monitor">THE RUNNING<br>STATE MONITOR</h2>
@@ -1297,11 +3032,11 @@ else has been taken"</p>
     </div>
   </section>
 
-  <!-- 08 SYSTEMS -->
+  <!-- 09 SYSTEMS -->
   <section class="sec" id="systems" aria-labelledby="t-systems">
     <div class="wrap">
       <header class="sec-head reveal">
-        <div class="sec-num">08 / EXTERNALISED</div>
+        <div class="sec-num">09 / EXTERNALISED</div>
         <div>
           <p class="sec-kicker">THE FOUR MODES, SHIPPED</p>
           <h2 class="sec-title" id="t-systems">THE ARCHITECTURE,<br>EXTERNALISED</h2>
@@ -1466,11 +3201,11 @@ else has been taken"</p>
     </div>
   </section>
 
-  <!-- 09 REFERENCE -->
+  <!-- 10 REFERENCE -->
   <section class="sec" id="reference" aria-labelledby="t-reference">
     <div class="wrap">
       <header class="sec-head reveal">
-        <div class="sec-num">09 / REFERENCE</div>
+        <div class="sec-num">10 / REFERENCE</div>
         <div>
           <p class="sec-kicker">GLOSSARY &middot; COLOPHON</p>
           <h2 class="sec-title" id="t-reference">GLOSSARY<br>&amp; BUILD</h2>
@@ -1484,7 +3219,7 @@ else has been taken"</p>
           <dl class="glossary">
           <div id="g-architecture" data-find data-kind="Concept" data-title="Cognitive architecture">
             <dt><a href="#g-architecture">Cognitive architecture <span class="anchor" aria-hidden="true">#</span></a></dt>
-            <dd>The whole document: four substrates, a relational map, a compression archive, raw signals, an operating profile, a regulation theory and a running state monitor.<span class="where">Found in: <a href="#architecture">01 Architecture</a> &middot; <a href="#relations">02 Relations</a> &middot; <a href="#voltage">06 Voltage Theory</a></span></dd>
+            <dd>The whole document: four substrates, a relational map, a compression archive, raw signals, an operating profile, a regulation theory and a running state monitor.<span class="where">Found in: <a href="#architecture">01 Architecture</a> &middot; <a href="#relations">02 Relations</a> &middot; <a href="#voltage">07 Voltage Theory</a></span></dd>
           </div>
           <div id="g-recursive" data-find data-kind="Concept" data-title="Recursive cognition">
             <dt><a href="#g-recursive">Recursive cognition <span class="anchor" aria-hidden="true">#</span></a></dt>
@@ -1492,7 +3227,7 @@ else has been taken"</p>
           </div>
           <div id="g-compression" data-find data-kind="Concept" data-title="Symbolic compression">
             <dt><a href="#g-compression">Symbolic compression <span class="anchor" aria-hidden="true">#</span></a></dt>
-            <dd>Poems as compression algorithms: what cannot be said in prose is collapsed into image, across English, Hindi and Urdu.<span class="where">Found in: <a href="#mode-02">Mode 02</a> &middot; <a href="#archive">03 Compression Archive</a> &middot; <a href="#r-mywork">The Working System</a></span></dd>
+            <dd>Poems as compression algorithms: what cannot be said in prose is collapsed into image, across English, Hindi and Urdu.<span class="where">Found in: <a href="#mode-02">Mode 02</a> &middot; <a href="#archive">04 Compression Archive</a> &middot; <a href="#r-mywork">The Working System</a></span></dd>
           </div>
           <div id="g-bandwidth" data-find data-kind="Concept" data-title="Associative bandwidth">
             <dt><a href="#g-bandwidth">Associative bandwidth <span class="anchor" aria-hidden="true">#</span></a></dt>
@@ -1500,11 +3235,11 @@ else has been taken"</p>
           </div>
           <div id="g-systems" data-find data-kind="Concept" data-title="Systems-thinking">
             <dt><a href="#g-systems">Systems-thinking <span class="anchor" aria-hidden="true">#</span></a></dt>
-            <dd>Mapping the club, relationships, music and bodies as systems that can be modelled, intervened in, or deliberately left alone.<span class="where">Found in: <a href="#mode-03">Mode 03</a> &middot; <a href="#profile">05 Profile</a> &middot; <a href="#r-s-p">Stars & Pines V2</a></span></dd>
+            <dd>Mapping the club, relationships, music and bodies as systems that can be modelled, intervened in, or deliberately left alone.<span class="where">Found in: <a href="#mode-03">Mode 03</a> &middot; <a href="#profile">06 Profile</a> &middot; <a href="#r-s-p">Stars & Pines V2</a></span></dd>
           </div>
           <div id="g-engine" data-find data-kind="Concept" data-title="Meaning extraction engine">
             <dt><a href="#g-engine">Meaning extraction engine <span class="anchor" aria-hidden="true">#</span></a></dt>
-            <dd>The environmental dependency: the system needs conceptual emergence, symbolic movement and alive interaction, or it retreats.<span class="where">Found in: <a href="#mode-04">Mode 04</a> &middot; <a href="#voltage">06 Voltage Theory</a></span></dd>
+            <dd>The environmental dependency: the system needs conceptual emergence, symbolic movement and alive interaction, or it retreats.<span class="where">Found in: <a href="#mode-04">Mode 04</a> &middot; <a href="#voltage">07 Voltage Theory</a></span></dd>
           </div>
           <div id="g-relational" data-find data-kind="Concept" data-title="Relational cognition map">
             <dt><a href="#g-relational">Relational cognition map <span class="anchor" aria-hidden="true">#</span></a></dt>
@@ -1516,15 +3251,15 @@ else has been taken"</p>
           </div>
           <div id="g-voltage" data-find data-kind="Concept" data-title="Voltage theory">
             <dt><a href="#g-voltage">Voltage theory <span class="anchor" aria-hidden="true">#</span></a></dt>
-            <dd>Regulation, not escapism: substances lower outward escalation and internal recursive pressure; the cognition originates internally, not chemically.<span class="where">Found in: <a href="#voltage">06 Voltage Theory</a> &middot; <a href="#profile">05 Profile</a></span></dd>
+            <dd>Regulation, not escapism: substances lower outward escalation and internal recursive pressure; the cognition originates internally, not chemically.<span class="where">Found in: <a href="#voltage">07 Voltage Theory</a> &middot; <a href="#profile">06 Profile</a></span></dd>
           </div>
           <div id="g-archive" data-find data-kind="Concept" data-title="Compression archive">
             <dt><a href="#g-archive">Compression archive <span class="anchor" aria-hidden="true">#</span></a></dt>
-            <dd>Six selected poems from the corpus, filterable by English, Hindi, Urdu and multilingual.<span class="where">Found in: <a href="#archive">03 Compression Archive</a></span></dd>
+            <dd>Thirty poem texts from the collected poems file, the later HTML sources, stage and dataset texts, plus I &mdash; VII. Each opens in full; all are filterable by language and searchable word for word.<span class="where">Found in: <a href="#archive">04 Compression Archive</a></span></dd>
           </div>
           <div id="g-monitor" data-find data-kind="Concept" data-title="Running state monitor">
             <dt><a href="#g-monitor">Running state monitor <span class="anchor" aria-hidden="true">#</span></a></dt>
-            <dd>The journal as a state log: 237 dated entries in the export, with eight fragments quoted here by year.<span class="where">Found in: <a href="#monitor">07 State Monitor</a> &middot; <a href="#s-journal">Signal: The Journal as System</a></span></dd>
+            <dd>The journal as a state log: 237 dated entries in the export, with eight fragments quoted here by year.<span class="where">Found in: <a href="#monitor">08 State Monitor</a> &middot; <a href="#s-journal">Signal: The Journal as System</a></span></dd>
           </div>
           </dl>
         </div>
@@ -1537,9 +3272,10 @@ else has been taken"</p>
             <div><dt>Document</dt><dd>Compiled 12 May 2026 by Swapnil S. Karki, B.Des UX/UI, Noida</dd></div>
             <div><dt>v5 build</dt><dd>25 Dec 2026 &middot; single-file HTML, CSS and JS, no external requests, no external fonts, no backend</dd></div>
             <div><dt>Archive source</dt><dd>Journal export (entries.csv): 237 dated rows, 27 Aug 2023 to 12 May 2026, 57,957 words, 4 rows with images</dd></div>
+            <div><dt>Poetry source</dt><dd>30 full texts, 1,207 lines, 5,556 words: Collected Poems (poems.md) 23; EVOLVED HTML source notes 4; jashn-e-mrityu stage text 1; Semantic Observatory dataset poem 1; I &mdash; VII (poem-site-final-3.html) 1. The poems.md footer cites 26 poems; 23 titled poems are present in the file.</dd></div>
             <div><dt>Systems source</dt><dd>9 public repositories on github.com/swappy-ops; repo and live links checked 25 Dec 2026</dd></div>
-            <div><dt>Counting rule</dt><dd>Words are alphanumeric tokens; poem and fragment word counts cover quoted words only. The original document cites 238 entries; the export holds 237 dated rows.</dd></div>
-            <div><dt>Changed in v5</dt><dd>Merged the two relational lists into one eight-person map; replaced presentational percentages with counted telemetry; added full-text search, deep links, language and year filters, repository specifications, a glossary and this colophon.</dd></div>
+            <div><dt>Counting rule</dt><dd>Journal words are alphanumeric tokens across the 237 dated rows; fragment counts cover quoted words only. The original document cites 238 entries; the export holds 237 dated rows. Poem counts cover each full text; language tags overlap so a poem can match more than one language filter.</dd></div>
+            <div><dt>Changed in v5</dt><dd>Merged the two relational lists into one eight-person map; replaced presentational percentages with counted telemetry; expanded the archive from 6 excerpts to 30 full poem texts; added a visual timeline, full-text search, deep links, language and year filters, expandable poems, repository specifications, a glossary and this colophon.</dd></div>
             <div><dt>Links</dt><dd><a href="../web-artefacts/earlier/swapnil-evolved.html" style="color:var(--ice)">EVOLVED</a> &middot; <a href="https://swappy-ops.github.io/FinalPortfolio/artefacts/cognition/index.html" target="_blank" rel="noopener" style="color:var(--ice)">COGNITION v4 &nearr;</a> &middot; <a href="./" style="color:var(--ice)">v5</a></dd></div>
           </dl>
         </aside>
@@ -1710,7 +3446,7 @@ else has been taken"</p>
 
   /* ---------- poem filters ---------- */
   var filterButtons = Array.prototype.slice.call(document.querySelectorAll('.chip[data-filter]'));
-  var poems = Array.prototype.slice.call(document.querySelectorAll('.poem'));
+  var poems = Array.prototype.slice.call(document.querySelectorAll('.poem-item'));
   var statusEl = document.getElementById('filterStatus');
   function applyPoemFilter(filter){
     filterButtons.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-filter') === filter ? 'true' : 'false'); });
@@ -1725,6 +3461,14 @@ else has been taken"</p>
   }
   filterButtons.forEach(function(btn){
     btn.addEventListener('click', function(){ applyPoemFilter(btn.getAttribute('data-filter')); });
+  });
+  var poemToggleBtns = Array.prototype.slice.call(document.querySelectorAll('[data-poem-toggle]'));
+  poemToggleBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var open = btn.getAttribute('data-poem-toggle') === 'open';
+      poems.forEach(function(item){ if (!item.hidden) item.open = open; });
+      poemToggleBtns.forEach(function(b){ b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+    });
   });
 
   /* ---------- year filters (state monitor) ---------- */
@@ -1890,7 +3634,7 @@ else has been taken"</p>
       var key = el.getAttribute('data-rel');
       if (selectRelByKeyFn) selectRelByKeyFn(key);
     }
-    if (el.classList.contains('poem')) applyPoemFilter('all');
+    if (el.classList.contains('poem-item')) { applyPoemFilter('all'); if (el.tagName === 'DETAILS') el.open = true; }
     if (el.classList.contains('entry')) applyYearFilter('all');
     var hiddenAncestor = el.closest('[hidden]');
     if (hiddenAncestor) hiddenAncestor.hidden = false;
