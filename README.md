@@ -6,21 +6,22 @@ Every file's original path, byte size, and SHA-256 is recorded in `manifest.json
 
 Browse the files at [swappy-ops.github.io/PHONEDATA](https://swappy-ops.github.io/PHONEDATA/).
 
-## Where this sits
+This repository also serves the investigation-room build — evidence wall, examination bench, timeline, COGNITION v5 and catalogue — merged here from the former `csi-roomj` mirror on 2026-12-26.
 
-The `D:\phonme` archive has one canonical entry point and three public surfaces:
+## Artefact integrity
 
-| Surface | Role |
-| --- | --- |
-| [PHONEDATA-paper-room](https://swappy-ops.github.io/PHONEDATA-paper-room/) | Canonical entry point: evidence wall, examination table, timeline, catalogue, and Evidence orbits survey chart |
-| [PHONEDATA/cognition-v5](https://swappy-ops.github.io/PHONEDATA/cognition-v5/) (this repo) | Canonical full COGNITION v5 document |
-| [phonme-atlas](https://swappy-ops.github.io/phonme-atlas/) | Kept quantitative data portrait and Hinglish voice bench |
+The sixteen archive artefacts are committed here byte-identical to the canonical public archive ([swappy-ops/PHONEDATA](https://github.com/swappy-ops/PHONEDATA)); their original path, byte size and SHA-256 live in `manifest.json`.
 
-`swappy-ops/Obsidian` is a private vault for backup and sync, not a public surface.
+`assets/binserve.js` re-verifies identity at load time:
+
+- **Byte-level artefacts** (`academic/scratch-games-guide.pdf`, `experience/resume.pdf`, `experience/resume-internshala.pdf`, `web-artefacts/stars-and-pines/stars-and-pines-operations-pack.zip`) are fetched, SHA-256-digested with WebCrypto and compared against the manifest values recorded in `assets/evidence.js` before anything is served — "Open original" links and the examination bench's original pane deliver the byte-identical artefact or refuse it and point to the canonical copy.
+- **HTML artefacts** (protest protocol, Kasar, DigiDhaara, Stars & Pines, earlier builds) are served from this build directly.
+
+The originals are never modified; `manifest.json` stays the identity document.
 
 ## Hosted build: COGNITION v5
 
-[COGNITION v5](https://swappy-ops.github.io/PHONEDATA/cognition-v5/) is the canonical single-file document hosted in this repo at `cognition-v5/index.html`, separate from the 15 phone-dump files above and not listed in `manifest.json`. It evolves the earlier EVOLVED page (`web-artefacts/earlier/swapnil-evolved.html`) and COGNITION v4, merges the relational map, replaces the presentational metrics with counts from the journal export, and groups nine public repositories under the four sections they relate to. v5 also expands the archive from 6 excerpts to 30 full poem texts (23 from Collected Poems, 4 later EVOLVED sources, the jashn-e-mrityu stage text, the Semantic Observatory dataset poem and I - VII), adds a two-track timeline (the 6 relational phases and a dated milestone list with a 237-entry year chart), an interactive full-viewport orbit display with real entry links (drag, zoom, hover, click to open, pulse, speed, pause), full-text search (`/` or Ctrl+K), direct links for every person, poem, signal, journal entry, system and concept, language and year filters, expandable poems, repository notes, an index, a glossary and a colophon. Source: `cognition-v5/index.html`.
+[COGNITION v5](https://swappy-ops.github.io/PHONEDATA/cognition-v5/) is a new single-file build hosted in this repo at `cognition-v5/index.html`, separate from the 15 phone-dump files above and not listed in `manifest.json`. It evolves the earlier EVOLVED page (`web-artefacts/earlier/swapnil-evolved.html`) and COGNITION v4, merges the relational map, replaces the presentational metrics with counts from the journal export, and groups nine public repositories under the four sections they relate to. v5 also expands the archive from 6 excerpts to 30 full poem texts (23 from Collected Poems, 4 later EVOLVED sources, the jashn-e-mrityu stage text, the Semantic Observatory dataset poem and I - VII), adds a two-track timeline (the 6 relational phases and a dated milestone list with a 237-entry year chart), an interactive full-viewport orbit display with real entry links (drag, zoom, hover, click to open, pulse, speed, pause), full-text search (`/` or Ctrl+K), direct links for every person, poem, signal, journal entry, system and concept, language and year filters, expandable poems, repository notes, an index, a glossary and a colophon. Source: `cognition-v5/index.html`.
 
 ## Contents
 

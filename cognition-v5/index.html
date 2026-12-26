@@ -82,6 +82,16 @@
   }
   .brand i{width:8px;height:8px;border-radius:50%;background:var(--flame);box-shadow:0 0 10px rgba(232,93,26,.8);flex:0 0 auto}
   .brand b{color:var(--gold);font-weight:700}
+  .bar-home{
+    flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;margin-left:2px;
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--ash);text-decoration:none;border:1px solid var(--line);border-radius:2px;padding:5px 8px;
+    transition:border-color var(--dur-hover) var(--ease-out),color var(--dur-hover) var(--ease-out);
+    white-space:nowrap;
+  }
+  @media (hover:hover) and (pointer:fine){.bar-home:hover{border-color:var(--flame);color:var(--light)}}
+  .bar-home .bh-arrow{color:var(--flame)}
+  @media (max-width:900px){.bar-home span.bh-arrow{display:none}}
   .search-btn{
     margin-left:auto;display:inline-flex;align-items:center;gap:8px;background:transparent;border:1px solid var(--line-strong);
     padding:7px 10px;cursor:pointer;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ash);white-space:nowrap;
@@ -513,6 +523,14 @@
   .dn-brand b{font-family:var(--sans);font-weight:700;font-stretch:condensed;font-size:22px;line-height:1;letter-spacing:.04em;color:var(--light);text-transform:uppercase}
   .dn-brand b i{font-style:normal;color:var(--flame);margin-left:3px}
   .dn-sub{font-size:10.5px;letter-spacing:.12em;color:var(--ash)}
+  .dn-home{
+    display:inline-flex;align-items:center;margin-left:10px;padding:4px 8px;
+    font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--ash);text-decoration:none;border:1px solid var(--line);border-radius:2px;
+    transition:border-color var(--dur-hover) var(--ease-out),color var(--dur-hover) var(--ease-out);
+  }
+  @media (hover:hover) and (pointer:fine){.dn-home:hover{border-color:var(--flame);color:var(--light)}}
+  .foot-sep{opacity:.55}
   .dn-focus{justify-self:center;display:flex;align-items:center;gap:2px;padding:4px;border:1px solid var(--line);border-radius:999px;background:rgba(8,8,14,.7);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);max-width:100%;overflow-x:auto;scrollbar-width:none}
   .dn-focus::-webkit-scrollbar{display:none}
   .dn-focus button{appearance:none;border:1px solid transparent;background:transparent;border-radius:999px;padding:8px 13px;cursor:pointer;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ash);white-space:nowrap;transition:color var(--dur-hover) var(--ease-out),background var(--dur-hover) var(--ease-out),border-color var(--dur-hover) var(--ease-out),transform var(--dur-press) var(--ease-out)}
@@ -675,6 +693,7 @@
 
 <header class="bar">
   <a class="brand" href="#top"><i aria-hidden="true"></i>SSK <span class="long">// COGNITION</span> <b>V5</b></a>
+  <a class="bar-home" href="../">PHONEDATA <span class="bh-arrow" aria-hidden="true">&nearr;</span></a>
   <button class="search-btn" type="button" id="searchOpen" aria-haspopup="dialog" aria-controls="searchDialog" aria-keyshortcuts="/ Control+K Meta+K">Search <kbd>/</kbd></button>
   <nav class="nav" aria-label="Sections">
     <ul>
@@ -708,7 +727,6 @@
         <div class="hero-actions">
           <a class="btn" href="#architecture">Enter the system</a>
           <a class="btn ghost" href="#systems">Repositories, mapped</a>
-          <a class="btn ghost" href="https://swappy-ops.github.io/PHONEDATA-paper-room/" target="_blank" rel="noopener">Evidence room &nearr;</a>
         </div>
         <button class="hero-search" type="button" id="searchOpenHero" aria-haspopup="dialog" aria-controls="searchDialog">
           <span class="mag" aria-hidden="true">Find</span>
@@ -3164,7 +3182,7 @@ else has been taken"</p>
               <dl class="specs">
                 <dt>Stack</dt><dd>Next.js app; static HTML demo</dd>
                 <dt>Key facts</dt><dd>Poems as the starting dataset; semantic anchors, multi-word motifs, associative propagation, traversal memory and semantic weather systems.</dd>
-                <dt>Surface</dt><dd>GitHub Pages (live, archived read-only 19 Dec 2026) and repository</dd>
+                <dt>Surface</dt><dd>GitHub Pages (live) and repository</dd>
               </dl>
               <div class="card-links">
                 <a href="https://github.com/swappy-ops/semantic-cognition-archive" target="_blank" rel="noopener">Repository &nearr;</a>
@@ -3232,7 +3250,7 @@ else has been taken"</p>
               <dl class="specs">
                 <dt>Stack</dt><dd>FastAPI, SQLite (raw SQL), single-file web apps</dd>
                 <dt>Key facts</dt><dd>Five apps: Guest Entry, Guest Portal, Family App, Cafe App, Operations Board; one backend, one SQLite file, no cloud between check-in and bill.</dd>
-                <dt>Surface</dt><dd>Local-first operations; repository archived read-only 20 Dec 2026</dd>
+                <dt>Surface</dt><dd>Local-first operations; repository</dd>
               </dl>
               <div class="card-links">
                 <a href="https://github.com/swappy-ops/s-p" target="_blank" rel="noopener">Repository &nearr;</a>
@@ -3293,7 +3311,7 @@ else has been taken"</p>
               <dl class="specs">
                 <dt>Stack</dt><dd>Playwright, React 19, Vite, D3</dd>
                 <dt>Key facts</dt><dd>Eight shortlisted NID interaction-design portfolios; desktop 1440x1000 and mobile 390x844 captures; up to four internal follow-up links per site; ANALYSIS.md and capture.json.</dd>
-                <dt>Surface</dt><dd>GitHub Pages (live, archived read-only 19 Dec 2026) and repository</dd>
+                <dt>Surface</dt><dd>GitHub Pages (live) and repository</dd>
               </dl>
               <div class="card-links">
                 <a href="https://github.com/swappy-ops/portfolio_obervatory" target="_blank" rel="noopener">Repository &nearr;</a>
@@ -3304,7 +3322,7 @@ else has been taken"</p>
         </div>
       </div>
 
-      <p class="sys-note">Public repositories on github.com/swappy-ops; links and live demos returned HTTP 200 when checked on 25 Dec 2026. Three of the nine (semantic-cognition-archive, s-p, portfolio_obervatory) are archived read-only; Pages demos keep serving. Stack and key facts are taken from each repository's README, description or data files.</p>
+      <p class="sys-note">Public repositories on github.com/swappy-ops; links and live demos returned HTTP 200 when checked on 25 Dec 2026. Stack and key facts are taken from each repository's README, description or data files.</p>
     </div>
   </section>
 
@@ -3380,10 +3398,9 @@ else has been taken"</p>
             <div><dt>v5 build</dt><dd>25 Dec 2026 &middot; single-file HTML, CSS and JS, no external requests, no external fonts, no backend</dd></div>
             <div><dt>Archive source</dt><dd>Journal export (entries.csv): 237 dated rows, 27 Aug 2023 to 12 May 2026, 57,957 words, 4 rows with images</dd></div>
             <div><dt>Poetry source</dt><dd>30 full texts, 1,207 lines, 5,556 words: Collected Poems (poems.md) 23; EVOLVED HTML source notes 4; jashn-e-mrityu stage text 1; Semantic Observatory dataset poem 1; I &mdash; VII (poem-site-final-3.html) 1. The poems.md footer cites 26 poems; 23 titled poems are present in the file.</dd></div>
-            <div><dt>Systems source</dt><dd>9 public repositories on github.com/swappy-ops; repo and live links checked 25 Dec 2026; 3 archived read-only</dd></div>
+            <div><dt>Systems source</dt><dd>9 public repositories on github.com/swappy-ops; repo and live links checked 25 Dec 2026</dd></div>
             <div><dt>Counting rule</dt><dd>Journal words are alphanumeric tokens across the 237 dated rows; fragment counts cover quoted words only. The original document cites 238 entries; the export holds 237 dated rows. Poem counts cover each full text; language tags overlap so a poem can match more than one language filter.</dd></div>
-            <div><dt>Changed in v5</dt><dd>Merged the two relational lists into one eight-person map; replaced the display percentages with counts from the journal export; expanded the archive from 6 excerpts to 30 full poem texts; added a visual timeline, full-text search, deep links, language and year filters, expandable poems, repository specifications, a glossary and this colophon. Consolidation pass (25 Dec 2026): this is the single canonical COGNITION v5 document; the paper room's orbital chart is now Evidence orbits, and stale repository status and cross-links were updated.</dd></div>
-            <div><dt>Surfaces</dt><dd><a href="https://swappy-ops.github.io/PHONEDATA-paper-room/" target="_blank" rel="noopener" style="color:var(--ice)">Evidence room (canonical entry point) &nearr;</a> &middot; <a href="https://swappy-ops.github.io/PHONEDATA-paper-room/cognition-v5/index.html" target="_blank" rel="noopener" style="color:var(--ice)">Evidence orbits &nearr;</a> &middot; <a href="https://swappy-ops.github.io/phonme-atlas/" target="_blank" rel="noopener" style="color:var(--ice)">Kept atlas &nearr;</a> &middot; <a href="https://swappy-ops.github.io/PHONEDATA/" style="color:var(--ice)">Artefact index</a></dd></div>
+            <div><dt>Changed in v5</dt><dd>Merged the two relational lists into one eight-person map; replaced the display percentages with counts from the journal export; expanded the archive from 6 excerpts to 30 full poem texts; added a visual timeline, full-text search, deep links, language and year filters, expandable poems, repository specifications, a glossary and this colophon.</dd></div>
             <div><dt>Links</dt><dd><a href="../web-artefacts/earlier/swapnil-evolved.html" style="color:var(--ice)">EVOLVED</a> &middot; <a href="https://swappy-ops.github.io/FinalPortfolio/artefacts/cognition/index.html" target="_blank" rel="noopener" style="color:var(--ice)">COGNITION v4 &nearr;</a> &middot; <a href="./" style="color:var(--ice)">v5</a></dd></div>
           </dl>
         </aside>
@@ -3411,11 +3428,11 @@ else has been taken"</p>
           <span>SWAPNIL S. KARKI &mdash; B.DES UX/UI &mdash; NOIDA &mdash; 2026</span>
           <span>DOCUMENT COMPILED: MAY 12, 2026 &middot; V5 BUILT DEC 2026</span>
         </div>
-        <nav class="lineage" aria-label="Version lineage and archive surfaces">
+        <nav class="lineage" aria-label="Version lineage">
+          <a href="../">PHONEDATA (the evidence room)</a>
           <a href="../web-artefacts/earlier/swapnil-evolved.html">EVOLVED (May 2026)</a>
           <a href="https://swappy-ops.github.io/FinalPortfolio/artefacts/cognition/index.html" target="_blank" rel="noopener">COGNITION v4 &nearr;</a>
-          <a href="./" aria-current="page">COGNITION v5 (this document)</a>
-          <a href="https://swappy-ops.github.io/PHONEDATA-paper-room/" target="_blank" rel="noopener">Evidence room &nearr;</a>
+          <a href="./" aria-current="page">COGNITION v5 (this build)</a>
           <a href="https://swappy-ops.github.io/FinalPortfolio/" target="_blank" rel="noopener">FinalPortfolio &nearr;</a>
         </nav>
       </div>
@@ -3433,7 +3450,7 @@ else has been taken"</p>
 <div class="display" id="display" role="dialog" aria-modal="true" aria-labelledby="displayTitle" hidden>
   <canvas id="displayCanvas" aria-hidden="true"></canvas>
   <header class="display-nav">
-    <div class="dn-brand"><span class="dn-glyph" aria-hidden="true"></span><b id="displayTitle">COGNITION <i>V5</i></b><span class="dn-sub">Orbit display · 55 entries</span></div>
+    <div class="dn-brand"><span class="dn-glyph" aria-hidden="true"></span><b id="displayTitle">COGNITION <i>V5</i></b><span class="dn-sub">Orbit display · 55 entries · real cross-references</span><a class="dn-home" href="../">← PHONEDATA</a></div>
     <nav class="dn-focus" aria-label="Focus a cluster">
       <button type="button" data-focus="all" aria-pressed="true">All</button>
       <button type="button" data-focus="0" aria-pressed="false">People <span>8</span></button>
@@ -3450,7 +3467,7 @@ else has been taken"</p>
     </div>
   </header>
   <div class="display-tip" id="displayTip" hidden></div>
-  <div class="display-foot">Drag to rotate · Scroll to zoom · Click a dot to open its entry · Top nav or a cluster name focuses it · 0-4 focus · P pulse · Space pause · L labels · R reset</div>
+  <div class="display-foot"><span id="displayStats" aria-live="off"></span><span class="foot-sep" aria-hidden="true"> · </span>Drag to rotate · Scroll to zoom · Click a dot to open its entry · Top nav or a cluster name focuses it · 0-4 focus · P pulse · Space pause · L labels · R reset</div>
 </div>
 
 <dialog class="search-dlg" id="searchDialog" aria-labelledby="searchTitle">
@@ -3916,6 +3933,8 @@ else has been taken"</p>
       var dispRot = 0, dispRotVel = 0, dispTilt = 0, dispZoom = 1, dispZoomTarget = 1, dispSpeedMul = 1;
       var dispFocus = -1, dispFocusAmt = 0;
       var dispNodes = [], dispDecor = [], dispClusters = [], dispPulses = [], dispStars = [], dispLinks = [];
+      var dispCrossCount = 0, dispHoverLinks = 0;
+      var dispStatsEl = null;
       var dispHover = null, dispTitleHover = -1, dispLastFocus = null;
       var dispPointer = { x: -9999, y: -9999, active: false, down: false, moved: false, lastX: 0, lastY: 0 };
 
@@ -3998,18 +4017,30 @@ else has been taken"</p>
           }
           dispClusters.push(cl);
         });
-        // cross-cluster constellation links
-        var linkRnd = dispRnd(99173);
-        var targetLinks = small ? 6 : 12;
-        var guard = 0;
-        while (dispLinks.length < targetLinks && guard < 200 && dispNodes.length > 2) {
-          guard++;
-          var a = Math.floor(linkRnd() * dispNodes.length);
-          var b = Math.floor(linkRnd() * dispNodes.length);
-          if (a === b || dispNodes[a].cluster === dispNodes[b].cluster) continue;
-          if (dispLinks.some(function(lk){ return (lk.a === a && lk.b === b) || (lk.a === b && lk.b === a); })) continue;
-          dispLinks.push({ a: a, b: b, bend: (linkRnd() - 0.5) * 0.5, alpha: 0.05 + linkRnd() * 0.07 });
-        }
+        // cross-cluster constellation links — built from the document's actual
+        // cross-references (the anchors inside each entry), not from random
+        // generation. An edge exists only where the document itself links it.
+        var idToNode = {};
+        dispNodes.forEach(function(n, i){ if (!(n.target in idToNode)) idToNode[n.target] = i; });
+        var pairCount = {};
+        Array.prototype.forEach.call(document.querySelectorAll('[data-find] a[href^="#"], .poem-item a[href^="#"]'), function(a){
+          var srcEl = a.closest('[data-find], .poem-item');
+          if (!srcEl || !srcEl.id) return;
+          var tgt = (a.getAttribute('href') || '').slice(1);
+          if (!(tgt in idToNode) || !(srcEl.id in idToNode)) return;
+          var si = idToNode[srcEl.id], ti = idToNode[tgt];
+          if (si === ti) return;
+          var key = si < ti ? si + ':' + ti : ti + ':' + si;
+          pairCount[key] = (pairCount[key] || 0) + 1;
+        });
+        Object.keys(pairCount).forEach(function(key){
+          var parts = key.split(':');
+          var a = Number(parts[0]), b = Number(parts[1]);
+          if (dispNodes[a].cluster === dispNodes[b].cluster) return;   // in-cluster refs stay textual
+          dispLinks.push({ a: a, b: b, bend: ((a * 7 + b * 13) % 100 - 50) / 500, weight: pairCount[key] });
+        });
+        dispCrossCount = dispLinks.reduce(function(s, lk){ return s + lk.weight; }, 0);
+        dispLinks.forEach(function(lk){ lk.alpha = 0.10 + Math.min(0.16, (lk.weight - 1) * 0.07); });
         // background stars
         var starCount = small ? 64 : 130;
         for (var s = 0; s < starCount; s++) {
@@ -4212,7 +4243,7 @@ else has been taken"</p>
         dispDrawCore(t);
         dispDrawSpokes();
 
-        // cross-cluster constellation links
+        // cross-cluster constellation links — real cross-references only
         if (dispLinks.length) {
           dctx.save();
           var linkMul = 1 - 0.65 * dispFocusAmt;
@@ -4224,9 +4255,10 @@ else has been taken"</p>
             var pa = dispNodePos(na), pb = dispNodePos(nb);
             var mx = (pa.x + pb.x) / 2 + (core.x - (pa.x + pb.x) / 2) * lk.bend;
             var my = (pa.y + pb.y) / 2 + (core.y - (pa.y + pb.y) / 2) * lk.bend;
-            var linkAlpha = lk.alpha * linkMul * Math.max(0.35, Math.min(ca.vis, cb.vis));
-            dctx.strokeStyle = 'rgba(' + na.color + ',' + linkAlpha.toFixed(3) + ')';
-            dctx.lineWidth = 0.8;
+            var hot = dispHover && (dispHover === na || dispHover === nb);
+            var linkAlpha = lk.alpha * linkMul * Math.max(0.35, Math.min(ca.vis, cb.vis)) * (hot ? 3.2 : 1);
+            dctx.strokeStyle = 'rgba(' + (hot ? '240,122,68' : na.color) + ',' + Math.min(0.9, linkAlpha).toFixed(3) + ')';
+            dctx.lineWidth = hot ? 1.7 : (0.7 + Math.min(0.8, (lk.weight - 1) * 0.3));
             dctx.beginPath(); dctx.moveTo(pa.x, pa.y); dctx.quadraticCurveTo(mx, my, pb.x, pb.y); dctx.stroke();
           }
           dctx.restore();
@@ -4308,8 +4340,32 @@ else has been taken"</p>
               dctx.fillStyle = 'rgba(' + n.color + ',0.14)';
               dctx.beginPath(); dctx.arc(pos.x, pos.y, sz + 5, 0, Math.PI * 2); dctx.fill();
             }
-            dctx.fillStyle = 'rgba(' + n.color + ',' + (hovered ? 1 : 0.9).toFixed(3) + ')';
-            dctx.beginPath(); dctx.arc(pos.x, pos.y, Math.max(1.4, sz), 0, Math.PI * 2); dctx.fill();
+            // kind-specific glyphs: person = ringed dot, poem = diamond,
+            // signal/mode = triangle, system = square. Same palette per cluster.
+            var fog = Math.max(0.62, 1 - Math.max(0, n.ringF - 0.5) * 0.5);   // depth: farther rings sit darker
+            var bodyA = hovered ? 1 : 0.88 * fog;
+            dctx.fillStyle = 'rgba(' + n.color + ',' + bodyA.toFixed(3) + ')';
+            var rr = Math.max(1.4, sz);
+            dctx.beginPath();
+            if (n.kind === 'Poem') {
+              dctx.moveTo(pos.x, pos.y - rr); dctx.lineTo(pos.x + rr, pos.y);
+              dctx.lineTo(pos.x, pos.y + rr); dctx.lineTo(pos.x - rr, pos.y);
+              dctx.closePath();
+            } else if (n.kind === 'Signal' || n.kind === 'Mode') {
+              dctx.moveTo(pos.x, pos.y - rr); dctx.lineTo(pos.x + rr, pos.y + rr * 0.85);
+              dctx.lineTo(pos.x - rr, pos.y + rr * 0.85); dctx.closePath();
+            } else if (n.kind === 'System') {
+              var sq = rr * 0.86;
+              dctx.rect(pos.x - sq, pos.y - sq, sq * 2, sq * 2);
+            } else {
+              dctx.arc(pos.x, pos.y, rr, 0, Math.PI * 2);
+            }
+            dctx.fill();
+            if (n.kind === 'Person' && sz > 2) {
+              dctx.strokeStyle = 'rgba(' + n.color + ',' + (hovered ? 0.9 : 0.5 * fog).toFixed(3) + ')';
+              dctx.lineWidth = 1;
+              dctx.beginPath(); dctx.arc(pos.x, pos.y, rr + 3.2, 0, Math.PI * 2); dctx.stroke();
+            }
             if (sz > 2.4) {
               dctx.fillStyle = 'rgba(255,248,238,' + (hovered ? 0.85 : 0.45).toFixed(3) + ')';
               dctx.beginPath(); dctx.arc(pos.x - sz * 0.22, pos.y - sz * 0.25, Math.max(0.6, sz * 0.28), 0, Math.PI * 2); dctx.fill();
@@ -4403,6 +4459,20 @@ else has been taken"</p>
           dctx.lineWidth = 1;
           dctx.beginPath(); dctx.arc(dispPointer.x, dispPointer.y, 18, 0, Math.PI * 2); dctx.stroke();
         }
+
+        // ambient lighting: a warm key light from the upper right, then a
+        // soft vignette so the field reads as a lit volume, not a flat canvas
+        var amb = dctx.createRadialGradient(DW * 0.82, DH * 0.06, 0, DW * 0.82, DH * 0.06, Math.max(DW, DH) * 0.9);
+        amb.addColorStop(0, 'rgba(228,87,46,0.055)');
+        amb.addColorStop(0.45, 'rgba(228,87,46,0.014)');
+        amb.addColorStop(1, 'rgba(228,87,46,0)');
+        dctx.fillStyle = amb;
+        dctx.fillRect(0, 0, DW, DH);
+        var vig = dctx.createRadialGradient(DW * 0.5, DH * 0.48, Math.min(DW, DH) * 0.34, DW * 0.5, DH * 0.5, Math.max(DW, DH) * 0.78);
+        vig.addColorStop(0, 'rgba(4,4,7,0)');
+        vig.addColorStop(1, 'rgba(4,4,7,0.34)');
+        dctx.fillStyle = vig;
+        dctx.fillRect(0, 0, DW, DH);
       }
       function dispFindHover(x, y){
         var best = null, bestD = 30;
@@ -4423,12 +4493,21 @@ else has been taken"</p>
         }
         return -1;
       }
+      function dispNodeCrossCount(node){
+        var i = dispNodes.indexOf(node);
+        if (i < 0) return 0;
+        var c = 0;
+        dispLinks.forEach(function(lk){ if (lk.a === i || lk.b === i) c += lk.weight; });
+        return c;
+      }
       function dispUpdateTip(){
         if (!dispTip) return;
         if (dispHover && dispPointer.active) {
           dispTip.hidden = false;
           dispTip.innerHTML = '';
-          var b = document.createElement('b'); b.textContent = dispHover.kind.toUpperCase() + ' \u00b7 CLICK TO OPEN';
+          var xc = dispNodeCrossCount(dispHover);
+          var b = document.createElement('b');
+          b.textContent = dispHover.kind.toUpperCase() + ' \u00b7 CLICK TO OPEN' + (xc ? ' \u00b7 ' + xc + ' CROSS-REF' + (xc === 1 ? '' : 'S') : '');
           var s = document.createElement('span'); s.textContent = dispHover.title;
           dispTip.appendChild(b); dispTip.appendChild(s);
           dispTip.style.left = Math.max(8, Math.min(window.innerWidth - 300, dispPointer.x + 16)) + 'px';
@@ -4436,9 +4515,22 @@ else has been taken"</p>
         } else {
           dispTip.hidden = true;
         }
+        dispUpdateStats();
       }
-      function dispUpdatePlayLabel(){ if (dispPlayBtn) dispPlayBtn.textContent = dispPaused ? 'Play' : 'Pause'; }
-      function dispUpdateSpeedOut(){ if (dispSpeedOut) dispSpeedOut.textContent = (Math.round(dispSpeedMul * 10) / 10).toFixed(1) + 'x'; }
+      function dispUpdateStats(){
+        if (!dispStatsEl) dispStatsEl = document.getElementById('displayStats');
+        if (!dispStatsEl) return;
+        var hoverTxt = (dispHover && dispPointer.active) ? dispHover.title : null;
+        var focusTxt = dispFocus < 0 ? 'all' : dispClusters[dispFocus].label.toLowerCase();
+        dispStatsEl.textContent =
+          'nodes ' + dispNodes.length +
+          ' \u00b7 cross-refs ' + dispCrossCount +
+          ' \u00b7 focus ' + focusTxt +
+          ' \u00b7 ' + (dispPaused ? 'paused' : (Math.round(dispSpeedMul * 10) / 10).toFixed(1) + 'x') +
+          (hoverTxt ? ' \u00b7 ' + hoverTxt.toLowerCase() : '');
+      }
+      function dispUpdatePlayLabel(){ if (dispPlayBtn) dispPlayBtn.textContent = dispPaused ? 'Play' : 'Pause'; dispUpdateStats(); }
+      function dispUpdateSpeedOut(){ if (dispSpeedOut) dispSpeedOut.textContent = (Math.round(dispSpeedMul * 10) / 10).toFixed(1) + 'x'; dispUpdateStats(); }
       function updateFocusButtons(){
         dispFocusBtns.forEach(function(btn){
           var v = btn.getAttribute('data-focus');
@@ -4452,6 +4544,7 @@ else has been taken"</p>
         dispFocus = i;
         dispRotVel = 0;
         updateFocusButtons();
+        dispUpdateStats();
       }
       function dispTabStops(){
         var list = dispFocusBtns.slice();
@@ -4473,6 +4566,7 @@ else has been taken"</p>
         if (!dispLast) dispLast = now;
         var dt = Math.min(50, Math.max(0, now - dispLast));
         dispLast = now;
+        if ((dispLoop._n = (dispLoop._n || 0) + 1) % 45 === 0) dispUpdateStats();
         if (!dispPaused) {
           dispTime += dt * dispSpeedMul;
           dispRot += dispRotVel * (dt / 16.6);
@@ -4513,6 +4607,7 @@ else has been taken"</p>
         dispUpdatePlayLabel();
         dispUpdateSpeedOut();
         dispResize();
+        dispUpdateStats();
         syncClusterInstant();
         if (dispCloseBtn) dispCloseBtn.focus();
         dispLast = 0;
